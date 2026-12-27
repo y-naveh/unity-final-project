@@ -20,6 +20,12 @@ namespace ArenaSurvivor.Pickups
         [Range(0.15f, 1.2f)] [SerializeField] private float baseScale = 0.56f;
 
         [Space]
+        [Header("Magnet & Blink Feel")]
+        [Range(0.5f, 12f)] [SerializeField] private float pullAccelerationRate = 4f;
+        [Range(0.1f, 1f)] [SerializeField] private float minPullSpeedFraction = 0.45f;
+        [Range(0.05f, 0.8f)] [SerializeField] private float blinkDimAlpha = 0.22f;
+
+        [Space]
         [Header("Pickup Despawn (Fallback Defaults)")]
         [Range(0f, 60f)] [SerializeField] private float defaultPickupLifetime = 12f;
         [Range(0.5f, 10f)] [SerializeField] private float defaultBlinkDuration = 3f;
@@ -51,6 +57,9 @@ namespace ArenaSurvivor.Pickups
             defaultPickupLifetime = Mathf.Clamp(defaultPickupLifetime, 0f, 60f);
             defaultBlinkDuration = Mathf.Clamp(defaultBlinkDuration, 0.5f, 10f);
             defaultBlinkInterval = Mathf.Clamp(defaultBlinkInterval, 0.04f, 0.5f);
+            pullAccelerationRate = Mathf.Clamp(pullAccelerationRate, 0.5f, 12f);
+            minPullSpeedFraction = Mathf.Clamp(minPullSpeedFraction, 0.1f, 1f);
+            blinkDimAlpha = Mathf.Clamp(blinkDimAlpha, 0.05f, 0.8f);
         }
 
         private void OnEnable()
@@ -154,8 +163,8 @@ namespace ArenaSurvivor.Pickups
             GameBalanceConfig balance = GameManager.Instance != null ? GameManager.Instance.BalanceConfig : null;
             float targetSpeed = balance != null ? balance.normalOrbPullSpeed : 12f;
 
-            pullAcceleration = Mathf.Min(targetSpeed, pullAcceleration + targetSpeed * 4f * dt);
-            float step = Mathf.Max(targetSpeed * 0.45f, pullAcceleration) * dt;
+            pullAcceleration = Mathf.Min(targetSpeed, pullAcceleration + targetSpeed * pullAccelerationRate * dt);
+            float step = Mathf.Max(targetSpeed * minPullSpeedFraction, pullAcceleration) * dt;
 
             if (dist <= collectDist || step >= dist)
             {
@@ -176,7 +185,7 @@ namespace ArenaSurvivor.Pickups
             blinkTimer -= blinkInterval;
             isBlinkDimmed = !isBlinkDimmed;
             Color c = crystalColor;
-            c.a = isBlinkDimmed ? crystalColor.a * 0.22f : crystalColor.a;
+            c.a = isBlinkDimmed ? crystalColor.a * blinkDimAlpha : crystalColor.a;
             spriteRenderer.color = c;
         }
 

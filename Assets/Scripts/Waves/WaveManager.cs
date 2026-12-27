@@ -106,12 +106,14 @@ namespace ArenaSurvivor.Waves
         {
             transitionTimer -= dt;
 
-            // Wait for magnetized orbs to arrive (or a brief wave-clear beat when magnet is off) before presenting the Wave-5 bonus
+            // Wait for magnetized orbs to arrive (or a brief wave-clear beat when magnet is off) before presenting wave rewards
             bool magnetEnabled = balanceConfig != null && balanceConfig.magnetizeOrbsOnWaveEnd;
             float totalDelay = balanceConfig != null ? balanceConfig.waveClearTransitionDelay : 1.75f;
+            float minTimer = waveConfig.minTransitionTimerForUpgrade;
+            float promptDelay = waveConfig.waveUpgradePromptDelay;
             bool readyForBonus = magnetEnabled
-                ? (XPOrb.ActiveOrbs.Count == 0 || transitionTimer <= 0.15f)
-                : (transitionTimer <= Mathf.Max(0.15f, totalDelay - 0.45f));
+                ? (XPOrb.ActiveOrbs.Count == 0 || transitionTimer <= minTimer)
+                : (transitionTimer <= Mathf.Max(minTimer, totalDelay - promptDelay));
 
             if (pendingWaveUpgradeCount > 0 && readyForBonus)
             {
@@ -147,7 +149,7 @@ namespace ArenaSurvivor.Waves
             RebuildEligibleEnemies();
             challengeSpawnQueue.Clear();
             CancelPendingSpawns();
-            spawnCooldownTimer = 0.25f;
+            spawnCooldownTimer = waveConfig.initialSpawnDelay;
 
             if (isCurrentWaveChallenge) StartChallengeWave(totalBudget);
             else StartTimedWave(totalBudget);
@@ -188,13 +190,13 @@ namespace ArenaSurvivor.Waves
                 return;
             }
 
-            if (waveTimeRemaining <= waveConfig.spawnWarningDuration + 0.15f) return;
+            if (waveTimeRemaining <= waveConfig.spawnWarningDuration + waveConfig.waveEndSpawnCutoffBuffer) return;
 
             spawnCooldownTimer -= dt;
             int activePlusPending = EnemyBase.ActiveEnemies.Count + pendingIndicators.Count;
             bool arenaEmpty = activePlusPending == 0;
 
-            if (spawnCooldownTimer <= 0f || (arenaEmpty && spawnCooldownTimer > 0.35f))
+            if (spawnCooldownTimer <= 0f || (arenaEmpty && spawnCooldownTimer > waveConfig.emptyArenaSpawnCap))
             {
                 TrySpawnTimedBatch(isEndRush, activePlusPending, arenaEmpty);
                 spawnCooldownTimer = waveConfig.GetSpawnInterval(CurrentWave, isChallenge: false, isEndRush: isEndRush);
@@ -207,9 +209,9 @@ namespace ArenaSurvivor.Waves
                 ? remainingTimedBudget
                 : Mathf.Max(0, remainingTimedBudget - endRushReserveBudget);
 
-            if (spendableBudget < cheapestEligibleCost && isEndRush && activePlusPending < 5)
+            if (spendableBudget < cheapestEligibleCost && isEndRush && activePlusPending < waveConfig.endRushMinActiveEnemies)
             {
-                spendableBudget = cheapestEligibleCost * 2;
+                spendableBudget = cheapestEligibleCost * Mathf.Max(1, waveConfig.endRushRefillCostMultiplier);
                 remainingTimedBudget = Mathf.Max(remainingTimedBudget, spendableBudget);
             }
             else if (spendableBudget < cheapestEligibleCost && arenaEmpty && remainingTimedBudget >= cheapestEligibleCost)
@@ -247,7 +249,8 @@ namespace ArenaSurvivor.Waves
                 activePlusPending < waveConfig.maxSimultaneousEnemies &&
                 (spawnCooldownTimer <= 0f || activePlusPending == 0))
             {
-                int batchSize = Random.Range(waveConfig.minBatchSize + 1, waveConfig.maxBatchSize + 2);
+                int bonus = Mathf.Max(0, waveConfig.challengeBatchBonus);
+                int batchSize = Random.Range(waveConfig.minBatchSize + bonus, waveConfig.maxBatchSize + bonus + 1);
                 int spawned = 0;
 
                 while (spawned < batchSize &&
@@ -343,9 +346,10 @@ namespace ArenaSurvivor.Waves
         {
             challengeSpawnQueue.Clear();
             int remaining = budget;
+            int maxEnemies = Mathf.Max(1, waveConfig.maxChallengeWaveEnemies);
             int guard = 0;
 
-            while (remaining >= cheapestEligibleCost && guard < 200)
+            while (remaining >= cheapestEligibleCost && guard < maxEnemies)
             {
                 guard++;
                 EnemyData chosen = PickWeightedAffordableEnemy(remaining);
@@ -411,7 +415,7 @@ namespace ArenaSurvivor.Waves
 
         private Vector2 PickSafeSpawnPosition(EnemyData data)
         {
-            if (arenaBounds == null) return Random.insideUnitCircle * 6f;
+            if (arenaBounds == null) return Random.insideUnitCircle * waveConfig.defaultMinSpawnDistanceFromPlayer;
 
             Vector2 avoid = playerTransform != null ? (Vector2)playerTransform.position : arenaBounds.Center;
             float minDist = data != null && data.minSpawnDistanceFromPlayer > 0f

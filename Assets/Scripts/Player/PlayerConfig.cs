@@ -18,6 +18,8 @@ namespace ArenaSurvivor.Player
         [Header("Thruster Dash")]
         [Tooltip("Burst movement speed during Thruster Dash.")]
         [Range(10f, 35f)] public float dashSpeed = 20f;
+        [Tooltip("Minimum speed advantage kept by Thruster Dash above current upgraded movement speed.")]
+        [Range(0f, 10f)] public float minDashSpeedAdvantage = 2f;
         [Tooltip("Duration in seconds of the dash burst.")]
         [Range(0.08f, 0.5f)] public float dashDuration = 0.18f;
         [Tooltip("Cooldown in seconds before the player can dash again.")]
@@ -57,6 +59,7 @@ namespace ArenaSurvivor.Player
 
         [Header("Visuals & VFX")]
         [Range(0f, 20f)] public float walkTiltAngle = 4f;
+        [Range(2f, 30f)] public float walkTiltLerpSpeed = 14f;
         public GameObject hurtVfxPrefab;
         public GameObject deathVfxPrefab;
         public GameObject levelUpVfxPrefab;
@@ -66,7 +69,9 @@ namespace ArenaSurvivor.Player
             maxMoveSpeed = Mathf.Max(moveSpeed, maxMoveSpeed);
             baseMaxHealth = Mathf.Max(1f, baseMaxHealth);
             startingWeaponCount = Mathf.Clamp(startingWeaponCount, 1, 8);
-            dashSpeed = Mathf.Max(moveSpeed + 2f, dashSpeed);
+            minDashSpeedAdvantage = Mathf.Clamp(minDashSpeedAdvantage, 0f, 10f);
+            dashSpeed = Mathf.Max(moveSpeed + minDashSpeedAdvantage, dashSpeed);
+            walkTiltLerpSpeed = Mathf.Clamp(walkTiltLerpSpeed, 2f, 30f);
             dashDuration = Mathf.Clamp(dashDuration, 0.08f, 0.5f);
             dashCooldown = Mathf.Max(dashDuration, dashCooldown);
             dashInvulnerabilityDuration = Mathf.Max(dashDuration, dashInvulnerabilityDuration);

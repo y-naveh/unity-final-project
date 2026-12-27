@@ -26,6 +26,8 @@ namespace ArenaSurvivor.Player
         [Tooltip("Emit a subtle cyan spark burst from ParticleSpawner when a Thruster Dash starts.")]
         [SerializeField] private bool spawnDashStartBurst = true;
 
+        private const float MinDashRecoverySeconds = 0.05f;
+
         private Rigidbody2D rb;
         private Vector2 moveInput;
         private Vector2 currentVelocity;
@@ -195,7 +197,7 @@ namespace ArenaSurvivor.Player
             isDashing = false;
             if (dashTrailRenderer != null) dashTrailRenderer.emitting = false;
 
-            float remainingCooldown = Mathf.Max(0.05f, cooldown - duration);
+            float remainingCooldown = Mathf.Max(MinDashRecoverySeconds, cooldown - duration);
             yield return new WaitForSeconds(remainingCooldown);
 
             canDash = true;
@@ -260,12 +262,13 @@ namespace ArenaSurvivor.Player
             SetMovingAnimation(isMoving);
 
             if (visualTransform == null) return;
-            float maxTilt = playerConfig != null ? Mathf.Min(playerConfig.walkTiltAngle, 4f) : 3.5f;
+            float maxTilt = playerConfig != null ? playerConfig.walkTiltAngle : 4f;
+            float tiltLerp = playerConfig != null ? playerConfig.walkTiltLerpSpeed : 14f;
             float tilt = isMoving ? -activeDir.x * maxTilt : 0f;
             visualTransform.localRotation = Quaternion.Lerp(
                 visualTransform.localRotation,
                 Quaternion.Euler(0f, 0f, tilt),
-                Time.deltaTime * 14f
+                Time.deltaTime * tiltLerp
             );
         }
 
@@ -289,7 +292,8 @@ namespace ArenaSurvivor.Player
 
             if (isDashing)
             {
-                float dashSpd = playerConfig != null ? Mathf.Max(CurrentMoveSpeed + 2f, playerConfig.dashSpeed) : 20f;
+                float speedAdvantage = playerConfig != null ? playerConfig.minDashSpeedAdvantage : 2f;
+                float dashSpd = playerConfig != null ? Mathf.Max(CurrentMoveSpeed + speedAdvantage, playerConfig.dashSpeed) : 20f;
                 currentVelocity = dashDirection * dashSpd;
             }
             else

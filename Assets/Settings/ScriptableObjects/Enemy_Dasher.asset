@@ -27,7 +27,7 @@ MonoBehaviour:
   immuneToHitSlow: 1
   hitSlowMultiplier: 0.15
   hitSlowDuration: 0.1
-  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  hitFlashColor: {r: 1, g: 0.55, b: 0.55, a: 0.52}
   hitFlashDuration: 0.08
   hitPunchScale: 1.22
   hitPunchDuration: 0.09

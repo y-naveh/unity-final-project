@@ -61,6 +61,12 @@ namespace ArenaSurvivor.Core
         [Range(1f, 100f)] public float healthCrystalHealAmount = 15f;
         [Tooltip("If false, red healing crystals stay on the ground while the player is at full HP.")]
         public bool collectHealthCrystalAtFullHP = false;
+        [Tooltip("Random scatter radius when an enemy drops multiple XP crystals.")]
+        [Range(0f, 2f)] public float xpDropScatterRadius = 0.45f;
+        [Tooltip("Random scatter radius when an enemy drops a red healing crystal.")]
+        [Range(0f, 2f)] public float healthCrystalScatterRadius = 0.35f;
+        [Tooltip("Wall margin used to clamp dropped pickups cleanly inside the playable deck.")]
+        [Range(0.1f, 2f)] public float pickupDropWallPadding = 0.4f;
 
         [Header("End-of-Wave Flow & Magnet")]
         [Range(0.5f, 5f)] public float waveClearTransitionDelay = 1.75f;
@@ -89,6 +95,9 @@ namespace ArenaSurvivor.Core
             pickupBlinkDuration = pickupLifetime > 0f ? Mathf.Clamp(pickupBlinkDuration, 0.25f, pickupLifetime) : Mathf.Clamp(pickupBlinkDuration, 0.5f, 10f);
             pickupBlinkInterval = Mathf.Clamp(pickupBlinkInterval, 0.04f, 0.5f);
             healthCrystalDropChance = Mathf.Clamp01(healthCrystalDropChance);
+            xpDropScatterRadius = Mathf.Clamp(xpDropScatterRadius, 0f, 2f);
+            healthCrystalScatterRadius = Mathf.Clamp(healthCrystalScatterRadius, 0f, 2f);
+            pickupDropWallPadding = Mathf.Clamp(pickupDropWallPadding, 0.1f, 2f);
         }
 
         public float GetXPRequiredForLevel(int currentLevel)

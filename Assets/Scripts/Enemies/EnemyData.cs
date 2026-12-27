@@ -32,7 +32,10 @@ namespace ArenaSurvivor.Enemies
         [Range(0.02f, 0.5f)] public float hitSlowDuration = 0.1f;
 
         [Header("Hit Feedback")]
-        public Color hitFlashColor = Color.white;
+        [Tooltip("Flash tint applied briefly to normal enemies when damaged.")]
+        public Color hitFlashColor = new Color(1f, 0.55f, 0.55f, 0.52f);
+        [Tooltip("Flash tint applied briefly to colored hue-variant enemies when damaged.")]
+        public Color variantHitFlashColor = new Color(1f, 1f, 1f, 0.55f);
         [Range(0.02f, 0.25f)] public float hitFlashDuration = 0.08f;
         [Range(1f, 1.5f)] public float hitPunchScale = 1.22f;
         [Range(0.02f, 0.25f)] public float hitPunchDuration = 0.09f;

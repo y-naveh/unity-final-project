@@ -13,6 +13,10 @@ namespace ArenaSurvivor.Waves
 
         [Header("Spawn Telegraphing & Placement")]
         [Range(0.25f, 3f)] public float spawnWarningDuration = 1f;
+        [Range(0f, 2f)] public float initialSpawnDelay = 0.25f;
+        [Range(0f, 1f)] public float waveEndSpawnCutoffBuffer = 0.15f;
+        [Tooltip("When the arena has zero active or pending enemies, trigger the next spawn early if cooldown exceeds this value.")]
+        [Range(0.05f, 2f)] public float emptyArenaSpawnCap = 0.35f;
         public SpawnIndicator spawnIndicatorPrefab;
         [Range(0.5f, 4f)] public float spawnWallMargin = 1.4f;
         [Range(1.5f, 10f)] public float defaultMinSpawnDistanceFromPlayer = 4f;
@@ -55,11 +59,19 @@ namespace ArenaSurvivor.Waves
         [Range(0.1f, 0.7f)] public float endRushBudgetReserveFraction = 0.42f;
         [Range(1f, 4f)] public float endRushSpawnRateMultiplier = 1.85f;
         [Range(0, 5)] public int endRushBatchBonus = 1;
+        [Tooltip("During End Rush, guarantee at least this many active/pending enemies even if wave budget ran out.")]
+        [Range(0, 20)] public int endRushMinActiveEnemies = 5;
+        [Tooltip("Budget multiplier of the cheapest enemy granted when End Rush refills an empty budget.")]
+        [Range(1, 6)] public int endRushRefillCostMultiplier = 2;
 
         [Header("Challenge Waves (Clear All)")]
         [Range(2, 10)] public int challengeWaveInterval = 5;
         [Range(0.8f, 2.5f)] public float challengeWaveBudgetMultiplier = 1.2f;
         [Range(0.4f, 4f)] public float challengeWaveSpawnInterval = 1.45f;
+        [Range(0f, 0.2f)] public float challengeSpawnIntervalReductionPerWave = 0.03f;
+        [Range(0.2f, 2f)] public float minChallengeSpawnInterval = 0.4f;
+        [Range(0, 5)] public int challengeBatchBonus = 1;
+        [Range(10, 500)] public int maxChallengeWaveEnemies = 200;
         public string standardBannerFormat = "WAVE {0}";
         public string challengeBannerFormat = "WAVE {0} - CLEAR ALL ENEMIES!";
 
@@ -74,6 +86,10 @@ namespace ArenaSurvivor.Waves
         [Range(1, 20)] public int milestoneWaveInterval = 5;
         [Tooltip("Total upgrades granted on a milestone wave (replaces upgradesPerWave, not added on top).")]
         [Range(0, 5)] public int upgradesOnMilestoneWave = 2;
+        [Tooltip("Delay after wave clear before opening wave reward upgrades when wave-end magnet is off.")]
+        [Range(0f, 2f)] public float waveUpgradePromptDelay = 0.45f;
+        [Tooltip("Minimum transition time floor before opening wave reward upgrades.")]
+        [Range(0.05f, 1f)] public float minTransitionTimerForUpgrade = 0.15f;
         public string waveClearUpgradeHeaderFormat = "WAVE {0} CLEARED! (+{1} UPGRADE)";
         public string milestoneUpgradeHeaderFormat = "WAVE {0} BONUS! ({1} UPGRADES)";
 
@@ -108,12 +124,18 @@ namespace ArenaSurvivor.Waves
         [Header("Pickups")]
         public XPOrb xpOrbPrefab;
 
+        private const int VariantBonusWaveStep = 5;
+        private const int VariantExtraBonusWaveStep = 10;
+        private const int VariantChoiceCount = 3;
+
         private void OnValidate()
         {
             maxWaveDuration = Mathf.Max(baseWaveDuration, maxWaveDuration);
             maxBatchSize = Mathf.Max(minBatchSize, maxBatchSize);
             maxSpawnDistanceFromPlayer = Mathf.Max(defaultMinSpawnDistanceFromPlayer + 1f, maxSpawnDistanceFromPlayer);
             minSpawnInterval = Mathf.Min(minSpawnInterval, baseSpawnInterval);
+            minChallengeSpawnInterval = Mathf.Min(minChallengeSpawnInterval, challengeWaveSpawnInterval);
+            maxChallengeWaveEnemies = Mathf.Max(10, maxChallengeWaveEnemies);
         }
 
         public bool IsChallengeWave(int waveNumber)
@@ -193,7 +215,10 @@ namespace ArenaSurvivor.Waves
         {
             if (isChallenge)
             {
-                return Mathf.Max(0.4f, challengeWaveSpawnInterval - (waveNumber - 1) * 0.03f);
+                return Mathf.Max(
+                    minChallengeSpawnInterval,
+                    challengeWaveSpawnInterval - (waveNumber - 1) * challengeSpawnIntervalReductionPerWave
+                );
             }
 
             float interval = Mathf.Max(minSpawnInterval, baseSpawnInterval - (waveNumber - 1) * spawnIntervalReductionPerWave);
@@ -205,8 +230,8 @@ namespace ArenaSurvivor.Waves
         {
             int wave = Mathf.Max(1, waveNumber);
             float raw = baseVariantChance
-                + (wave / 5) * variantBonusEvery5Waves
-                + (wave / 10) * variantExtraBonusEvery10Waves;
+                + (wave / VariantBonusWaveStep) * variantBonusEvery5Waves
+                + (wave / VariantExtraBonusWaveStep) * variantExtraBonusEvery10Waves;
             return Mathf.Clamp01(Mathf.Min(maxVariantChance, raw));
         }
 
@@ -217,7 +242,7 @@ namespace ArenaSurvivor.Waves
                 return EnemyVariantModifiers.Normal;
             }
 
-            int pick = Random.Range(0, 3);
+            int pick = Random.Range(0, VariantChoiceCount);
             if (pick == 0) return CreateVariant(EnemyVariantType.Red, redDamageMultiplier, 1f, 1f, 1f, redSpriteTint, redAuraColor);
             if (pick == 1) return CreateVariant(EnemyVariantType.Blue, 1f, blueSpeedMultiplier, 1f, 1f, blueSpriteTint, blueAuraColor);
             return CreateVariant(EnemyVariantType.Green, 1f, 1f, greenHealthMultiplier, greenScaleMultiplier, greenSpriteTint, greenAuraColor);

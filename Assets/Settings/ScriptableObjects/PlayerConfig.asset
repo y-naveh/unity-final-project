@@ -39,7 +39,7 @@ MonoBehaviour:
   - {x: -0.85, y: 0.75}
   - {x: 0.85, y: -0.75}
   - {x: -0.85, y: -0.75}
-  walkTiltAngle: 7
+  walkTiltAngle: 4
   hurtVfxPrefab: {fileID: 1851522320784076262, guid: 069806a7cea8d7f4dbf8265b6855f61a, type: 3}
   deathVfxPrefab: {fileID: 4799775276256648438, guid: f807dd3abe21bb345a418f961783b81b, type: 3}
   levelUpVfxPrefab: {fileID: 6875275184843714985, guid: 7c5bd056e22048145b8305abb4379369, type: 3}

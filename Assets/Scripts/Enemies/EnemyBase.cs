@@ -29,6 +29,8 @@ namespace ArenaSurvivor.Enemies
         [SerializeField] protected Transform visualTransform;
         [SerializeField] protected SpriteRenderer variantAuraRenderer;
         [SerializeField] protected ParticleSpawner particleSpawner;
+        [Tooltip("Base local X/Y scale of the ground aura ring shown under hue variants.")]
+        [SerializeField] private Vector2 variantAuraScale = new Vector2(1.35f, 1.05f);
 
         protected Rigidbody2D rb;
         protected Transform playerTarget;
@@ -197,7 +199,7 @@ namespace ArenaSurvivor.Enemies
 
             variantAuraRenderer.color = mod.AuraColor;
             variantAuraRenderer.sortingOrder = 9;
-            variantAuraRenderer.transform.localScale = new Vector3(1.35f * scaleMult, 1.05f * scaleMult, 1f);
+            variantAuraRenderer.transform.localScale = new Vector3(variantAuraScale.x * scaleMult, variantAuraScale.y * scaleMult, 1f);
         }
 
         protected virtual void OnEnemyInitialized() { }
@@ -346,8 +348,8 @@ namespace ArenaSurvivor.Enemies
         {
             float duration = enemyData != null ? Mathf.Max(0.03f, enemyData.hitFlashDuration) : 0.08f;
             Color flashColor = variantType == EnemyVariantType.Normal
-                ? new Color(1f, 0.55f, 0.55f, 0.52f)
-                : new Color(1f, 1f, 1f, 0.55f);
+                ? (enemyData != null ? enemyData.hitFlashColor : new Color(1f, 0.55f, 0.55f, 0.52f))
+                : (enemyData != null ? enemyData.variantHitFlashColor : new Color(1f, 1f, 1f, 0.55f));
 
             if (spriteRenderer != null) spriteRenderer.color = flashColor;
             yield return new WaitForSeconds(duration);
@@ -442,13 +444,15 @@ namespace ArenaSurvivor.Enemies
         {
             if (xpOrbPrefab == null) return;
 
+            GameBalanceConfig balance = GameManager.Instance != null ? GameManager.Instance.BalanceConfig : null;
+            float scatterRadius = balance != null ? balance.xpDropScatterRadius : 0.45f;
             float totalXp = enemyData != null ? enemyData.xpValue : 8f;
             int orbCount = enemyData != null ? Mathf.Max(1, enemyData.xpOrbCount) : 1;
             float xpPerOrb = totalXp / orbCount;
 
             for (int i = 0; i < orbCount; i++)
             {
-                Vector2 offset = orbCount > 1 ? UnityEngine.Random.insideUnitCircle * 0.45f : Vector2.zero;
+                Vector2 offset = orbCount > 1 ? UnityEngine.Random.insideUnitCircle * scatterRadius : Vector2.zero;
                 Vector3 spawnPos = ClampDropPosition(transform.position + (Vector3)offset);
                 XPOrb orb = Instantiate(xpOrbPrefab, spawnPos, Quaternion.identity);
                 orb.Initialize(xpPerOrb, playerTarget);
@@ -461,7 +465,9 @@ namespace ArenaSurvivor.Enemies
             if (balance == null || balance.healthCrystalPrefab == null || balance.healthCrystalDropChance <= 0f) return;
             if (UnityEngine.Random.value > balance.healthCrystalDropChance) return;
 
-            Vector3 spawnPos = ClampDropPosition(transform.position + (Vector3)(UnityEngine.Random.insideUnitCircle * 0.35f));
+            Vector3 spawnPos = ClampDropPosition(
+                transform.position + (Vector3)(UnityEngine.Random.insideUnitCircle * balance.healthCrystalScatterRadius)
+            );
             HealthCrystal crystal = Instantiate(balance.healthCrystalPrefab, spawnPos, Quaternion.identity);
             crystal.Initialize(
                 balance.healthCrystalHealAmount,
@@ -476,7 +482,9 @@ namespace ArenaSurvivor.Enemies
         private Vector3 ClampDropPosition(Vector3 pos)
         {
             if (arenaBounds == null) return pos;
-            Vector2 clamped = arenaBounds.ClampPosition(pos, 0.4f);
+            GameBalanceConfig balance = GameManager.Instance != null ? GameManager.Instance.BalanceConfig : null;
+            float padding = balance != null ? balance.pickupDropWallPadding : 0.4f;
+            Vector2 clamped = arenaBounds.ClampPosition(pos, padding);
             return new Vector3(clamped.x, clamped.y, 0f);
         }
 
