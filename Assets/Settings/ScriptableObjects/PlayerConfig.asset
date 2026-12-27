@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 304e62ee34ffaae42adde9094db5df5f, type: 3}
+  m_Name: PlayerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Player.PlayerConfig
+  moveSpeed: 7.2
+  maxMoveSpeed: 14
+  acceleration: 32
+  deceleration: 28
+  colliderRadius: 0.45
+  dashSpeed: 20
+  dashDuration: 0.18
+  dashCooldown: 1.2
+  dashInvulnerabilityDuration: 0.22
+  dashTrailTime: 0.24
+  dashTrailColor: {r: 0.28, g: 0.86, b: 1, a: 0.9}
+  baseMaxHealth: 100
+  baseHPRegenPerSecond: 0
+  invulnerabilityDuration: 0.65
+  hurtFlashDuration: 0.12
+  baseColor: {r: 1, g: 1, b: 1, a: 1}
+  hurtFlashColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  startingLevel: 1
+  basePickupRadius: 1.6
+  orbCollectDistance: 0.55
+  startingWeaponData: {fileID: 11400000, guid: 497433e481881f742836d6762f503dbe, type: 2}
+  startingWeaponCount: 1
+  weaponSlotOffsets:
+  - {x: 0.85, y: 0.75}
+  - {x: -0.85, y: 0.75}
+  - {x: 0.85, y: -0.75}
+  - {x: -0.85, y: -0.75}
+  walkTiltAngle: 7
+  hurtVfxPrefab: {fileID: 1851522320784076262, guid: 069806a7cea8d7f4dbf8265b6855f61a, type: 3}
+  deathVfxPrefab: {fileID: 4799775276256648438, guid: f807dd3abe21bb345a418f961783b81b, type: 3}
+  levelUpVfxPrefab: {fileID: 6875275184843714985, guid: 7c5bd056e22048145b8305abb4379369, type: 3}

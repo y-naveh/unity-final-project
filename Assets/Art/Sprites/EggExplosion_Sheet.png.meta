@@ -1,0 +1,424 @@
+fileFormatVersion: 2
+guid: 2b611d8de2f74914cb5164b0eb5071ee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6800806168559398797
+    second: EggExplosion_Sheet_0
+  - first:
+      213: 2826505482959124490
+    second: EggExplosion_Sheet_1
+  - first:
+      213: -7421981352392840609
+    second: EggExplosion_Sheet_2
+  - first:
+      213: 267939147200647209
+    second: EggExplosion_Sheet_3
+  - first:
+      213: -6465690763240753962
+    second: EggExplosion_Sheet_4
+  - first:
+      213: -60775182336527875
+    second: EggExplosion_Sheet_5
+  - first:
+      213: -8077158874733001997
+    second: EggExplosion_Sheet_6
+  - first:
+      213: 5814780663988581476
+    second: EggExplosion_Sheet_7
+  - first:
+      213: -4627192649729454671
+    second: EggExplosion_Sheet_8
+  - first:
+      213: -956505577176991533
+    second: EggExplosion_Sheet_9
+  - first:
+      213: 7525089875689770970
+    second: EggExplosion_Sheet_10
+  - first:
+      213: 355469077461495188
+    second: EggExplosion_Sheet_11
+  - first:
+      213: -7139166924722746382
+    second: EggExplosion_Sheet_12
+  - first:
+      213: 542318979097724870
+    second: EggExplosion_Sheet_13
+  - first:
+      213: 6366371430731093837
+    second: EggExplosion_Sheet_14
+  - first:
+      213: 744547726938690605
+    second: EggExplosion_Sheet_15
+  - first:
+      213: 1056024514645340132
+    second: EggExplosion_Sheet_16
+  - first:
+      213: 2336269129689403470
+    second: EggExplosion_Sheet_17
+  - first:
+      213: 7538150257868657437
+    second: EggExplosion_Sheet_18
+  - first:
+      213: 5552389043775855852
+    second: EggExplosion_Sheet_19
+  - first:
+      213: -5923700764947235830
+    second: EggExplosion_Sheet_20
+  - first:
+      213: 1038568632170631502
+    second: EggExplosion_Sheet_21
+  - first:
+      213: 666609274919210888
+    second: EggExplosion_Sheet_22
+  - first:
+      213: 6377952352392382690
+    second: EggExplosion_Sheet_23
+  - first:
+      213: 3278971881958141536
+    second: EggExplosion_Sheet_24
+  - first:
+      213: -7979738811847561328
+    second: EggExplosion_Sheet_25
+  - first:
+      213: 3417561329487219693
+    second: EggExplosion_Sheet_26
+  - first:
+      213: 6944637661383373713
+    second: EggExplosion_Sheet_27
+  - first:
+      213: 548389206956284695
+    second: EggExplosion_Sheet_28
+  - first:
+      213: -8776869274251545918
+    second: EggExplosion_Sheet_29
+  - first:
+      213: 4810971316271523825
+    second: EggExplosion_Sheet_30
+  - first:
+      213: 359031758356754941
+    second: EggExplosion_Sheet_31
+  - first:
+      213: 6762285204572718728
+    second: EggExplosion_Sheet_32
+  - first:
+      213: 3999997804846150810
+    second: EggExplosion_Sheet_33
+  - first:
+      213: 8989709088874981266
+    second: EggExplosion_Sheet_34
+  - first:
+      213: 8114971186037976151
+    second: EggExplosion_Sheet_35
+  - first:
+      213: 1210760998203829877
+    second: EggExplosion_Sheet_36
+  - first:
+      213: 6138593181647291225
+    second: EggExplosion_Sheet_37
+  - first:
+      213: 6191680564195020193
+    second: EggExplosion_Sheet_38
+  - first:
+      213: -7628465928743053477
+    second: EggExplosion_Sheet_39
+  - first:
+      213: 3698606154935582759
+    second: EggExplosion_Sheet_40
+  - first:
+      213: 4991091419038106406
+    second: EggExplosion_Sheet_41
+  - first:
+      213: 8932693265631236295
+    second: EggExplosion_Sheet_42
+  - first:
+      213: 5356584659493239445
+    second: EggExplosion_Sheet_43
+  - first:
+      213: 8309567689091529876
+    second: EggExplosion_Sheet_44
+  - first:
+      213: -1245558433470782943
+    second: EggExplosion_Sheet_45
+  - first:
+      213: -1052237785261822335
+    second: EggExplosion_Sheet_46
+  - first:
+      213: -4904065682226069780
+    second: EggExplosion_Sheet_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 224
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EggExplosion_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3705bb862deae91a0800000000000000
+      internalID: -6800806168559398797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EggExplosion_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08f873e2c3c93720800000000000000
+      internalID: 2826505482959124490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EggExplosion_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a2d098843dff890800000000000000
+      internalID: -7421981352392840609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EggExplosion_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920d05a1c39e7b300800000000000000
+      internalID: 267939147200647209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EggExplosion_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4b28de1804546a0800000000000000
+      internalID: -6465690763240753962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 35a6ef6aceccc1c41b8797d184f46e39
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EggExplosion_0: -6800806168559398797
+      EggExplosion_1: 2826505482959124490
+      EggExplosion_2: -7421981352392840609
+      EggExplosion_3: 267939147200647209
+      EggExplosion_4: -6465690763240753962
+      EggExplosion_Sheet_0: -6800806168559398797
+      EggExplosion_Sheet_1: 2826505482959124490
+      EggExplosion_Sheet_10: 7525089875689770970
+      EggExplosion_Sheet_11: 355469077461495188
+      EggExplosion_Sheet_12: -7139166924722746382
+      EggExplosion_Sheet_13: 542318979097724870
+      EggExplosion_Sheet_14: 6366371430731093837
+      EggExplosion_Sheet_15: 744547726938690605
+      EggExplosion_Sheet_16: 1056024514645340132
+      EggExplosion_Sheet_17: 2336269129689403470
+      EggExplosion_Sheet_18: 7538150257868657437
+      EggExplosion_Sheet_19: 5552389043775855852
+      EggExplosion_Sheet_2: -7421981352392840609
+      EggExplosion_Sheet_20: -5923700764947235830
+      EggExplosion_Sheet_21: 1038568632170631502
+      EggExplosion_Sheet_22: 666609274919210888
+      EggExplosion_Sheet_23: 6377952352392382690
+      EggExplosion_Sheet_24: 3278971881958141536
+      EggExplosion_Sheet_25: -7979738811847561328
+      EggExplosion_Sheet_26: 3417561329487219693
+      EggExplosion_Sheet_27: 6944637661383373713
+      EggExplosion_Sheet_28: 548389206956284695
+      EggExplosion_Sheet_29: -8776869274251545918
+      EggExplosion_Sheet_3: 267939147200647209
+      EggExplosion_Sheet_30: 4810971316271523825
+      EggExplosion_Sheet_31: 359031758356754941
+      EggExplosion_Sheet_32: 6762285204572718728
+      EggExplosion_Sheet_33: 3999997804846150810
+      EggExplosion_Sheet_34: 8989709088874981266
+      EggExplosion_Sheet_35: 8114971186037976151
+      EggExplosion_Sheet_36: 1210760998203829877
+      EggExplosion_Sheet_37: 6138593181647291225
+      EggExplosion_Sheet_38: 6191680564195020193
+      EggExplosion_Sheet_39: -7628465928743053477
+      EggExplosion_Sheet_4: -6465690763240753962
+      EggExplosion_Sheet_40: 3698606154935582759
+      EggExplosion_Sheet_41: 4991091419038106406
+      EggExplosion_Sheet_42: 8932693265631236295
+      EggExplosion_Sheet_43: 5356584659493239445
+      EggExplosion_Sheet_44: 8309567689091529876
+      EggExplosion_Sheet_45: -1245558433470782943
+      EggExplosion_Sheet_46: -1052237785261822335
+      EggExplosion_Sheet_47: -4904065682226069780
+      EggExplosion_Sheet_5: -60775182336527875
+      EggExplosion_Sheet_6: -8077158874733001997
+      EggExplosion_Sheet_7: 5814780663988581476
+      EggExplosion_Sheet_8: -4627192649729454671
+      EggExplosion_Sheet_9: -956505577176991533
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

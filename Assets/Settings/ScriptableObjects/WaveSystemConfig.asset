@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ddae76058c9eaa4b9b79b5a4758c226, type: 3}
+  m_Name: WaveSystemConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Waves.WaveSystemConfig
+  enemyTypes:
+  - {fileID: 11400000, guid: 06e8aaa7569751b479488c97d67cf65f, type: 2}
+  - {fileID: 11400000, guid: 36524897453512e4585d060e879c5f63, type: 2}
+  - {fileID: 11400000, guid: d24555b895d84944bb9f6fccdcd156e1, type: 2}
+  - {fileID: 11400000, guid: f7c9f3f77a3f2e240b99e81920a0fa70, type: 2}
+  spawnWarningDuration: 1
+  spawnIndicatorPrefab: {fileID: 6376095114735946363, guid: c652076e88bb78a4ab79fd5137237463, type: 3}
+  spawnWallMargin: 1.4
+  defaultMinSpawnDistanceFromPlayer: 4
+  maxSpawnDistanceFromPlayer: 15
+  maxSimultaneousEnemies: 28
+  waveBudgetCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 34
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2
+      value: 50
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3
+      value: 68
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5
+      value: 102
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 10
+      value: 195
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 20
+      value: 400
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  extraBudgetPerWaveAfterCurve: 26
+  enemyDamageMultiplierCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5
+      value: 1.45
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 10
+      value: 2.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 20
+      value: 3.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  extraDamageMultiplierPerWaveAfterCurve: 0.16
+  baseWaveDuration: 35
+  durationIncrementPerWave: 5
+  maxWaveDuration: 75
+  baseSpawnInterval: 2
+  spawnIntervalReductionPerWave: 0.08
+  minSpawnInterval: 0.85
+  minBatchSize: 1
+  maxBatchSize: 4
+  endRushSeconds: 15
+  endRushBudgetReserveFraction: 0.42
+  endRushSpawnRateMultiplier: 1.85
+  endRushBatchBonus: 1
+  challengeWaveInterval: 5
+  challengeWaveBudgetMultiplier: 1.2
+  challengeWaveSpawnInterval: 1.45
+  standardBannerFormat: WAVE {0}
+  challengeBannerFormat: WAVE {0} - CLEAR ALL ENEMIES!
+  wavesToWin: 10
+  upgradesPerWave: 1
+  milestoneWaveInterval: 5
+  upgradesOnMilestoneWave: 2
+  waveClearUpgradeHeaderFormat: WAVE {0} CLEARED! (+{1} UPGRADE)
+  milestoneUpgradeHeaderFormat: WAVE {0} BONUS! ({1} UPGRADES)
+  baseVariantChance: 0.05
+  variantBonusEvery5Waves: 0.12
+  variantExtraBonusEvery10Waves: 0.08
+  maxVariantChance: 0.75
+  redDamageMultiplier: 1.5
+  blueSpeedMultiplier: 1.4
+  greenHealthMultiplier: 1.8
+  greenScaleMultiplier: 1.1
+  redSpriteTint: {r: 1, g: 0.52, b: 0.52, a: 1}
+  blueSpriteTint: {r: 0.55, g: 0.78, b: 1, a: 1}
+  greenSpriteTint: {r: 0.55, g: 1, b: 0.58, a: 1}
+  redAuraColor: {r: 1, g: 0.2, b: 0.2, a: 0.42}
+  blueAuraColor: {r: 0.25, g: 0.65, b: 1, a: 0.42}
+  greenAuraColor: {r: 0.25, g: 1, b: 0.35, a: 0.42}
+  xpOrbPrefab: {fileID: 8461856407109667659, guid: d8dfbecd8429cfb42bbb55b5ca5545e4, type: 3}

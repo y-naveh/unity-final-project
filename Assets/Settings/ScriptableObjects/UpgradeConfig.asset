@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88d63655866e4f84689e47e7d02bc0c7, type: 3}
+  m_Name: UpgradeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Upgrades.UpgradeConfig
+  moveSpeedTitle: +MOVE SPEED
+  moveSpeedDescriptionFormat: Increase robot movement speed by +{0:0.0}.
+  moveSpeedUpgradeAmount: 0.8
+  moveSpeedAccentColor: {r: 0.42, g: 0.86, b: 1, a: 1}
+  maxHpTitle: +MAX HP
+  maxHpDescriptionFormat: Gain +{0:0} Max HP and immediately heal by {0:0} HP.
+  maxHpBonus: 25
+  healByAddedAmount: 1
+  maxHpAccentColor: {r: 0.32, g: 0.92, b: 0.48, a: 1}
+  hpRegenTitle: +HP REGEN
+  hpRegenDescriptionFormat: Regenerate +{0:0.0} HP every second during combat.
+  hpRegenUpgradeAmount: 1.2
+  hpRegenAccentColor: {r: 1, g: 0.46, b: 0.68, a: 1}
+  damageTitle: +DAMAGE
+  damageDescriptionFormat: Boost all weapons by +{0:0} flat damage and +{1:0}% total
+    damage.
+  damageBonusFlat: 6
+  damageBonusPercent: 15
+  damageAccentColor: {r: 1, g: 0.36, b: 0.36, a: 1}
+  fireRateUpgradesPerWeapon: 3
+  maxWeapons: 4
+  fireRateUpgradePercent: 0.2
+  fireRateTitle: +FIRE RATE
+  weaponUnlockTitle: +1 WEAPON
+  weaponUnlockDescription: Adds 1 Gun (Resets Fire Rate)
+  fireRateAccentColor: {r: 0.68, g: 0.56, b: 1, a: 1}
+  weaponUnlockAccentColor: {r: 1, g: 0.78, b: 0.22, a: 1}

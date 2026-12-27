@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83f5988fb1089df43b17d375e8b3cb8d, type: 3}
+  m_Name: Weapon_ScatterBlaster
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Weapons.WeaponData
+  weaponName: Scatter Blaster
+  weaponSprite: {fileID: 21300000, guid: 61692b2da89cbd44e90f3b03d6a42181, type: 3}
+  weaponTint: {r: 1, g: 1, b: 1, a: 1}
+  weaponScale: 0.92
+  weaponPrefab: {fileID: 5974404492724507662, guid: f08dd59137a7f0144ab71fd62d8056a2, type: 3}
+  baseDamage: 34
+  range: 4.4
+  fireRate: 1.45
+  aimTurnSpeed: 720
+  projectilePrefab: {fileID: 6457786440603757253, guid: 226aa3e7cfdd5ad4f9f9ba4775ec0538, type: 3}
+  projectileSpeed: 20
+  projectileRangeBuffer: 1.1
+  projectileScale: 0.62
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
+  muzzleOffset: 0.48
+  overrideEnemyHitSlow: 1
+  hitSlowMultiplier: 0.15
+  hitSlowDuration: 0.1
+  recoilDistance: 0.18
+  recoilRecoverySpeed: 14
+  muzzleFlashVfxPrefab: {fileID: 5044373291745904257, guid: 8a312139a5394a34aba087923823d8e0, type: 3}

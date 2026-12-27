@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2cfd59262d2364b98bb8ff111aaa78, type: 3}
+  m_Name: Enemy_LaserSniper
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Enemies.EnemyData
+  enemyName: Laser Sniper
+  enemyPrefab: {fileID: 2460064866396757562, guid: c8334a157148ab84c99bcf9f4b35e5e4, type: 3}
+  enemySprite: {fileID: 5629086150502268828, guid: d968dc5e03adf5042a31210a120a8665, type: 3}
+  primaryColor: {r: 1, g: 1, b: 1, a: 1}
+  secondaryColor: {r: 0.24, g: 0.88, b: 1, a: 1}
+  visualScale: 1
+  colliderRadius: 0.45
+  maxHealth: 52
+  contactDamage: 11
+  moveSpeed: 2.35
+  xpValue: 16
+  xpOrbCount: 2
+  immuneToHitSlow: 0
+  hitSlowMultiplier: 0.15
+  hitSlowDuration: 0.1
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  hitFlashDuration: 0.08
+  hitPunchScale: 1.22
+  hitPunchDuration: 0.09
+  hitShakeOffset: 0.07
+  separationRadius: 0.95
+  separationForce: 3.2
+  minWaveToAppear: 4
+  spawnCost: 6
+  spawnWeight: 0.75
+  minSpawnDistanceFromPlayer: 4
+  dashTriggerRange: 5.5
+  dashTelegraphDuration: 0.65
+  dashSpeed: 13.5
+  dashDuration: 0.42
+  dashCooldown: 1.35
+  dashTelegraphColor: {r: 1, g: 0.92, b: 0.35, a: 1}
+  immuneToHitSlowWhileDashing: 1
+  shooterPreferredDistance: 6.5
+  shooterDistanceTolerance: 1.4
+  shooterStrafeSpeedMultiplier: 0.7
+  shooterFireInterval: 1.9
+  shooterProjectileDamageMultiplier: 1
+  shooterProjectileSpeed: 8.5
+  shooterProjectileLifetime: 3.2
+  shooterProjectileScale: 0.36
+  shooterProjectileColor: {r: 1, g: 0.42, b: 0.95, a: 1}
+  shooterProjectilePrefab: {fileID: 0}
+  laserPreferredRange: 9.2
+  laserMinRange: 5.4
+  laserWarningDuration: 1.2
+  laserAimLockFraction: 0.28
+  laserActiveDuration: 0.35
+  laserCooldown: 2.1
+  laserMaxLength: 55
+  laserWarningWidth: 0.09
+  laserBeamWidth: 0.5
+  laserDamageMultiplier: 1.55
+  laserWarningColor: {r: 1, g: 0.28, b: 0.24, a: 0.78}
+  laserWarningLockColor: {r: 1, g: 0.94, b: 0.36, a: 0.98}
+  laserWarningBlinkSpeed: 16
+  laserChargeGlowScale: 0.68
+  laserBeamColor: {r: 1, g: 0.16, b: 0.32, a: 1}
+  bomberWanderInterval: 1.8
+  bomberPreferredDistanceFromPlayer: 5.5
+  eggLayInterval: 2.6
+  maxActiveEggsPerBomber: 3
+  eggFuseDuration: 1.85
+  eggExplosionRadius: 2.4
+  eggDamageMultiplier: 1.35
+  eggWarningColor: {r: 1, g: 0.45, b: 0.12, a: 0.38}
+  eggNormalColor: {r: 0.56, g: 0.92, b: 0.38, a: 1}
+  eggBlinkColor: {r: 1, g: 0.18, b: 0.15, a: 1}
+  eggBlinkStartFrequency: 2.5
+  eggBlinkEndFrequency: 14
+  eggBlinkScalePulse: 0.18
+  eggPrefab: {fileID: 0}
+  hitVfxPrefab: {fileID: 1851522320784076262, guid: 069806a7cea8d7f4dbf8265b6855f61a, type: 3}
+  deathVfxPrefab: {fileID: 4799775276256648438, guid: f807dd3abe21bb345a418f961783b81b, type: 3}
