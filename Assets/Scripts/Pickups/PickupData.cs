@@ -8,9 +8,6 @@ namespace ArenaSurvivor.Pickups
         Health
     }
 
-    /// <summary>
-    /// Data-driven configuration for collectible arena pickups (XP crystals, Health repair crystals).
-    /// </summary>
     [CreateAssetMenu(fileName = "PickupData", menuName = "Arena Survivor/Pickup Data", order = 6)]
     public class PickupData : ScriptableObject
     {

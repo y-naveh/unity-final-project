@@ -6,10 +6,6 @@ using ArenaSurvivor.Core;
 
 namespace ArenaSurvivor.UI
 {
-    /// <summary>
-    /// Displays distinct, minimal Victory (Kills only) and Defeat (Wave Reached only) end screens
-    /// with unscaled-time fade-in and Restart / Main Menu controls.
-    /// </summary>
     public class GameOverUI : MonoBehaviour
     {
         [Header("Panel & Header")]
@@ -61,6 +57,12 @@ namespace ArenaSurvivor.UI
                 if (panelCanvasGroup == null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
                 panelRoot.SetActive(false);
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (restartButton != null) restartButton.onClick.RemoveListener(OnRestartClicked);
+            if (mainMenuButton != null) mainMenuButton.onClick.RemoveListener(OnMainMenuClicked);
         }
 
         private void OnValidate()

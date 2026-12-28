@@ -253,7 +253,13 @@ namespace ArenaSurvivor.Enemies
         {
             for (int i = ActiveEggs.Count - 1; i >= 0; i--)
             {
-                if (ActiveEggs[i] != null) Destroy(ActiveEggs[i].gameObject);
+                ExplodingEgg egg = ActiveEggs[i];
+                if (egg == null) continue;
+
+                egg.detonated = true;
+                egg.StopBlinkCoroutine();
+                egg.gameObject.SetActive(false);
+                Destroy(egg.gameObject);
             }
             ActiveEggs.Clear();
         }

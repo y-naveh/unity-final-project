@@ -2,9 +2,6 @@ using UnityEngine;
 
 namespace ArenaSurvivor.Core
 {
-    /// <summary>
-    /// Plays a one-shot animated sprite effect and destroys itself once the clip finishes.
-    /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public class AnimatedVFX : MonoBehaviour
     {
@@ -45,7 +42,7 @@ namespace ArenaSurvivor.Core
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        /// <summary>Scales the VFX so one sprite frame spans the exact world diameter (e.g., eggExplosionRadius * 2).</summary>
+        // Scales one sprite frame to span the exact world diameter (e.g., eggExplosionRadius * 2)
         public void SetWorldDiameter(float worldDiameter)
         {
             float targetDiameter = Mathf.Max(0.2f, worldDiameter);

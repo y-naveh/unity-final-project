@@ -5,9 +5,6 @@ using ArenaSurvivor.Core;
 
 namespace ArenaSurvivor.UI
 {
-    /// <summary>
-    /// Controls the Pause menu overlay with Resume, Restart, and Main Menu actions.
-    /// </summary>
     public class PauseMenuUI : MonoBehaviour
     {
         [Header("Panel & Buttons")]
@@ -21,6 +18,13 @@ namespace ArenaSurvivor.UI
             if (resumeButton != null) resumeButton.onClick.AddListener(OnResumeClicked);
             if (restartButton != null) restartButton.onClick.AddListener(OnRestartClicked);
             if (mainMenuButton != null) mainMenuButton.onClick.AddListener(OnMainMenuClicked);
+        }
+
+        private void OnDestroy()
+        {
+            if (resumeButton != null) resumeButton.onClick.RemoveListener(OnResumeClicked);
+            if (restartButton != null) restartButton.onClick.RemoveListener(OnRestartClicked);
+            if (mainMenuButton != null) mainMenuButton.onClick.RemoveListener(OnMainMenuClicked);
         }
 
         private void OnEnable()

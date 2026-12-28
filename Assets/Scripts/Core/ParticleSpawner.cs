@@ -2,10 +2,6 @@ using UnityEngine;
 
 namespace ArenaSurvivor.Core
 {
-    /// <summary>
-    /// Reusable component that instantiates and plays a ParticleSystem prefab burst at a world position
-    /// and cleans it up automatically once playback completes.
-    /// </summary>
     public class ParticleSpawner : MonoBehaviour
     {
         [Header("Particle Prefab")]
@@ -25,15 +21,12 @@ namespace ArenaSurvivor.Core
             fallbackLifetime = Mathf.Max(0.1f, fallbackLifetime);
         }
 
-        /// <summary>Spawns the primary particle burst at <paramref name="position"/> using defaultTint.</summary>
         public void SpawnParticles(Vector3 position) =>
             SpawnPrefab(particlePrefab, position, defaultTint, overrideStartColor);
 
-        /// <summary>Spawns the primary particle burst at <paramref name="position"/> tinted with <paramref name="tintColor"/>.</summary>
         public void SpawnParticles(Vector3 position, Color tintColor) =>
             SpawnPrefab(particlePrefab, position, tintColor, applyTint: true);
 
-        /// <summary>Spawns the secondary particle burst at <paramref name="position"/> tinted with <paramref name="tintColor"/>.</summary>
         public void SpawnSecondaryParticles(Vector3 position, Color tintColor) =>
             SpawnPrefab(secondaryParticlePrefab != null ? secondaryParticlePrefab : particlePrefab, position, tintColor, applyTint: true);
 

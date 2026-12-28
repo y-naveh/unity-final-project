@@ -46,6 +46,14 @@ namespace ArenaSurvivor.UI
             if (panelRoot != null) panelRoot.SetActive(false);
         }
 
+        private void OnDestroy()
+        {
+            for (int i = 0; i < cards.Length; i++)
+            {
+                if (cards[i].cardButton != null) cards[i].cardButton.onClick.RemoveAllListeners();
+            }
+        }
+
         private void OnEnable()
         {
             GameEvents.OnGameStateChanged += HandleGameStateChanged;

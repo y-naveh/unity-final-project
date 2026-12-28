@@ -5,9 +5,6 @@ using ArenaSurvivor.Core;
 
 namespace ArenaSurvivor.UI
 {
-    /// <summary>
-    /// Controls the Start Screen overlay showing the game title, Start button, and Quit button.
-    /// </summary>
     public class MainMenuUI : MonoBehaviour
     {
         [Header("Panel & Cover Art")]
@@ -25,6 +22,12 @@ namespace ArenaSurvivor.UI
         {
             if (startButton != null) startButton.onClick.AddListener(OnStartClicked);
             if (quitButton != null) quitButton.onClick.AddListener(OnQuitClicked);
+        }
+
+        private void OnDestroy()
+        {
+            if (startButton != null) startButton.onClick.RemoveListener(OnStartClicked);
+            if (quitButton != null) quitButton.onClick.RemoveListener(OnQuitClicked);
         }
 
         private void OnEnable()

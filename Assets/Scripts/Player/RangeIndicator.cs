@@ -48,9 +48,10 @@ namespace ArenaSurvivor.Player
         {
             if (lineRenderer == null) return;
 
-            bool hiddenByDeath = GameManager.Instance != null &&
-                (GameManager.Instance.CurrentState == GameState.PlayerDying || GameManager.Instance.CurrentState == GameState.GameOver);
-            bool visible = showRangeIndicator && !hiddenByDeath;
+            GameState state = GameManager.Instance != null ? GameManager.Instance.CurrentState : GameState.Playing;
+            bool hiddenByState = state == GameState.MainMenu || state == GameState.PlayerDying ||
+                                 state == GameState.GameOver || state == GameState.Victory;
+            bool visible = showRangeIndicator && !hiddenByState;
 
             lineRenderer.enabled = visible;
             if (!visible) return;
@@ -65,7 +66,6 @@ namespace ArenaSurvivor.Player
 
         private void ApplyAppearanceAndGeometry(bool force)
         {
-            lineRenderer.enabled = showRangeIndicator;
             lineRenderer.startColor = ringColor;
             lineRenderer.endColor = ringColor;
             lineRenderer.startWidth = ringWidth;

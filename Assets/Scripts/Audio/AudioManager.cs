@@ -43,13 +43,9 @@ namespace ArenaSurvivor.Audio
         private int xpStreakCount;
         private float currentBgmDuck = 1f;
         private float bgmTrackFade = 1f;
-        private float userMusicVolume = 1f;
-        private float userSfxVolume = 1f;
         private AudioClip pendingBgmClip;
         private bool hasPendingTrackSwitch;
 
-        public float MusicVolume => userMusicVolume;
-        public float SFXVolume => userSfxVolume;
         public bool IsVoicePlaying => voiceSource != null && voiceSource.isPlaying;
         public float IntroVoiceDuration => audioLibrary != null && audioLibrary.introVoiceClip != null ? audioLibrary.introVoiceClip.length : 0f;
 
@@ -61,8 +57,6 @@ namespace ArenaSurvivor.Audio
                 return;
             }
             Instance = this;
-            userMusicVolume = SaveData.LoadMusicVolume();
-            userSfxVolume = SaveData.LoadSfxVolume();
             EnsureAudioSources();
         }
 
@@ -74,21 +68,6 @@ namespace ArenaSurvivor.Audio
             playerDyingBgmMultiplier = Mathf.Clamp01(playerDyingBgmMultiplier);
             bgmFadeDuration = Mathf.Clamp(bgmFadeDuration, 0.05f, 1.5f);
             bgmCrossfadeDuration = Mathf.Clamp(bgmCrossfadeDuration, 0.05f, 1.5f);
-        }
-
-        /// <summary>Updates and persists the user's Music volume multiplier [0..1] while preserving BGM ducking.</summary>
-        public void ChangeMusicVolume(float volume)
-        {
-            userMusicVolume = Mathf.Clamp01(volume);
-            SaveData.SaveMusicVolume(userMusicVolume);
-            ApplyCurrentBgmVolume();
-        }
-
-        /// <summary>Updates and persists the user's SFX volume multiplier [0..1].</summary>
-        public void ChangeSFXVolume(float volume)
-        {
-            userSfxVolume = Mathf.Clamp01(volume);
-            SaveData.SaveSfxVolume(userSfxVolume);
         }
 
         private void OnEnable()
@@ -151,7 +130,7 @@ namespace ArenaSurvivor.Audio
         private void ApplyCurrentBgmVolume()
         {
             if (bgmSource == null || audioLibrary == null) return;
-            bgmSource.volume = audioLibrary.masterVolume * audioLibrary.bgmVolume * userMusicVolume * currentBgmDuck * bgmTrackFade;
+            bgmSource.volume = audioLibrary.masterVolume * audioLibrary.bgmVolume * currentBgmDuck * bgmTrackFade;
         }
 
         private float ComputeTargetBgmDuck()
@@ -377,7 +356,7 @@ namespace ArenaSurvivor.Audio
             float maxPitch = Mathf.Max(slot.pitchMin, slot.pitchMax);
             targetSource.pitch = Mathf.Clamp(Random.Range(minPitch, maxPitch) + pitchOffset, 0.5f, 2f);
 
-            float finalVolume = Mathf.Clamp01(slot.volume * audioLibrary.sfxVolume * audioLibrary.masterVolume * userSfxVolume);
+            float finalVolume = Mathf.Clamp01(slot.volume * audioLibrary.sfxVolume * audioLibrary.masterVolume);
             targetSource.PlayOneShot(slot.clip, finalVolume);
         }
     }

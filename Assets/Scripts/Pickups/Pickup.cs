@@ -6,10 +6,6 @@ using ArenaSurvivor.Player;
 
 namespace ArenaSurvivor.Pickups
 {
-    /// <summary>
-    /// Unified data-driven arena pickup supporting XP and Health crystals via PickupData.
-    /// Uses scaled Time.deltaTime for despawn blinking and pauses expiration once magnetized toward the player.
-    /// </summary>
     [RequireComponent(typeof(Collider2D))]
     public class Pickup : MonoBehaviour
     {
@@ -62,7 +58,6 @@ namespace ArenaSurvivor.Pickups
 
         public PickupType Type => data != null ? data.pickupType : PickupType.XP;
 
-        /// <summary>Number of currently active XP pickups on the arena floor.</summary>
         public static int ActiveXPCount
         {
             get
@@ -122,13 +117,11 @@ namespace ArenaSurvivor.Pickups
             ActivePickups.Remove(this);
         }
 
-        /// <summary>Configures this pickup from a PickupData asset and optional amount override.</summary>
         public void Initialize(PickupData pickupData, int overrideAmount = -1)
         {
             Initialize(pickupData, overrideAmount, null);
         }
 
-        /// <summary>Configures this pickup from a PickupData asset, optional amount override, and target player.</summary>
         public void Initialize(PickupData pickupData, int overrideAmount, Transform targetPlayer)
         {
             data = pickupData != null ? pickupData : defaultData;
@@ -188,7 +181,6 @@ namespace ArenaSurvivor.Pickups
             transform.localScale = Vector3.one * visualScale;
         }
 
-        /// <summary>Immediately pulls this pickup to the player and cancels despawn expiration.</summary>
         public void MagnetizeToPlayer()
         {
             if (collected) return;
@@ -349,7 +341,6 @@ namespace ArenaSurvivor.Pickups
             if (AudioManager.Instance != null) AudioManager.Instance.PlayHealPickup();
         }
 
-        /// <summary>Magnetizes all active XP pickups on the arena floor to the player.</summary>
         public static void MagnetizeAllXPToPlayer()
         {
             for (int i = 0; i < ActivePickups.Count; i++)
@@ -359,22 +350,30 @@ namespace ArenaSurvivor.Pickups
             }
         }
 
-        /// <summary>Destroys all active pickups of the given type cleanly.</summary>
         public static void ClearPickups(PickupType pickupType)
         {
             for (int i = ActivePickups.Count - 1; i >= 0; i--)
             {
                 Pickup pickup = ActivePickups[i];
-                if (pickup != null && pickup.Type == pickupType) Destroy(pickup.gameObject);
+                if (pickup == null || pickup.Type != pickupType) continue;
+
+                // Deactivate immediately so cleared pickups cannot trigger or count before end-of-frame Destroy
+                pickup.collected = true;
+                pickup.gameObject.SetActive(false);
+                Destroy(pickup.gameObject);
             }
         }
 
-        /// <summary>Destroys all active pickups across the arena cleanly.</summary>
         public static void ClearAllPickups()
         {
             for (int i = ActivePickups.Count - 1; i >= 0; i--)
             {
-                if (ActivePickups[i] != null) Destroy(ActivePickups[i].gameObject);
+                Pickup pickup = ActivePickups[i];
+                if (pickup == null) continue;
+
+                pickup.collected = true;
+                pickup.gameObject.SetActive(false);
+                Destroy(pickup.gameObject);
             }
             ActivePickups.Clear();
         }

@@ -155,7 +155,11 @@ namespace ArenaSurvivor.Weapons
             for (int i = ActiveProjectiles.Count - 1; i >= 0; i--)
             {
                 Projectile p = ActiveProjectiles[i];
-                if (p != null && p.Owner == ProjectileOwner.Enemy) Destroy(p.gameObject);
+                if (p == null || p.Owner != ProjectileOwner.Enemy) continue;
+
+                p.hasHit = true;
+                p.gameObject.SetActive(false);
+                Destroy(p.gameObject);
             }
         }
 
@@ -163,7 +167,12 @@ namespace ArenaSurvivor.Weapons
         {
             for (int i = ActiveProjectiles.Count - 1; i >= 0; i--)
             {
-                if (ActiveProjectiles[i] != null) Destroy(ActiveProjectiles[i].gameObject);
+                Projectile p = ActiveProjectiles[i];
+                if (p == null) continue;
+
+                p.hasHit = true;
+                p.gameObject.SetActive(false);
+                Destroy(p.gameObject);
             }
             ActiveProjectiles.Clear();
         }

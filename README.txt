@@ -46,10 +46,11 @@ Core Gameplay Loop & Arena:
   - Thruster Dash (SPACE or Left Click): Coroutine-driven burst movement via
     Rigidbody2D in FixedUpdate with faded cyan-blue TrailRenderer streak and
     brief invulnerability frames to dodge shots, contact hits, and sniper beams.
-  - Salvage Parts Dropped on the Deck (12s lifetime, 3s warning blink; timer
-    pauses when pulled by magnet and never ticks down while paused):
-      - BLUE Crystals : Upgrade robot (XP / Upgrades)
-      - RED Crystals  : Repair hull (+15 HP; 6% drop chance)
+  - Salvage Parts Dropped on the Deck (mutually exclusive roll per kill via
+    GameBalanceConfig.healthCrystalDropChance; static on the floor until their
+    final 3s warning blink over a 12s scaled-time lifetime, paused when pulled):
+      - RED Crystals  : Repair hull (+15 HP; 6% drop chance, Pickup_Health)
+      - BLUE Crystals : Upgrade robot (XP / Upgrades; 94% chance, Pickup_XP)
   - 4 Alien Intruder Types (inheriting from EnemyBase + shared Health):
       1. Dasher (Wave 1+)       : High-HP rusher with long, fast lunge dash;
                                   immune to Hit-Slow.
@@ -105,7 +106,8 @@ Core Gameplay Loop & Arena:
                                   Assets/Scripts/Enemies/AlienSplatPool.cs
   ScriptableObjects               Assets/Settings/ScriptableObjects/
                                   (GameBalanceConfig, PlayerConfig, WeaponData,
-                                   EnemyData x4, WaveSystemConfig, UpgradeConfig)
+                                   EnemyData x4, PickupData x2, WaveSystemConfig,
+                                   UpgradeConfig)
                                   Assets/Audio/AudioLibrary.asset
   Prefabs & Object Pooling        Assets/Prefabs/ (Player, Enemies, Weapons,
                                    Projectiles, Pickups, VFX, UI)
@@ -120,7 +122,7 @@ Core Gameplay Loop & Arena:
                                   Assets/Scripts/Core/AnimatedVFX.cs
   Audio System & Unscaled         Assets/Scripts/Audio/AudioManager.cs
   Volume Ducking / Crossfade      (Menu/Game/End BGM, Pause/Upgrade/VO ducking,
-                                   ChangeMusicVolume, ChangeSFXVolume, Click.ogg)
+                                   Click.ogg, pitched Collect.ogg for XP/Heal)
   ParticleSystem, TrailRenderer   Assets/Scripts/Core/ParticleSpawner.cs
   & ParticleSpawner               Assets/Prefabs/Player/Player.prefab (DashTrail)
                                   Assets/Prefabs/VFX/VFX_*.prefab (World space,
@@ -132,8 +134,6 @@ Core Gameplay Loop & Arena:
                                   EnemyBase (hit flash), DasherEnemy,
                                   ExplodingEgg, GameOverUI (fade-in)
   Smooth Camera Follow (Lerp)     Assets/Scripts/Core/CameraController.cs
-  PlayerPrefs Persistency         Assets/Scripts/Core/SaveData.cs
-                                  (BestWave, BestKills, MusicVolume, SFXVolume)
   Inspector Attributes &          [Header], [Tooltip], [Range], [Min], [Space],
   OnValidate()                    [RequireComponent], and OnValidate() across
                                   core scripts and ScriptableObject configs

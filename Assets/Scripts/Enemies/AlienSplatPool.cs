@@ -4,10 +4,6 @@ using ArenaSurvivor.Core;
 
 namespace ArenaSurvivor.Enemies
 {
-    /// <summary>
-    /// FIFO object pool for persistent alien death slime splats.
-    /// Keeps active splats capped at maxActiveSplats by recycling the oldest puddle cleanly.
-    /// </summary>
     public class AlienSplatPool : MonoBehaviour
     {
         public static AlienSplatPool Instance { get; private set; }
@@ -85,19 +81,16 @@ namespace ArenaSurvivor.Enemies
             if (clearSplatsBetweenWaves) ClearAllSplats();
         }
 
-        /// <summary>Spawns a pooled slime splat at <paramref name="position"/> if a pool exists in the scene.</summary>
         public static void TrySpawnSplat(Vector3 position)
         {
             if (Instance != null) Instance.SpawnSplat(position);
         }
 
-        /// <summary>Hides all active splats across the arena and returns them to the pool.</summary>
         public static void ClearAllActiveSplats()
         {
             if (Instance != null) Instance.ClearAllSplats();
         }
 
-        /// <summary>Acquires or recycles the oldest splat and plays its 4-frame animation at <paramref name="position"/>.</summary>
         public void SpawnSplat(Vector3 position)
         {
             if (splatPrefab == null || splatFrames == null || splatFrames.Length == 0) return;
@@ -111,7 +104,6 @@ namespace ArenaSurvivor.Enemies
             splat.Play(position, splatFrames, animationFps, splatAlpha, scale, flipX, sortingOrder);
         }
 
-        /// <summary>Returns every active splat to the inactive pool without destroying objects.</summary>
         public void ClearAllSplats()
         {
             while (activeQueue.Count > 0)

@@ -9,11 +9,6 @@ using ArenaSurvivor.Player;
 
 namespace ArenaSurvivor.Enemies
 {
-    /// <summary>
-    /// Abstract base class shared by all enemy types (Dasher, Shooter, LaserSniper, EggBomber).
-    /// Delegates hit points to the shared Health component and handles Hit-Slow, separation, contact damage,
-    /// variant visuals, pooled slime splats, and pickup drops.
-    /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(Health))]
     public abstract class EnemyBase : MonoBehaviour
     {
@@ -120,7 +115,6 @@ namespace ArenaSurvivor.Enemies
             }
         }
 
-        /// <summary>Configures stats, wave scaling, hue variant modifiers, and shared Health for a newly spawned enemy.</summary>
         public virtual void Initialize(
             EnemyData data,
             Transform target,
@@ -305,7 +299,6 @@ namespace ArenaSurvivor.Enemies
             return Vector2.ClampMagnitude(push * sepForce, sepForce);
         }
 
-        /// <summary>Applies damage via the shared Health component and triggers Hit-Slow micro-stagger.</summary>
         public virtual void TakeDamage(float damage, float? hitSlowMultOverride = null, float? hitSlowDurOverride = null)
         {
             if (!IsAlive || damage <= 0f || health == null) return;
@@ -498,7 +491,6 @@ namespace ArenaSurvivor.Enemies
             return new Vector3(clamped.x, clamped.y, 0f);
         }
 
-        /// <summary>Removes the enemy cleanly at wave end without awarding kill count or XP drops.</summary>
         public virtual void DespawnCleanly(bool playVfx = true)
         {
             if (!IsAlive) return;
@@ -512,10 +504,11 @@ namespace ArenaSurvivor.Enemies
                 SpawnEnemyParticles(isDeath: false, tint);
             }
 
+            // Deactivate immediately so despawned enemies cannot deal contact damage on a same-frame Restart
+            gameObject.SetActive(false);
             Destroy(gameObject);
         }
 
-        /// <summary>Despawns all currently active enemies in the arena.</summary>
         public static void DespawnAllEnemies(bool playVfx)
         {
             for (int i = ActiveEnemies.Count - 1; i >= 0; i--)

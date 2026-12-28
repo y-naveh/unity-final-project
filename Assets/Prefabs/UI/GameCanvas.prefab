@@ -11412,4 +11412,4 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1.24
-  m_Text: "<color=#6CE5FF><b>[ CONTROLS // KEYBOARD + MOUSE ]</b></color>\n\n  - <b>WASD / ARROWS</b> : Move robot\n\n  - <b>SPACE / LEFT CLICK</b> : Thruster Dash (dodge shots & lasers)\n\n  - <b>AUTO-TARGET</b> : Weapons aim & fire automatically\n\n  - <b>MOUSE (or 1-5)</b> : Select upgrades & menus\n\n  - <b>ESC</b> : Pause & Music / SFX volume sliders\n\n<color=#8EB8D4><i>Tip: Dash grants brief invulnerability to slip through projectiles and sniper beams.</i></color>"
+  m_Text: "<color=#6CE5FF><b>[ CONTROLS // KEYBOARD + MOUSE ]</b></color>\n\n  - <b>WASD / ARROWS</b> : Move robot\n\n  - <b>SPACE / LEFT CLICK</b> : Thruster Dash (dodge shots & lasers)\n\n  - <b>AUTO-TARGET</b> : Weapons aim & fire automatically\n\n  - <b>MOUSE (or 1-5)</b> : Select upgrades & menus\n\n  - <b>ESC</b> : Pause / Resume\n\n<color=#8EB8D4><i>Tip: Dash grants brief invulnerability to slip through projectiles and sniper beams.</i></color>"

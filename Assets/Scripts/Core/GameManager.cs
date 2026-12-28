@@ -43,10 +43,6 @@ namespace ArenaSurvivor.Core
         public bool HasCompletedSessionIntro => hasCompletedSessionIntro;
         public GameBalanceConfig BalanceConfig => balanceConfig;
         public int EnemiesDefeated { get; private set; }
-        public float TimeSurvived { get; private set; }
-        public int BestWave { get; private set; }
-        public int BestKills { get; private set; }
-        public bool IsNewBestWaveThisRun { get; private set; }
 
         private static bool hasCompletedSessionIntro;
 
@@ -66,8 +62,6 @@ namespace ArenaSurvivor.Core
             }
             Instance = this;
             Time.timeScale = 1f;
-            BestWave = SaveData.LoadBestWave();
-            BestKills = SaveData.LoadBestKills();
         }
 
         private void OnValidate()
@@ -78,15 +72,11 @@ namespace ArenaSurvivor.Core
         private void OnEnable()
         {
             GameEvents.OnLevelUp += HandleLevelUp;
-            GameEvents.OnWaveStarted += HandleWaveStarted;
-            GameEvents.OnWaveEnded += HandleWaveEnded;
         }
 
         private void OnDisable()
         {
             GameEvents.OnLevelUp -= HandleLevelUp;
-            GameEvents.OnWaveStarted -= HandleWaveStarted;
-            GameEvents.OnWaveEnded -= HandleWaveEnded;
         }
 
         private void OnDestroy()
@@ -99,12 +89,6 @@ namespace ArenaSurvivor.Core
         private void OnApplicationQuit()
         {
             Time.timeScale = 1f;
-            SaveData.Flush();
-        }
-
-        private void OnApplicationPause(bool pauseStatus)
-        {
-            if (pauseStatus) SaveData.Flush();
         }
 
         private void Start()
@@ -117,23 +101,17 @@ namespace ArenaSurvivor.Core
 
         private void Update()
         {
-            if (CurrentState == GameState.Playing)
-            {
-                TimeSurvived += Time.deltaTime;
-            }
+            if (!InputHelper.WasPausePressed()) return;
 
-            if (InputHelper.WasPausePressed())
+            if (CurrentState == GameState.Playing || CurrentState == GameState.Paused)
             {
-                if (CurrentState == GameState.Playing || CurrentState == GameState.Paused)
-                {
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayUIClick();
-                    TogglePause();
-                }
-                else if (CurrentState == GameState.HowToPlay && (controlsRulesUI == null || !controlsRulesUI.IsCutscenePlaying))
-                {
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayUIClick();
-                    ReturnToMainMenu();
-                }
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayUIClick();
+                TogglePause();
+            }
+            else if (CurrentState == GameState.HowToPlay && (controlsRulesUI == null || !controlsRulesUI.IsCutscenePlaying))
+            {
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayUIClick();
+                ReturnToMainMenu();
             }
         }
 
@@ -177,8 +155,6 @@ namespace ArenaSurvivor.Core
             ClearAllDynamicEntities();
 
             EnemiesDefeated = 0;
-            TimeSurvived = 0f;
-            IsNewBestWaveThisRun = false;
 
             if (upgradeManager != null) upgradeManager.ClearUpgradeQueue();
             if (arenaBounds != null) arenaBounds.RebuildArenaGeometry();
@@ -307,48 +283,15 @@ namespace ArenaSurvivor.Core
             if (waveManager != null) waveManager.StopWavesPreserveStats();
 
             int waveReached = waveManager != null ? Mathf.Max(1, waveManager.CurrentWave) : 1;
-            TryUpdateBestWave(waveReached);
-            if (SaveData.TrySaveBestKills(EnemiesDefeated, out int updatedBestKills))
-            {
-                BestKills = updatedBestKills;
-            }
-            else
-            {
-                BestKills = Mathf.Max(BestKills, updatedBestKills);
-            }
-
             SetState(isVictory ? GameState.Victory : GameState.GameOver);
 
             RunStats stats = new RunStats
             {
                 WaveReached = waveReached,
-                BestWave = BestWave,
-                IsNewBestWave = IsNewBestWaveThisRun,
                 IsVictory = isVictory,
-                LevelReached = playerXP != null ? playerXP.CurrentLevel : 1,
-                EnemiesDefeated = EnemiesDefeated,
-                BestKills = BestKills,
-                TimeSurvived = TimeSurvived
+                EnemiesDefeated = EnemiesDefeated
             };
             GameEvents.RaiseGameOver(stats);
-        }
-
-        private void HandleWaveStarted(int waveNumber, bool isChallengeWave, float duration)
-        {
-            TryUpdateBestWave(waveNumber);
-        }
-
-        private void HandleWaveEnded(int completedWave)
-        {
-            TryUpdateBestWave(completedWave);
-        }
-
-        private void TryUpdateBestWave(int wave)
-        {
-            if (!SaveData.TrySaveBestWave(wave, out int updatedBest)) return;
-
-            BestWave = updatedBest;
-            IsNewBestWaveThisRun = true;
         }
 
         private void HandleLevelUp(int newLevel)

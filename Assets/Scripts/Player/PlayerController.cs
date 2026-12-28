@@ -5,9 +5,6 @@ using ArenaSurvivor.Core;
 
 namespace ArenaSurvivor.Player
 {
-    /// <summary>
-    /// Reads New Input System movement and Thruster Dash input in Update and drives Rigidbody2D physics velocity in FixedUpdate.
-    /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerController : MonoBehaviour
     {
@@ -75,7 +72,6 @@ namespace ArenaSurvivor.Player
             if (particleSpawner == null) particleSpawner = GetComponent<ParticleSpawner>();
         }
 
-        /// <summary>Centers the robot in the arena and resets movement, dash state, and visuals for a fresh run.</summary>
         public void ResetPlayer()
         {
             CancelActiveDash();
@@ -105,7 +101,6 @@ namespace ArenaSurvivor.Player
             ConfigureDashTrail();
         }
 
-        /// <summary>Halts robot movement and active dash immediately when player HP reaches zero.</summary>
         public void StopMovementImmediate()
         {
             CancelActiveDash();
@@ -116,7 +111,6 @@ namespace ArenaSurvivor.Player
             SetMovingAnimation(false);
         }
 
-        /// <summary>Adds bonus move speed from upgrades up to PlayerConfig.maxMoveSpeed.</summary>
         public void ApplyMoveSpeedUpgrade(float speedBonus)
         {
             if (speedBonus <= 0f) return;

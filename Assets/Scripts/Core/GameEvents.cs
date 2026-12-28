@@ -8,13 +8,8 @@ namespace ArenaSurvivor.Core
     public struct RunStats
     {
         public int WaveReached;
-        public int BestWave;
-        public bool IsNewBestWave;
         public bool IsVictory;
-        public int LevelReached;
         public int EnemiesDefeated;
-        public int BestKills;
-        public float TimeSurvived;
     }
 
     public static class GameEvents

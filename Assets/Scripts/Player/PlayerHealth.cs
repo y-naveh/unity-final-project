@@ -5,10 +5,6 @@ using ArenaSurvivor.Core;
 
 namespace ArenaSurvivor.Player
 {
-    /// <summary>
-    /// Player-specific health controller built on top of the shared Health component.
-    /// Handles invulnerability frames, passive HP regeneration, hurt feedback, and robot breakdown on death.
-    /// </summary>
     [RequireComponent(typeof(Health))]
     public class PlayerHealth : MonoBehaviour
     {
@@ -83,7 +79,6 @@ namespace ArenaSurvivor.Player
             if (particleSpawner == null) particleSpawner = GetComponent<ParticleSpawner>();
         }
 
-        /// <summary>Resets player health, regeneration, visuals, collider, and weapons for a new run.</summary>
         public void ResetHealth()
         {
             StopHurtCoroutine();
@@ -134,7 +129,6 @@ namespace ArenaSurvivor.Player
             regenAccumulator = 0f;
         }
 
-        /// <summary>Grants silent temporary invulnerability during a Thruster Dash so shots and lasers can be dodged.</summary>
         public void GrantDashInvulnerability(float duration)
         {
             if (IsDead || duration <= 0f || !gameObject.activeInHierarchy) return;
@@ -160,7 +154,6 @@ namespace ArenaSurvivor.Player
             isDashInvulnerable = false;
         }
 
-        /// <summary>Applies damage to the player if alive, playing, and not currently invulnerable.</summary>
         public void TakeDamage(float damage)
         {
             if (damage <= 0f || IsDead || IsInvulnerable || health == null) return;
@@ -169,7 +162,6 @@ namespace ArenaSurvivor.Player
             health.TakeDamage(damage);
         }
 
-        /// <summary>Increases max HP via upgrade and optionally heals by the added amount.</summary>
         public void IncreaseMaxHealth(float bonusAmount, bool healByAmount = true)
         {
             if (health == null || bonusAmount <= 0f) return;
@@ -177,14 +169,12 @@ namespace ArenaSurvivor.Player
             health.IncreaseMaxHealth(bonusAmount, healByAmount);
         }
 
-        /// <summary>Adds passive HP regeneration per second.</summary>
         public void AddHPRegen(float bonusPerSecond)
         {
             if (bonusPerSecond <= 0f) return;
             CurrentHPRegenPerSecond += bonusPerSecond;
         }
 
-        /// <summary>Heals the player up to max HP.</summary>
         public void Heal(float amount)
         {
             if (health == null || amount <= 0f || IsDead) return;

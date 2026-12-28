@@ -65,6 +65,12 @@ namespace ArenaSurvivor.UI
             if (crtFrameOverlay != null) crtFrameOverlay.SetActive(false);
         }
 
+        private void OnDestroy()
+        {
+            if (continueButton != null) continueButton.onClick.RemoveListener(OnContinueClicked);
+            if (backButton != null) backButton.onClick.RemoveListener(OnBackClicked);
+        }
+
         private void OnEnable()
         {
             GameEvents.OnGameStateChanged += HandleGameStateChanged;
