@@ -148,6 +148,12 @@ namespace ArenaSurvivor.UI
 
         private void HandleWaveStarted(int waveNumber, bool isChallengeWave, float duration)
         {
+            if (waveNumber <= 1)
+            {
+                damageFlashAlpha = 0f;
+                SetFlashAlpha(0f);
+            }
+
             if (waveNumberText != null)
             {
                 string waveLabel = waveConfig != null && waveConfig.wavesToWin > 0

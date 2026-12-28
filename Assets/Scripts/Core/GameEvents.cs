@@ -29,7 +29,6 @@ namespace ArenaSurvivor.Core
         public static event Action<float, float, bool> OnWaveTimerUpdated;
         public static event Action<int, int> OnChallengeEnemiesUpdated;
         public static event Action<int> OnWaveEnded;
-        public static event Action<int> OnBestWaveChanged;
         public static event Action<int> OnEnemyDefeated;
         public static event Action<RunStats> OnGameOver;
         public static event Action<List<UpgradeOption>, string, string, bool> OnUpgradeOptionsPresented;
@@ -48,7 +47,6 @@ namespace ArenaSurvivor.Core
             OnWaveTimerUpdated = null;
             OnChallengeEnemiesUpdated = null;
             OnWaveEnded = null;
-            OnBestWaveChanged = null;
             OnEnemyDefeated = null;
             OnGameOver = null;
             OnUpgradeOptionsPresented = null;
@@ -66,7 +64,6 @@ namespace ArenaSurvivor.Core
         public static void RaiseWaveTimerUpdated(float timeRemaining, float totalDuration, bool isEndRush) => OnWaveTimerUpdated?.Invoke(timeRemaining, totalDuration, isEndRush);
         public static void RaiseChallengeEnemiesUpdated(int remainingEnemies, int totalEnemies) => OnChallengeEnemiesUpdated?.Invoke(remainingEnemies, totalEnemies);
         public static void RaiseWaveEnded(int completedWave) => OnWaveEnded?.Invoke(completedWave);
-        public static void RaiseBestWaveChanged(int bestWave) => OnBestWaveChanged?.Invoke(bestWave);
         public static void RaiseEnemyDefeated(int totalEnemiesDefeated) => OnEnemyDefeated?.Invoke(totalEnemiesDefeated);
         public static void RaiseGameOver(RunStats stats) => OnGameOver?.Invoke(stats);
         public static void RaiseUpgradeOptionsPresented(List<UpgradeOption> options, string header, string subtitle, bool isWaveBonus) =>

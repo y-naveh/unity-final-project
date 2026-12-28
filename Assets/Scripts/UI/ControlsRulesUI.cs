@@ -22,7 +22,6 @@ namespace ArenaSurvivor.UI
         [SerializeField] private RectTransform voicePopupRect;
         [SerializeField] private IntroWaveformVisualizer waveformVisualizer;
         [SerializeField] private Text voiceSubtitleText;
-        [SerializeField] private GameObject skipPromptRoot;
 
         [Header("Stage 4: Control Manual")]
         [SerializeField] private GameObject manualBackdropRoot;
@@ -55,8 +54,8 @@ namespace ArenaSurvivor.UI
         private Coroutine warningFlashCoroutine;
         private bool isIntroSequenceActive;
         private bool isWarningDimmed;
-        private bool hasReleasedInitialInput;
-        private float skipUnlockTime;
+
+        public bool IsCutscenePlaying => isIntroSequenceActive;
 
         private void Awake()
         {
@@ -75,24 +74,6 @@ namespace ArenaSurvivor.UI
         {
             GameEvents.OnGameStateChanged -= HandleGameStateChanged;
             StopAllIntroActivity();
-        }
-
-        private void Update()
-        {
-            if (!isIntroSequenceActive) return;
-
-            if (!hasReleasedInitialInput)
-            {
-                if (!InputHelper.IsIntroSkipHeld()) hasReleasedInitialInput = true;
-                return;
-            }
-
-            if (Time.unscaledTime < skipUnlockTime) return;
-
-            if (InputHelper.WasIntroSkipPressed())
-            {
-                EnterControlManualStage();
-            }
         }
 
         private void HandleGameStateChanged(GameState state)
@@ -121,14 +102,10 @@ namespace ArenaSurvivor.UI
 
             isIntroSequenceActive = true;
             isWarningDimmed = false;
-            hasReleasedInitialInput = false;
-            // Require button release plus a short delay so clicking START can never skip Stage 1 on frame 0
-            skipUnlockTime = Time.unscaledTime + 0.35f;
 
             if (manualBackdropRoot != null) manualBackdropRoot.SetActive(false);
             if (manualCardRoot != null) manualCardRoot.SetActive(false);
             if (introViewportRoot != null) introViewportRoot.SetActive(true);
-            if (skipPromptRoot != null) skipPromptRoot.SetActive(true);
             if (pcScreenRoot != null) pcScreenRoot.SetActive(true);
             if (warningPopupRect != null) warningPopupRect.gameObject.SetActive(false);
             if (voicePopupRect != null) voicePopupRect.gameObject.SetActive(false);
@@ -196,7 +173,6 @@ namespace ArenaSurvivor.UI
             RefreshObjectiveBanner();
 
             if (introViewportRoot != null) introViewportRoot.SetActive(false);
-            if (skipPromptRoot != null) skipPromptRoot.SetActive(false);
             if (manualBackdropRoot != null) manualBackdropRoot.SetActive(true);
             if (manualCardRoot != null) manualCardRoot.SetActive(true);
         }

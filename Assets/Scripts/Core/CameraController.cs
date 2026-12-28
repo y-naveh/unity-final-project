@@ -31,11 +31,22 @@ namespace ArenaSurvivor.Core
         private void OnEnable()
         {
             GameEvents.OnCameraShakeRequested += HandleCameraShake;
+            GameEvents.OnGameStateChanged += HandleGameStateChanged;
         }
 
         private void OnDisable()
         {
             GameEvents.OnCameraShakeRequested -= HandleCameraShake;
+            GameEvents.OnGameStateChanged -= HandleGameStateChanged;
+        }
+
+        private void HandleGameStateChanged(GameState state)
+        {
+            if (state == GameState.MainMenu)
+            {
+                shakeTimer = 0f;
+                shakeIntensity = 0f;
+            }
         }
 
         private void ApplyCameraSize()

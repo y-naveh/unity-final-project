@@ -79,8 +79,7 @@ Core Gameplay Loop & Arena:
   W / A / S / D  or  Arrow Keys   Move combat robot inside the spaceship deck
   SPACE  or  Left Mouse Click     Thruster Dash (faded cyan trail + i-frames)
   Auto-Target (Automatic)         Fixed X-formation guns aim & fire automatically
-  Mouse Click  or  1 - 5          Select upgrades, menu buttons & volume sliders
-  SPACE / ENTER / Left Click      Skip computer intro Stages 1-3
+  Mouse Click  or  1 - 5          Select upgrades and menu buttons
   ESC                             Toggle Pause / Resume (or Back from Briefing)
 
 
@@ -111,9 +110,9 @@ Core Gameplay Loop & Arena:
   Prefabs & Object Pooling        Assets/Prefabs/ (Player, Enemies, Weapons,
                                    Projectiles, Pickups, VFX, UI)
                                   Assets/Scripts/Enemies/AlienSplatPool.cs
-  UI, RectTransform & Sliders     Assets/Scripts/UI/ (HUDController, MainMenuUI,
+  UI, RectTransform & Layouts     Assets/Scripts/UI/ (HUDController, MainMenuUI,
                                    ControlsRulesUI 2-column briefing,
-                                   PauseMenuUI + Volume Sliders, UpgradeMenuUI,
+                                   PauseMenuUI, UpgradeMenuUI,
                                    GameOverUI, IntroWaveformVisualizer)
   2D Pixel Art, Animations &      Assets/Art/Sprites/ (Point, Uncompressed,
   UtilityFunctions                Clamp, Multiple) | Assets/Animations/

@@ -129,7 +129,7 @@ namespace ArenaSurvivor.Core
                     if (AudioManager.Instance != null) AudioManager.Instance.PlayUIClick();
                     TogglePause();
                 }
-                else if (CurrentState == GameState.HowToPlay)
+                else if (CurrentState == GameState.HowToPlay && (controlsRulesUI == null || !controlsRulesUI.IsCutscenePlaying))
                 {
                     if (AudioManager.Instance != null) AudioManager.Instance.PlayUIClick();
                     ReturnToMainMenu();
@@ -349,7 +349,6 @@ namespace ArenaSurvivor.Core
 
             BestWave = updatedBest;
             IsNewBestWaveThisRun = true;
-            GameEvents.RaiseBestWaveChanged(BestWave);
         }
 
         private void HandleLevelUp(int newLevel)

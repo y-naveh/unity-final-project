@@ -31,22 +31,6 @@ namespace ArenaSurvivor.Core
             return keyPressed || mousePressed;
         }
 
-        public static bool WasIntroSkipPressed()
-        {
-            Keyboard kb = Keyboard.current;
-            bool keyPressed = kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
-            bool mousePressed = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-            return keyPressed || mousePressed;
-        }
-
-        public static bool IsIntroSkipHeld()
-        {
-            Keyboard kb = Keyboard.current;
-            bool keyHeld = kb != null && (kb.spaceKey.isPressed || kb.enterKey.isPressed || kb.numpadEnterKey.isPressed);
-            bool mouseHeld = Mouse.current != null && Mouse.current.leftButton.isPressed;
-            return keyHeld || mouseHeld;
-        }
-
         public static int GetUpgradeHotkeyIndex()
         {
             Keyboard kb = Keyboard.current;

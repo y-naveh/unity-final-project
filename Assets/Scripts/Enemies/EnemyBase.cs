@@ -420,8 +420,7 @@ namespace ArenaSurvivor.Enemies
             if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyDeath();
             AlienSplatPool.TrySpawnSplat(transform.position);
 
-            SpawnXPDrops();
-            TrySpawnHealthCrystal();
+            SpawnDeathDrop();
 
             if (GameManager.Instance != null) GameManager.Instance.RegisterEnemyDefeated();
             onDeathCallback?.Invoke(this);
@@ -442,11 +441,24 @@ namespace ArenaSurvivor.Enemies
             VFXHelper.SpawnBurst(fallback, transform.position, tint);
         }
 
-        private void SpawnXPDrops()
+        // Mutually exclusive roll: each kill drops EITHER a Red Health crystal (X%) OR Blue XP crystal(s)
+        private void SpawnDeathDrop()
+        {
+            GameBalanceConfig balance = GameManager.Instance != null ? GameManager.Instance.BalanceConfig : null;
+            float healthDropChance = balance != null ? Mathf.Clamp01(balance.healthCrystalDropChance) : 0f;
+
+            if (healthDropChance > 0f && UnityEngine.Random.value < healthDropChance && TrySpawnHealthCrystal(balance))
+            {
+                return;
+            }
+
+            SpawnXPDrops(balance);
+        }
+
+        private void SpawnXPDrops(GameBalanceConfig balance)
         {
             if (pickupPrefab == null || xpPickupData == null) return;
 
-            GameBalanceConfig balance = GameManager.Instance != null ? GameManager.Instance.BalanceConfig : null;
             float scatterRadius = balance != null ? balance.xpDropScatterRadius : 0.45f;
             float totalXp = enemyData != null ? enemyData.xpValue : xpPickupData.defaultAmount;
             int orbCount = enemyData != null ? Mathf.Max(1, enemyData.xpOrbCount) : 1;
@@ -461,14 +473,12 @@ namespace ArenaSurvivor.Enemies
             }
         }
 
-        private void TrySpawnHealthCrystal()
+        private bool TrySpawnHealthCrystal(GameBalanceConfig balance)
         {
-            GameBalanceConfig balance = GameManager.Instance != null ? GameManager.Instance.BalanceConfig : null;
-            if (balance == null || balance.healthPickupData == null || balance.healthCrystalDropChance <= 0f) return;
+            if (balance == null || balance.healthPickupData == null) return false;
 
             Pickup prefab = pickupPrefab != null ? pickupPrefab : balance.pickupPrefab;
-            if (prefab == null) return;
-            if (UnityEngine.Random.value > balance.healthCrystalDropChance) return;
+            if (prefab == null) return false;
 
             Vector3 spawnPos = ClampDropPosition(
                 transform.position + (Vector3)(UnityEngine.Random.insideUnitCircle * balance.healthCrystalScatterRadius)
@@ -476,6 +486,7 @@ namespace ArenaSurvivor.Enemies
             int healAmount = Mathf.Max(1, Mathf.RoundToInt(balance.healthCrystalHealAmount));
             Pickup pickup = Instantiate(prefab, spawnPos, Quaternion.identity);
             pickup.Initialize(balance.healthPickupData, healAmount, playerTarget);
+            return true;
         }
 
         private Vector3 ClampDropPosition(Vector3 pos)

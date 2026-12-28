@@ -56,7 +56,7 @@ namespace ArenaSurvivor.Core
         [Header("Health Crystal Drops")]
         public Pickup pickupPrefab;
         public PickupData healthPickupData;
-        [Tooltip("Chance (0 to 1) for a defeated enemy to drop a red healing crystal.")]
+        [Tooltip("Chance (0 to 1) for a defeated enemy to drop a red healing crystal instead of blue XP crystal(s).")]
         [Range(0f, 1f)] public float healthCrystalDropChance = 0.06f;
         [Tooltip("Amount of HP restored when collecting a red healing crystal.")]
         [Range(1f, 100f)] public float healthCrystalHealAmount = 15f;
