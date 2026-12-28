@@ -475,7 +475,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -200, y: -628}
+  m_AnchoredPosition: {x: -200, y: -712}
   m_SizeDelta: {x: 280, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2872885290720518990
@@ -3234,7 +3234,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 700}
+  m_SizeDelta: {x: 1080, y: 780}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5279473566935355012
 CanvasRenderer:
@@ -6057,8 +6057,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 8, y: -24}
-  m_SizeDelta: {x: -64, y: -248}
+  m_AnchoredPosition: {x: 8, y: -3}
+  m_SizeDelta: {x: -64, y: -258}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8320458345262914397
 CanvasRenderer:
@@ -6100,7 +6100,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.22
+    m_LineSpacing: 1.18
   m_Text: "<color=#6CE5FF><b>[ MISSION & THREAT INTEL ]</b></color>\n\n<color=#FFD866><b>THREAT</b></color>\n  4 types of alien intruders breached the ship and will try to destroy the robot.\n\n<color=#FFD866><b>SALVAGE PARTS</b></color>\n  - <color=#5EC8FF><b>BLUE</b></color> : Upgrade robot (XP / Upgrades)\n  - <color=#FF5C5C><b>RED</b></color> : Repair hull (+HP)\n\n<color=#FFD866><b>SPECIAL VARIANTS</b></color>\n  - <color=#FF6B6B><b>RED</b></color> : Extra Damage (1.5x)\n  - <color=#5EC8FF><b>BLUE</b></color> : Extra Speed (1.4x)\n  - <color=#6BFF7B><b>GREEN</b></color> : Extra Armor (1.8x HP)\n\n<color=#FFD866><b>MISSION RULES</b></color>\n  - <color=#6BFF7B><b>WIN</b></color> : Clear all 10 waves\n  - <color=#FF5C5C><b>LOSE</b></color> : Robot HP reaches 0"
 --- !u!114 &2738805481197623549
 MonoBehaviour:
@@ -6452,8 +6452,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -48}
-  m_SizeDelta: {x: 1020, y: 52}
+  m_AnchoredPosition: {x: 0, y: -44}
+  m_SizeDelta: {x: 1020, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4278725158107034638
 CanvasRenderer:
@@ -7298,7 +7298,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 180, y: -628}
+  m_AnchoredPosition: {x: 180, y: -712}
   m_SizeDelta: {x: 360, y: 68}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7229336533796822763
@@ -7493,8 +7493,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -98}
-  m_SizeDelta: {x: 1020, y: 38}
+  m_AnchoredPosition: {x: 0, y: -92}
+  m_SizeDelta: {x: 1020, y: 36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1677806756015210748
 CanvasRenderer:
@@ -11293,7 +11293,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -24}
+  m_AnchoredPosition: {x: 0, y: -4}
   m_SizeDelta: {x: 2, y: -264}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &910210000000000503
@@ -11368,8 +11368,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -8, y: -24}
-  m_SizeDelta: {x: -64, y: -248}
+  m_AnchoredPosition: {x: -8, y: -3}
+  m_SizeDelta: {x: -64, y: -258}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &910210000000000507
 CanvasRenderer:
@@ -11411,5 +11411,5 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
-    m_LineSpacing: 1.24
-  m_Text: "<color=#6CE5FF><b>[ CONTROLS // KEYBOARD + MOUSE ]</b></color>\n\n  - <b>WASD / ARROWS</b> : Move robot\n\n  - <b>SPACE / LEFT CLICK</b> : Thruster Dash (dodge shots & lasers)\n\n  - <b>AUTO-TARGET</b> : Weapons aim & fire automatically\n\n  - <b>MOUSE (or 1-5)</b> : Select upgrades & menus\n\n  - <b>ESC</b> : Pause / Resume\n\n<color=#8EB8D4><i>Tip: Dash grants brief invulnerability to slip through projectiles and sniper beams.</i></color>"
+    m_LineSpacing: 1.2
+  m_Text: "<color=#6CE5FF><b>[ CONTROLS // KEYBOARD + MOUSE ]</b></color>\n\n  - <b>WASD / ARROWS</b> : Move robot\n\n  - <b>SPACE / LEFT CLICK</b> : Thruster Dash (dodge shots & lasers)\n\n  - <b>AUTO-TARGET</b> : Weapons aim & fire automatically\n\n  - <b>MOUSE (or 1-5)</b> : Select upgrades & menus\n\n  - <b>ESC</b> : Pause menu (Resume / Restart / Main Menu)\n\n<color=#8EB8D4><i>Tip: Dash grants brief invulnerability to slip through projectiles and sniper beams.</i></color>"
