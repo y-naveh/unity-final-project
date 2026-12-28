@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using ArenaSurvivor.Audio;
 using ArenaSurvivor.Core;
 using ArenaSurvivor.Enemies;
 using ArenaSurvivor.Pickups;
@@ -64,7 +63,7 @@ namespace ArenaSurvivor.Waves
             pendingWaveUpgradeNumber = 0;
             challengeSpawnQueue.Clear();
             CancelPendingSpawns();
-            HealthCrystal.ClearAllCrystals();
+            Pickup.ClearPickups(PickupType.Health);
         }
 
         public void StopWavesPreserveStats()
@@ -112,7 +111,7 @@ namespace ArenaSurvivor.Waves
             float minTimer = waveConfig.minTransitionTimerForUpgrade;
             float promptDelay = waveConfig.waveUpgradePromptDelay;
             bool readyForBonus = magnetEnabled
-                ? (XPOrb.ActiveOrbs.Count == 0 || transitionTimer <= minTimer)
+                ? (Pickup.ActiveXPCount == 0 || transitionTimer <= minTimer)
                 : (transitionTimer <= Mathf.Max(minTimer, totalDelay - promptDelay));
 
             if (pendingWaveUpgradeCount > 0 && readyForBonus)
@@ -285,14 +284,13 @@ namespace ArenaSurvivor.Waves
             if (despawnRemainingEnemies) EnemyBase.DespawnAllEnemies(playVfx: true);
             Projectile.ClearEnemyProjectiles();
             ExplodingEgg.ClearAllEggs();
-            HealthCrystal.ClearAllCrystals();
+            Pickup.ClearPickups(PickupType.Health);
 
             bool magnetizeOrbs = balanceConfig != null && balanceConfig.magnetizeOrbsOnWaveEnd;
             bool clearOrbs = balanceConfig == null || balanceConfig.clearOrbsOnWaveEnd;
-            if (magnetizeOrbs) XPOrb.MagnetizeAllToPlayer();
-            else if (clearOrbs) XPOrb.ClearAllOrbs();
+            if (magnetizeOrbs) Pickup.MagnetizeAllXPToPlayer();
+            else if (clearOrbs) Pickup.ClearPickups(PickupType.XP);
 
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayWaveClear();
             GameEvents.RaiseWaveEnded(CurrentWave);
 
             if (waveConfig != null && waveConfig.wavesToWin > 0 && CurrentWave >= waveConfig.wavesToWin)
@@ -440,7 +438,16 @@ namespace ArenaSurvivor.Waves
             EnemyVariantModifiers variant = waveConfig != null
                 ? waveConfig.RollVariantForWave(CurrentWave)
                 : EnemyVariantModifiers.Normal;
-            enemy.Initialize(data, playerTransform, arenaBounds, currentDamageMultiplier, waveConfig.xpOrbPrefab, HandleSpawnedEnemyDied, variant);
+            enemy.Initialize(
+                data,
+                playerTransform,
+                arenaBounds,
+                currentDamageMultiplier,
+                waveConfig.pickupPrefab,
+                waveConfig.xpPickupData,
+                HandleSpawnedEnemyDied,
+                variant
+            );
         }
 
         private void HandleSpawnedEnemyDied(EnemyBase enemy)

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using ArenaSurvivor.Audio;
 
 namespace ArenaSurvivor.Enemies
 {
@@ -138,8 +137,6 @@ namespace ArenaSurvivor.Enemies
             StopTelegraphBlink();
             SetTelegraphColorOverride(true, enemyData.dashTelegraphColor);
             if (telegraphLine != null) telegraphLine.enabled = false;
-
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyDash();
         }
 
         private void BeginCooldown()

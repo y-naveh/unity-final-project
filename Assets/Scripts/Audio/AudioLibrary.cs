@@ -48,24 +48,14 @@ namespace ArenaSurvivor.Audio
 
         [Header("Combat & Weapon SFX")]
         public SoundSlot weaponShoot = SoundSlot.CreateDefault(0.4f, 0.76f, 0.84f, 0.04f);
-        public SoundSlot enemyHit = SoundSlot.CreateDefault(0.45f, 0.9f, 1.15f, 0.035f);
         public SoundSlot enemyDeath = SoundSlot.CreateDefault(0.4f, 0.9f, 1.15f, 0.045f);
         public SoundSlot playerHurt = SoundSlot.CreateDefault(0.9f, 0.95f, 1.05f, 0.1f);
         public SoundSlot playerDeath = SoundSlot.CreateDefault(0.95f, 0.98f, 1.02f, 0.15f);
 
-        [Header("Enemy Ability SFX")]
-        public SoundSlot enemyDash = SoundSlot.CreateDefault(0.65f, 0.92f, 1.08f, 0.08f);
-        public SoundSlot laserCharge = SoundSlot.CreateDefault(0.55f, 0.95f, 1.05f, 0.12f);
-        public SoundSlot laserFire = SoundSlot.CreateDefault(0.8f, 0.94f, 1.06f, 0.08f);
-        public SoundSlot eggExplosion = SoundSlot.CreateDefault(0.85f, 0.88f, 1.06f, 0.06f);
-
         [Header("Progression & UI SFX")]
         public SoundSlot xpPickup = SoundSlot.CreateDefault(0.5f, 0.95f, 1.12f, 0.035f);
-        public SoundSlot healPickup = SoundSlot.CreateDefault(0.65f, 0.96f, 1.06f, 0.08f);
-        public SoundSlot levelUp = SoundSlot.CreateDefault(0.85f, 1f, 1f, 0.15f);
-        public SoundSlot waveClear = SoundSlot.CreateDefault(0.85f, 1f, 1f, 0.2f);
+        public SoundSlot healPickup = SoundSlot.CreateDefault(0.65f, 0.8f, 0.88f, 0.08f);
         public SoundSlot warningAlert = SoundSlot.CreateDefault(0.85f, 1f, 1f, 0.2f);
-        public SoundSlot victoryFanfare = SoundSlot.CreateDefault(0.9f, 1f, 1f, 0.2f);
         public SoundSlot uiClick = SoundSlot.CreateDefault(0.78f, 0.97f, 1.03f, 0.03f);
         public SoundSlot upgradeSelect = SoundSlot.CreateDefault(0.65f, 1.16f, 1.2f, 0.04f);
     }

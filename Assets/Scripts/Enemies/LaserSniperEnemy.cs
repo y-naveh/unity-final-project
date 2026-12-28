@@ -1,5 +1,4 @@
 using UnityEngine;
-using ArenaSurvivor.Audio;
 using ArenaSurvivor.Core;
 using ArenaSurvivor.Player;
 
@@ -173,7 +172,6 @@ namespace ArenaSurvivor.Enemies
             if (chargeGlowRenderer != null) chargeGlowRenderer.enabled = true;
 
             UpdateWarningVisuals(0f, isLocked: false);
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayLaserCharge();
         }
 
         private void BeginActiveBeam()
@@ -195,7 +193,6 @@ namespace ArenaSurvivor.Enemies
             CheckLaserDamage();
 
             VFXHelper.SpawnBurst(enemyData.hitVfxPrefab, beamEndPoint, enemyData.laserBeamColor);
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayLaserFire();
         }
 
         private void BeginCooldown()

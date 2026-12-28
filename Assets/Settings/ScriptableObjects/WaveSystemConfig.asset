@@ -164,4 +164,5 @@ MonoBehaviour:
   redAuraColor: {r: 1, g: 0.2, b: 0.2, a: 0.42}
   blueAuraColor: {r: 0.25, g: 0.65, b: 1, a: 0.42}
   greenAuraColor: {r: 0.25, g: 1, b: 0.35, a: 0.42}
-  xpOrbPrefab: {fileID: 8461856407109667659, guid: d8dfbecd8429cfb42bbb55b5ca5545e4, type: 3}
+  pickupPrefab: {fileID: 7100000000000000102, guid: f1e2d3c4b5a64891a2b3c4d5e6f70105, type: 3}
+  xpPickupData: {fileID: 11400000, guid: f1e2d3c4b5a64891a2b3c4d5e6f70103, type: 2}

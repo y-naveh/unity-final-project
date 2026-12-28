@@ -122,7 +122,8 @@ namespace ArenaSurvivor.Waves
         public Color greenAuraColor = new Color(0.25f, 1f, 0.35f, 0.42f);
 
         [Header("Pickups")]
-        public XPOrb xpOrbPrefab;
+        public Pickup pickupPrefab;
+        public PickupData xpPickupData;
 
         private const int VariantBonusWaveStep = 5;
         private const int VariantExtraBonusWaveStep = 10;

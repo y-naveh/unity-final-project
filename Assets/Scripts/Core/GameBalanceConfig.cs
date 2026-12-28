@@ -54,7 +54,8 @@ namespace ArenaSurvivor.Core
         public bool clearOrbsOnWaveEnd = true;
 
         [Header("Health Crystal Drops")]
-        public HealthCrystal healthCrystalPrefab;
+        public Pickup pickupPrefab;
+        public PickupData healthPickupData;
         [Tooltip("Chance (0 to 1) for a defeated enemy to drop a red healing crystal.")]
         [Range(0f, 1f)] public float healthCrystalDropChance = 0.06f;
         [Tooltip("Amount of HP restored when collecting a red healing crystal.")]

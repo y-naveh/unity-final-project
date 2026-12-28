@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using ArenaSurvivor.Audio;
 using ArenaSurvivor.Core;
 using ArenaSurvivor.Player;
 
@@ -210,7 +209,6 @@ namespace ArenaSurvivor.Enemies
             ApplyAreaDamage();
             SpawnExplosionVisual();
 
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayEggExplosion();
             if (GameManager.Instance != null && GameManager.Instance.BalanceConfig != null)
             {
                 GameEvents.RaiseCameraShakeRequested(

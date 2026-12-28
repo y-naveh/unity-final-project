@@ -309,23 +309,8 @@ namespace ArenaSurvivor.Audio
         public void PlayWeaponShoot(float pitchOffset = 0f) =>
             PlaySlot("weaponShoot", audioLibrary != null ? audioLibrary.weaponShoot : default, pitchOffset);
 
-        public void PlayEnemyHit() =>
-            PlaySlot("enemyHit", audioLibrary != null ? audioLibrary.enemyHit : default);
-
         public void PlayEnemyDeath() =>
             PlaySlot("enemyDeath", audioLibrary != null ? audioLibrary.enemyDeath : default);
-
-        public void PlayEnemyDash() =>
-            PlaySlot("enemyDash", audioLibrary != null ? audioLibrary.enemyDash : default);
-
-        public void PlayLaserCharge() =>
-            PlaySlot("laserCharge", audioLibrary != null ? audioLibrary.laserCharge : default);
-
-        public void PlayLaserFire() =>
-            PlaySlot("laserFire", audioLibrary != null ? audioLibrary.laserFire : default);
-
-        public void PlayEggExplosion() =>
-            PlaySlot("eggExplosion", audioLibrary != null ? audioLibrary.eggExplosion : default);
 
         public void PlayXPPickup()
         {
@@ -336,11 +321,13 @@ namespace ArenaSurvivor.Audio
             PlaySlot("xpPickup", audioLibrary.xpPickup, streakBoost);
         }
 
-        public void PlayHealPickup() =>
-            PlaySlot("healPickup", audioLibrary != null ? audioLibrary.healPickup : default);
-
-        public void PlayLevelUp() =>
-            PlaySlot("levelUp", audioLibrary != null ? audioLibrary.levelUp : default);
+        public void PlayHealPickup()
+        {
+            if (audioLibrary == null) return;
+            SoundSlot slot = audioLibrary.healPickup;
+            if (slot.clip == null) slot.clip = audioLibrary.xpPickup.clip;
+            PlaySlot("healPickup", slot);
+        }
 
         public void PlayPlayerHurt() =>
             PlaySlot("playerHurt", audioLibrary != null ? audioLibrary.playerHurt : default);
@@ -348,14 +335,8 @@ namespace ArenaSurvivor.Audio
         public void PlayPlayerDeath() =>
             PlaySlot("playerDeath", audioLibrary != null ? audioLibrary.playerDeath : default);
 
-        public void PlayWaveClear() =>
-            PlaySlot("waveClear", audioLibrary != null ? audioLibrary.waveClear : default);
-
         public void PlayWarningAlert() =>
             PlaySlot("warningAlert", audioLibrary != null ? audioLibrary.warningAlert : default);
-
-        public void PlayVictory() =>
-            PlaySlot("victoryFanfare", audioLibrary != null ? audioLibrary.victoryFanfare : default);
 
         public void PlayUIClick()
         {

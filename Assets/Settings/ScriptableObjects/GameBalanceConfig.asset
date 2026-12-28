@@ -83,7 +83,8 @@ MonoBehaviour:
   xpPickupMagnetRadius: 1.6
   magnetizeOrbsOnWaveEnd: 0
   clearOrbsOnWaveEnd: 1
-  healthCrystalPrefab: {fileID: 8561856407109667659, guid: e2e6101746a148a7acf35eb1ad06ea7f, type: 3}
+  pickupPrefab: {fileID: 7100000000000000102, guid: f1e2d3c4b5a64891a2b3c4d5e6f70105, type: 3}
+  healthPickupData: {fileID: 11400000, guid: f1e2d3c4b5a64891a2b3c4d5e6f70104, type: 2}
   healthCrystalDropChance: 0.06
   healthCrystalHealAmount: 15
   collectHealthCrystalAtFullHP: 0

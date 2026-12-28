@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e2d3c4b5a64891a2b3c4d5e6f70101, type: 3}
+  m_Name: Pickup_XP
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Pickups.PickupData
+  pickupType: 0
+  defaultAmount: 8
+  sprite: {fileID: 21300000, guid: 07d09052bc5b6494aa7ca5adfa0d1608, type: 3}
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  scale: 0.52
+  sortingOrder: 6
+  spawnCollectSparkle: 1
+  pickupSparkleColor: {r: 0.3, g: 0.8, b: 1, a: 1}

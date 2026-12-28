@@ -300,7 +300,6 @@ namespace ArenaSurvivor.Core
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.StopIntroVoice();
-                if (isVictory) AudioManager.Instance.PlayVictory();
                 AudioManager.Instance.PlayEndMusic();
             }
 
@@ -379,8 +378,6 @@ namespace ArenaSurvivor.Core
             Time.timeScale = 0f;
             SetState(GameState.LevelUp);
 
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelUp();
-
             if (!upgradeManager.TryPresentNextQueuedUpgrade())
             {
                 Time.timeScale = 1f;
@@ -394,7 +391,6 @@ namespace ArenaSurvivor.Core
 
             if (upgradeManager != null && upgradeManager.TryPresentNextQueuedUpgrade())
             {
-                if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelUp();
                 return;
             }
 
@@ -426,8 +422,7 @@ namespace ArenaSurvivor.Core
             AlienSplatPool.ClearAllActiveSplats();
             Projectile.ClearAllProjectiles();
             ExplodingEgg.ClearAllEggs();
-            XPOrb.ClearAllOrbs();
-            HealthCrystal.ClearAllCrystals();
+            Pickup.ClearAllPickups();
         }
     }
 }
