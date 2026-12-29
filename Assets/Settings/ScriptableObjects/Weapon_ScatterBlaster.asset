@@ -27,9 +27,3 @@ MonoBehaviour:
   projectileScale: 0.62
   projectileColor: {r: 1, g: 1, b: 1, a: 1}
   muzzleOffset: 0.48
-  overrideEnemyHitSlow: 1
-  hitSlowMultiplier: 0.15
-  hitSlowDuration: 0.1
-  recoilDistance: 0.18
-  recoilRecoverySpeed: 14
-  muzzleFlashVfxPrefab: {fileID: 5044373291745904257, guid: 8a312139a5394a34aba087923823d8e0, type: 3}

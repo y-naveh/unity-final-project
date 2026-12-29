@@ -377,7 +377,3 @@ MonoBehaviour:
   explosionVfxPrefab: {fileID: 6492888492019969706, guid: 29b316932f4da1f4082f0b9648a62afd, type: 3}
   ringSegments: 48
   eggNormalColor: {r: 1, g: 1, b: 1, a: 1}
-  eggBlinkColor: {r: 1, g: 0.25, b: 0.2, a: 1}
-  eggBlinkStartFrequency: 2.5
-  eggBlinkEndFrequency: 14
-  eggBlinkScalePulse: 0.18

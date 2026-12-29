@@ -21,9 +21,6 @@ namespace ArenaSurvivor.Pickups
         [Range(0.15f, 1.5f)] public float scale = 0.52f;
         [Tooltip("SpriteRenderer sorting order for this pickup type.")]
         public int sortingOrder = 6;
-        [Tooltip("Whether to trigger the pickup ParticleSpawner burst on collection.")]
-        public bool spawnCollectSparkle = true;
-        public Color pickupSparkleColor = new Color(0.3f, 0.8f, 1f, 1f);
 
         private void OnValidate()
         {

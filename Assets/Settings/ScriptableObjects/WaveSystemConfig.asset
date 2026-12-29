@@ -157,12 +157,8 @@ MonoBehaviour:
   redDamageMultiplier: 1.5
   blueSpeedMultiplier: 1.4
   greenHealthMultiplier: 1.8
-  greenScaleMultiplier: 1.1
   redSpriteTint: {r: 1, g: 0.52, b: 0.52, a: 1}
   blueSpriteTint: {r: 0.55, g: 0.78, b: 1, a: 1}
   greenSpriteTint: {r: 0.55, g: 1, b: 0.58, a: 1}
-  redAuraColor: {r: 1, g: 0.2, b: 0.2, a: 0.42}
-  blueAuraColor: {r: 0.25, g: 0.65, b: 1, a: 0.42}
-  greenAuraColor: {r: 0.25, g: 1, b: 0.35, a: 0.42}
   pickupPrefab: {fileID: 7100000000000000102, guid: f1e2d3c4b5a64891a2b3c4d5e6f70105, type: 3}
   xpPickupData: {fileID: 11400000, guid: f1e2d3c4b5a64891a2b3c4d5e6f70103, type: 2}

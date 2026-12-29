@@ -86,10 +86,6 @@ namespace ArenaSurvivor.Enemies
                 ScaledContactDamage * enemyData.eggDamageMultiplier,
                 enemyData.eggWarningColor,
                 enemyData.eggNormalColor,
-                enemyData.eggBlinkColor,
-                enemyData.eggBlinkStartFrequency,
-                enemyData.eggBlinkEndFrequency,
-                enemyData.eggBlinkScalePulse,
                 playerTarget
             );
 

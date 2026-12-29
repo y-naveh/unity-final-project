@@ -16,7 +16,6 @@ namespace ArenaSurvivor.Core
     {
         public static event Action<GameState> OnGameStateChanged;
         public static event Action<float, float> OnHealthChanged;
-        public static event Action<float> OnPlayerDamaged;
         public static event Action<float, float, int, int> OnXPChanged;
         public static event Action<int> OnLevelUp;
         public static event Action<int, int> OnWeaponCountChanged;
@@ -27,14 +26,12 @@ namespace ArenaSurvivor.Core
         public static event Action<int> OnEnemyDefeated;
         public static event Action<RunStats> OnGameOver;
         public static event Action<List<UpgradeOption>, string, string, bool> OnUpgradeOptionsPresented;
-        public static event Action<float, float> OnCameraShakeRequested;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ClearStaticEvents()
         {
             OnGameStateChanged = null;
             OnHealthChanged = null;
-            OnPlayerDamaged = null;
             OnXPChanged = null;
             OnLevelUp = null;
             OnWeaponCountChanged = null;
@@ -45,12 +42,10 @@ namespace ArenaSurvivor.Core
             OnEnemyDefeated = null;
             OnGameOver = null;
             OnUpgradeOptionsPresented = null;
-            OnCameraShakeRequested = null;
         }
 
         public static void RaiseGameStateChanged(GameState state) => OnGameStateChanged?.Invoke(state);
         public static void RaiseHealthChanged(float currentHp, float maxHp) => OnHealthChanged?.Invoke(currentHp, maxHp);
-        public static void RaisePlayerDamaged(float damage) => OnPlayerDamaged?.Invoke(damage);
         public static void RaiseXPChanged(float currentXp, float requiredXp, int level, int totalOrbsCollected) =>
             OnXPChanged?.Invoke(currentXp, requiredXp, level, totalOrbsCollected);
         public static void RaiseLevelUp(int newLevel) => OnLevelUp?.Invoke(newLevel);
@@ -63,6 +58,5 @@ namespace ArenaSurvivor.Core
         public static void RaiseGameOver(RunStats stats) => OnGameOver?.Invoke(stats);
         public static void RaiseUpgradeOptionsPresented(List<UpgradeOption> options, string header, string subtitle, bool isWaveBonus) =>
             OnUpgradeOptionsPresented?.Invoke(options, header, subtitle, isWaveBonus);
-        public static void RaiseCameraShakeRequested(float intensity, float duration) => OnCameraShakeRequested?.Invoke(intensity, duration);
     }
 }

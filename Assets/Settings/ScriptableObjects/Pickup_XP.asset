@@ -18,5 +18,3 @@ MonoBehaviour:
   tintColor: {r: 1, g: 1, b: 1, a: 1}
   scale: 0.52
   sortingOrder: 6
-  spawnCollectSparkle: 1
-  pickupSparkleColor: {r: 0.3, g: 0.8, b: 1, a: 1}

@@ -57,13 +57,6 @@ namespace ArenaSurvivor.Player
             new Vector2(-0.85f, -0.75f)
         };
 
-        [Header("Visuals & VFX")]
-        [Range(0f, 20f)] public float walkTiltAngle = 4f;
-        [Range(2f, 30f)] public float walkTiltLerpSpeed = 14f;
-        public GameObject hurtVfxPrefab;
-        public GameObject deathVfxPrefab;
-        public GameObject levelUpVfxPrefab;
-
         private void OnValidate()
         {
             maxMoveSpeed = Mathf.Max(moveSpeed, maxMoveSpeed);
@@ -71,7 +64,6 @@ namespace ArenaSurvivor.Player
             startingWeaponCount = Mathf.Clamp(startingWeaponCount, 1, 8);
             minDashSpeedAdvantage = Mathf.Clamp(minDashSpeedAdvantage, 0f, 10f);
             dashSpeed = Mathf.Max(moveSpeed + minDashSpeedAdvantage, dashSpeed);
-            walkTiltLerpSpeed = Mathf.Clamp(walkTiltLerpSpeed, 2f, 30f);
             dashDuration = Mathf.Clamp(dashDuration, 0.08f, 0.5f);
             dashCooldown = Mathf.Max(dashDuration, dashCooldown);
             dashInvulnerabilityDuration = Mathf.Max(dashDuration, dashInvulnerabilityDuration);

@@ -46,11 +46,6 @@ namespace ArenaSurvivor.Player
                 CurrentLevel++;
                 XPToNextLevel = EvaluateRequiredXP(CurrentLevel);
 
-                if (playerConfig != null)
-                {
-                    VFXHelper.SpawnBurst(playerConfig.levelUpVfxPrefab, transform.position, new Color(0.35f, 1f, 0.7f, 1f));
-                }
-
                 GameEvents.RaiseXPChanged(CurrentXP, XPToNextLevel, CurrentLevel, TotalOrbsCollected);
                 GameEvents.RaiseLevelUp(CurrentLevel);
             }

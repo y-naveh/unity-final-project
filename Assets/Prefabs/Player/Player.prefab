@@ -180,7 +180,6 @@ GameObject:
   - component: {fileID: 3542245582666356300}
   - component: {fileID: 7711223344556677889}
   - component: {fileID: 7711223344556677890}
-  - component: {fileID: 7711223344556677891}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -289,8 +288,6 @@ MonoBehaviour:
   animator: {fileID: 6503767912296626316}
   dashTrailRenderer: {fileID: 7711223344556677894}
   playerHealth: {fileID: 1789456622951853131}
-  particleSpawner: {fileID: 7711223344556677891}
-  spawnDashStartBurst: 1
 --- !u!114 &1789456622951853131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304,14 +301,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Player.PlayerHealth
   playerConfig: {fileID: 11400000, guid: bd47eeb6055d1a846927e407442acd12, type: 2}
-  balanceConfig: {fileID: 11400000, guid: a088bba13891e3f46b23df5b5ec81d12, type: 2}
   health: {fileID: 7711223344556677890}
   spriteRenderer: {fileID: 5116643155323411361}
   deathVisual: {fileID: 7711223344556677889}
   playerCollider: {fileID: 3503959493131824268}
   weaponOrbitController: {fileID: 3542245582666356300}
   playerController: {fileID: 8977161287163513857}
-  particleSpawner: {fileID: 7711223344556677891}
 --- !u!114 &469920976866697078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,23 +517,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Core.Health
   maxHealth: 100
---- !u!114 &7711223344556677891
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1924394786803018537}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1d2e3f4a5b6478990c1d2e3f4a50011, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Core.ParticleSpawner
-  particlePrefab: {fileID: 7887880346047841463, guid: 069806a7cea8d7f4dbf8265b6855f61a, type: 3}
-  secondaryParticlePrefab: {fileID: 8169320420921716242, guid: f807dd3abe21bb345a418f961783b81b, type: 3}
-  defaultTint: {r: 1, g: 0.35, b: 0.3, a: 1}
-  overrideStartColor: 1
-  fallbackLifetime: 1.5
 --- !u!1 &7711223344556677892
 GameObject:
   m_ObjectHideFlags: 0

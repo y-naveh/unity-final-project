@@ -77,21 +77,26 @@ B. Wave System, 4 Enemy Types & Special Hue Variants
      Wave 5 & Wave 10 "Clear All Enemies" challenge waves; every enemy telegraphs
      with a red X SpawnIndicator (1.0s) before appearing.
    - 4 Alien Intruder Types (inheriting from EnemyBase + shared Health):
-       1. Dasher (Wave 1+)       : High-HP rusher with telegraphed long, fast
-                                   lunge dash; immune to Hit-Slow.
+       1. Dasher (Wave 1+)       : High-HP rusher with telegraphed floor dash
+                                   path and fast lunge dash.
        2. Shooter (Wave 2+)      : Medium-range strafer firing dodgeable enemy
                                    projectiles (silent firing by default).
        3. Egg Bomber (Wave 3+)   : Wanders and lays ExplodingEgg mines with AoE
-                                   danger ring and accelerating warning blink.
-       4. Laser Sniper (Wave 4+) : Projects warning aim line with aim-lock, then
-                                   fires an instant full-length Physics2D
-                                   CircleCast laser beam (LayerMask filtered).
-   - Special Hue Variants (wave-scaled spawn chance every 5 / 10 waves):
+                                   danger ring, expanding fill, and 5-frame
+                                   explosion animation.
+       4. Laser Sniper (Wave 4+) : Projects dashed warning aim line with
+                                   aim-lock, then fires an instant full-length
+                                   Physics2D CircleCast laser beam (LayerMask
+                                   filtered).
+   - Special Hue Variants (wave-scaled spawn chance every 5 / 10 waves; uniform
+     1x scale with distinct sprite color tints):
        - RED   : Extra Damage (1.5x across contact, projectiles, laser, eggs)
        - BLUE  : Extra Speed (1.4x movement and dash speed)
-       - GREEN : Extra Armor (1.8x Max HP and 1.1x scale)
-   - Pooled Alien Death Slime Splats (AlienSplatPool FIFO Queue, max 80 puddles,
-     settled on frame 3 below pickups/characters, cleared cleanly between waves).
+       - GREEN : Extra Armor (1.8x Max HP)
+   - On-Hit Feedback & Death Splats:
+       - Non-lethal hits trigger a vivid brief red sprite flash (0.10s).
+       - Defeated enemies spawn a pooled 4-frame slime splat (AlienSplatPool
+         FIFO Queue, max 80 puddles, settled on frame 3, cleared between waves).
 
 C. Unified Data-Driven Pickup System (Mutually Exclusive Drops)
    - Scripts: Pickup, PickupData | Prefab: Assets/Prefabs/Pickups/Pickup.prefab
@@ -164,14 +169,14 @@ D. Menus & Session Flow
                                    Click.ogg, ShotSound.ogg, PlayerHit.ogg,
                                    EnemyDeath.ogg, DeathSound.ogg, and pitched
                                    Collect.ogg for XP, deeper Heal, higher Upgrade)
-  Particles & TrailRenderer       Assets/Scripts/Core/ParticleSpawner.cs
-                                  Assets/Prefabs/Player/Player.prefab (DashTrail)
-                                  Assets/Prefabs/VFX/VFX_*.prefab (0 Light2D)
+  TrailRenderer & LineRenderers   Assets/Prefabs/Player/Player.prefab (DashTrail,
+                                   RangeIndicator), Dasher/LaserSniper/Egg
+                                   floor telegraphs & laser beam (0 Light2D)
   Coroutines (IEnumerator)        PlayerController (Dash), ControlsRulesUI
                                   (cutscene), GameManager (delayed Game Over),
                                   PlayerHealth (i-frames), PlayerDeathVisual
                                   (unscaled spark loop), EnemyBase (hit flash),
-                                  DasherEnemy, ExplodingEgg, GameOverUI (fade)
+                                  GameOverUI (fade-in)
   Smooth Camera Follow (Lerp)     Assets/Scripts/Core/CameraController.cs
                                   (clamped inside 59.4 x 44.55 spaceship deck)
   Inspector Tuning & Validation   [Header], [Tooltip], [Range], [Min],

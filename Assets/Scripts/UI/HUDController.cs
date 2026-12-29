@@ -32,9 +32,6 @@ namespace ArenaSurvivor.UI
         [SerializeField] private Text bannerText;
         [SerializeField] private WaveSystemConfig waveConfig;
 
-        [Header("Damage Flash")]
-        [SerializeField] private Image damageFlashOverlay;
-
         [Header("Colors & Timings")]
         [SerializeField] private Color normalTimerColor = Color.white;
         [SerializeField] private Color endRushTimerColor = new Color(1f, 0.34f, 0.34f, 1f);
@@ -44,21 +41,18 @@ namespace ArenaSurvivor.UI
         [Range(0.5f, 6f)] [SerializeField] private float bannerHoldDuration = 2.4f;
 
         private float bannerTimer;
-        private float damageFlashAlpha;
 
         private void Awake()
         {
             if (hpFillImage != null) hpFillImage.color = hpBarColor;
             if (xpFillImage != null) xpFillImage.color = xpBarColor;
             if (bannerCanvasGroup != null) bannerCanvasGroup.alpha = 0f;
-            SetFlashAlpha(0f);
         }
 
         private void OnEnable()
         {
             GameEvents.OnGameStateChanged += HandleGameStateChanged;
             GameEvents.OnHealthChanged += HandleHealthChanged;
-            GameEvents.OnPlayerDamaged += HandlePlayerDamaged;
             GameEvents.OnXPChanged += HandleXPChanged;
             GameEvents.OnWeaponCountChanged += HandleWeaponCountChanged;
             GameEvents.OnWaveStarted += HandleWaveStarted;
@@ -70,7 +64,6 @@ namespace ArenaSurvivor.UI
         {
             GameEvents.OnGameStateChanged -= HandleGameStateChanged;
             GameEvents.OnHealthChanged -= HandleHealthChanged;
-            GameEvents.OnPlayerDamaged -= HandlePlayerDamaged;
             GameEvents.OnXPChanged -= HandleXPChanged;
             GameEvents.OnWeaponCountChanged -= HandleWeaponCountChanged;
             GameEvents.OnWaveStarted -= HandleWaveStarted;
@@ -85,12 +78,6 @@ namespace ArenaSurvivor.UI
                 bannerTimer -= Time.unscaledDeltaTime;
                 bannerCanvasGroup.alpha = bannerTimer > 0.45f ? 1f : Mathf.Clamp01(bannerTimer / 0.45f);
             }
-
-            if (damageFlashAlpha > 0f)
-            {
-                damageFlashAlpha = Mathf.MoveTowards(damageFlashAlpha, 0f, Time.unscaledDeltaTime * 2.2f);
-                SetFlashAlpha(damageFlashAlpha);
-            }
         }
 
         private void HandleGameStateChanged(GameState state)
@@ -102,8 +89,6 @@ namespace ArenaSurvivor.UI
             {
                 bannerTimer = 0f;
                 if (bannerCanvasGroup != null) bannerCanvasGroup.alpha = 0f;
-                damageFlashAlpha = 0f;
-                SetFlashAlpha(0f);
             }
         }
 
@@ -123,8 +108,6 @@ namespace ArenaSurvivor.UI
                 hpValueText.text = $"{cur} / {max}";
             }
         }
-
-        private void HandlePlayerDamaged(float damage) => damageFlashAlpha = 0.28f;
 
         private void HandleXPChanged(float currentXp, float requiredXp, int level, int totalOrbsCollected)
         {
@@ -148,12 +131,6 @@ namespace ArenaSurvivor.UI
 
         private void HandleWaveStarted(int waveNumber, bool isChallengeWave, float duration)
         {
-            if (waveNumber <= 1)
-            {
-                damageFlashAlpha = 0f;
-                SetFlashAlpha(0f);
-            }
-
             if (waveNumberText != null)
             {
                 string waveLabel = waveConfig != null && waveConfig.wavesToWin > 0
@@ -196,14 +173,6 @@ namespace ArenaSurvivor.UI
                 bannerCanvasGroup.alpha = 1f;
                 bannerTimer = isChallenge ? bannerHoldDuration * 1.45f : bannerHoldDuration;
             }
-        }
-
-        private void SetFlashAlpha(float alpha)
-        {
-            if (damageFlashOverlay == null) return;
-            Color c = damageFlashOverlay.color;
-            c.a = alpha;
-            damageFlashOverlay.color = c;
         }
     }
 }

@@ -360,7 +360,7 @@ namespace ArenaSurvivor.Core
         private void ClearAllDynamicEntities()
         {
             if (waveManager != null) waveManager.CancelPendingSpawns();
-            EnemyBase.DespawnAllEnemies(playVfx: false);
+            EnemyBase.DespawnAllEnemies();
             AlienSplatPool.ClearAllActiveSplats();
             Projectile.ClearAllProjectiles();
             ExplodingEgg.ClearAllEggs();

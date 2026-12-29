@@ -12,7 +12,6 @@ namespace ArenaSurvivor.Weapons
 
         private WeaponData weaponData;
         private Vector3 orbitAnchorLocalPos;
-        private Vector3 recoilOffsetLocal;
         private float fireCooldown;
         private float currentAngleDeg;
 
@@ -25,7 +24,6 @@ namespace ArenaSurvivor.Weapons
         {
             weaponData = data;
             fireCooldown = Random.Range(0f, 0.12f);
-            recoilOffsetLocal = Vector3.zero;
 
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             if (weaponData == null || spriteRenderer == null) return;
@@ -39,15 +37,14 @@ namespace ArenaSurvivor.Weapons
         public void SetOrbitAnchor(Vector3 localAnchorPosition)
         {
             orbitAnchorLocalPos = localAnchorPosition;
-            transform.localPosition = orbitAnchorLocalPos + recoilOffsetLocal;
+            transform.localPosition = orbitAnchorLocalPos;
         }
 
         public void TickWeapon(float dt, EnemyBase target, float idleAngleDeg, float effectiveDamage, float effectiveFireRate)
         {
             if (weaponData == null) return;
 
-            recoilOffsetLocal = Vector3.MoveTowards(recoilOffsetLocal, Vector3.zero, weaponData.recoilRecoverySpeed * dt);
-            transform.localPosition = orbitAnchorLocalPos + recoilOffsetLocal;
+            transform.localPosition = orbitAnchorLocalPos;
             if (fireCooldown > 0f) fireCooldown -= dt;
 
             bool hasValidTarget = target != null && target.IsAlive;
@@ -100,11 +97,6 @@ namespace ArenaSurvivor.Weapons
                 : transform.position + (Vector3)(direction * weaponData.muzzleOffset);
 
             SpawnProjectile(spawnPos, direction, effectiveDamage);
-
-            recoilOffsetLocal = -(Vector3)(direction * weaponData.recoilDistance);
-            transform.localPosition = orbitAnchorLocalPos + recoilOffsetLocal;
-
-            VFXHelper.SpawnBurst(weaponData.muzzleFlashVfxPrefab, spawnPos, new Color(1f, 0.9f, 0.45f, 1f));
             if (AudioManager.Instance != null) AudioManager.Instance.PlayWeaponShoot();
         }
 
@@ -112,8 +104,6 @@ namespace ArenaSurvivor.Weapons
         {
             float maxDistance = weaponData.range + weaponData.projectileRangeBuffer;
             float lifetime = maxDistance / Mathf.Max(1f, weaponData.projectileSpeed);
-            float? slowMult = weaponData.overrideEnemyHitSlow ? weaponData.hitSlowMultiplier : (float?)null;
-            float? slowDur = weaponData.overrideEnemyHitSlow ? weaponData.hitSlowDuration : (float?)null;
 
             Projectile projectile = Instantiate(weaponData.projectilePrefab, spawnPos, Quaternion.identity);
             projectile.Initialize(
@@ -123,9 +113,7 @@ namespace ArenaSurvivor.Weapons
                 effectiveDamage,
                 lifetime,
                 weaponData.projectileColor,
-                weaponData.projectileScale,
-                slowMult,
-                slowDur
+                weaponData.projectileScale
             );
         }
     }

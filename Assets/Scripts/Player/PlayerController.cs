@@ -19,9 +19,6 @@ namespace ArenaSurvivor.Player
         [SerializeField] private Animator animator;
         [SerializeField] private TrailRenderer dashTrailRenderer;
         [SerializeField] private PlayerHealth playerHealth;
-        [SerializeField] private ParticleSpawner particleSpawner;
-        [Tooltip("Emit a subtle cyan spark burst from ParticleSpawner when a Thruster Dash starts.")]
-        [SerializeField] private bool spawnDashStartBurst = true;
 
         private const float MinDashRecoverySeconds = 0.05f;
 
@@ -69,7 +66,6 @@ namespace ArenaSurvivor.Player
             if (visualTransform == null && spriteRenderer != null) visualTransform = spriteRenderer.transform;
             if (dashTrailRenderer == null) dashTrailRenderer = GetComponentInChildren<TrailRenderer>();
             if (playerHealth == null) playerHealth = GetComponent<PlayerHealth>();
-            if (particleSpawner == null) particleSpawner = GetComponent<ParticleSpawner>();
         }
 
         public void ResetPlayer()
@@ -134,11 +130,6 @@ namespace ArenaSurvivor.Player
             {
                 moveInput = Vector2.zero;
                 SetMovingAnimation(false);
-                if (visualTransform != null && GameManager.Instance != null &&
-                    (GameManager.Instance.CurrentState == GameState.PlayerDying || GameManager.Instance.CurrentState == GameState.GameOver))
-                {
-                    visualTransform.localRotation = Quaternion.identity;
-                }
                 return false;
             }
 
@@ -179,12 +170,10 @@ namespace ArenaSurvivor.Player
             float duration = playerConfig != null ? Mathf.Clamp(playerConfig.dashDuration, 0.08f, 0.5f) : 0.18f;
             float cooldown = playerConfig != null ? Mathf.Max(duration, playerConfig.dashCooldown) : 1.2f;
             float invulnDuration = playerConfig != null ? Mathf.Max(duration, playerConfig.dashInvulnerabilityDuration) : 0.22f;
-            Color trailCol = playerConfig != null ? playerConfig.dashTrailColor : new Color(0.28f, 0.86f, 1f, 0.9f);
 
             if (playerHealth != null) playerHealth.GrantDashInvulnerability(invulnDuration);
             ConfigureDashTrail();
             if (dashTrailRenderer != null) dashTrailRenderer.emitting = true;
-            if (spawnDashStartBurst && particleSpawner != null) particleSpawner.SpawnParticles(transform.position, trailCol);
 
             yield return new WaitForSeconds(duration);
 
@@ -254,16 +243,6 @@ namespace ArenaSurvivor.Player
             }
 
             SetMovingAnimation(isMoving);
-
-            if (visualTransform == null) return;
-            float maxTilt = playerConfig != null ? playerConfig.walkTiltAngle : 4f;
-            float tiltLerp = playerConfig != null ? playerConfig.walkTiltLerpSpeed : 14f;
-            float tilt = isMoving ? -activeDir.x * maxTilt : 0f;
-            visualTransform.localRotation = Quaternion.Lerp(
-                visualTransform.localRotation,
-                Quaternion.Euler(0f, 0f, tilt),
-                Time.deltaTime * tiltLerp
-            );
         }
 
         private void FixedUpdate()

@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using ArenaSurvivor.Core;
@@ -19,12 +18,8 @@ namespace ArenaSurvivor.Enemies
         [Header("Ring Quality")]
         [Range(24, 96)] [SerializeField] private int ringSegments = 48;
 
-        [Header("Blink Defaults")]
+        [Header("Appearance")]
         [SerializeField] private Color eggNormalColor = Color.white;
-        [SerializeField] private Color eggBlinkColor = new Color(1f, 0.25f, 0.2f, 1f);
-        [Range(0.5f, 10f)] [SerializeField] private float eggBlinkStartFrequency = 2.5f;
-        [Range(2f, 30f)] [SerializeField] private float eggBlinkEndFrequency = 14f;
-        [Range(0f, 0.45f)] [SerializeField] private float eggBlinkScalePulse = 0.18f;
 
         private float fuseDuration = 1.85f;
         private float elapsed;
@@ -34,8 +29,6 @@ namespace ArenaSurvivor.Enemies
         private Transform playerTarget;
         private Vector3 baseEggScale = Vector3.one;
         private bool detonated;
-        private bool isBlinkOn;
-        private Coroutine blinkCoroutine;
 
         private void Awake()
         {
@@ -52,6 +45,11 @@ namespace ArenaSurvivor.Enemies
             }
         }
 
+        private void OnValidate()
+        {
+            ringSegments = Mathf.Clamp(ringSegments, 24, 96);
+        }
+
         private void OnEnable()
         {
             if (!ActiveEggs.Contains(this)) ActiveEggs.Add(this);
@@ -60,7 +58,6 @@ namespace ArenaSurvivor.Enemies
         private void OnDisable()
         {
             ActiveEggs.Remove(this);
-            StopBlinkCoroutine();
         }
 
         public void Initialize(
@@ -69,10 +66,6 @@ namespace ArenaSurvivor.Enemies
             float damage,
             Color aoeColor,
             Color normalEggColor,
-            Color blinkWarningColor,
-            float blinkStartFreq,
-            float blinkEndFreq,
-            float blinkScalePulse,
             Transform targetPlayer)
         {
             fuseDuration = Mathf.Max(0.25f, fuseSeconds);
@@ -80,14 +73,9 @@ namespace ArenaSurvivor.Enemies
             explosionDamage = Mathf.Max(1f, damage);
             warningColor = aoeColor;
             eggNormalColor = normalEggColor;
-            eggBlinkColor = blinkWarningColor;
-            eggBlinkStartFrequency = Mathf.Max(0.5f, blinkStartFreq);
-            eggBlinkEndFrequency = Mathf.Max(eggBlinkStartFrequency, blinkEndFreq);
-            eggBlinkScalePulse = Mathf.Clamp(blinkScalePulse, 0f, 0.5f);
             playerTarget = targetPlayer;
             elapsed = 0f;
             detonated = false;
-            isBlinkOn = false;
 
             if (eggRenderer != null)
             {
@@ -104,8 +92,6 @@ namespace ArenaSurvivor.Enemies
             }
 
             BuildBoundaryRing();
-            StopBlinkCoroutine();
-            blinkCoroutine = StartCoroutine(EggBlinkRoutine());
         }
 
         private void BuildBoundaryRing()
@@ -145,58 +131,6 @@ namespace ArenaSurvivor.Enemies
             {
                 float diameter = explosionRadius * 2f * progress;
                 fillCircleRenderer.transform.localScale = new Vector3(diameter, diameter, 1f);
-
-                Color c = warningColor;
-                c.a = Mathf.Clamp(warningColor.a * (isBlinkOn ? 1.15f : 0.72f), 0.1f, 0.72f);
-                fillCircleRenderer.color = c;
-            }
-
-            if (boundaryRingRenderer != null)
-            {
-                Color baseRing = new Color(warningColor.r, warningColor.g, warningColor.b, 0.85f);
-                Color ringCol = isBlinkOn && progress > 0.55f ? Color.Lerp(baseRing, eggBlinkColor, 0.65f) : baseRing;
-                boundaryRingRenderer.startColor = ringCol;
-                boundaryRingRenderer.endColor = ringCol;
-            }
-        }
-
-        private IEnumerator EggBlinkRoutine()
-        {
-            while (!detonated)
-            {
-                if (GameManager.Instance != null && !GameManager.Instance.IsPlaying)
-                {
-                    yield return null;
-                    continue;
-                }
-
-                float progress = Mathf.Clamp01(elapsed / fuseDuration);
-                isBlinkOn = !isBlinkOn;
-                ApplyEggBlinkVisual(progress);
-
-                float freq = Mathf.Lerp(eggBlinkStartFrequency, eggBlinkEndFrequency, progress * progress);
-                yield return new WaitForSeconds(0.5f / Mathf.Max(0.5f, freq));
-            }
-
-            if (eggRenderer != null) eggRenderer.color = eggNormalColor;
-            blinkCoroutine = null;
-        }
-
-        private void ApplyEggBlinkVisual(float progress)
-        {
-            if (eggRenderer == null) return;
-
-            eggRenderer.color = isBlinkOn ? eggBlinkColor : eggNormalColor;
-            float scaleFactor = isBlinkOn ? (1f + eggBlinkScalePulse * Mathf.Lerp(0.6f, 1.35f, progress)) : 1f;
-            eggRenderer.transform.localScale = baseEggScale * scaleFactor;
-        }
-
-        private void StopBlinkCoroutine()
-        {
-            if (blinkCoroutine != null)
-            {
-                StopCoroutine(blinkCoroutine);
-                blinkCoroutine = null;
             }
         }
 
@@ -204,18 +138,9 @@ namespace ArenaSurvivor.Enemies
         {
             if (detonated) return;
             detonated = true;
-            StopBlinkCoroutine();
 
             ApplyAreaDamage();
             SpawnExplosionVisual();
-
-            if (GameManager.Instance != null && GameManager.Instance.BalanceConfig != null)
-            {
-                GameEvents.RaiseCameraShakeRequested(
-                    GameManager.Instance.BalanceConfig.eggExplosionShakeIntensity,
-                    GameManager.Instance.BalanceConfig.eggExplosionShakeDuration
-                );
-            }
 
             Destroy(gameObject);
         }
@@ -236,17 +161,11 @@ namespace ArenaSurvivor.Enemies
         {
             if (explosionVfxPrefab == null) return;
 
-            if (explosionVfxPrefab.GetComponent<AnimatedVFX>() != null)
+            GameObject instance = Instantiate(explosionVfxPrefab, transform.position, Quaternion.identity);
+            if (instance.TryGetComponent(out AnimatedVFX animVfx))
             {
-                GameObject instance = Instantiate(explosionVfxPrefab, transform.position, Quaternion.identity);
-                if (instance.TryGetComponent(out AnimatedVFX animVfx))
-                {
-                    animVfx.SetWorldDiameter(explosionRadius * 2f);
-                }
-                return;
+                animVfx.SetWorldDiameter(explosionRadius * 2f);
             }
-
-            VFXHelper.SpawnBurst(explosionVfxPrefab, transform.position, new Color(1f, 0.52f, 0.15f, 1f));
         }
 
         public static void ClearAllEggs()
@@ -257,7 +176,6 @@ namespace ArenaSurvivor.Enemies
                 if (egg == null) continue;
 
                 egg.detonated = true;
-                egg.StopBlinkCoroutine();
                 egg.gameObject.SetActive(false);
                 Destroy(egg.gameObject);
             }

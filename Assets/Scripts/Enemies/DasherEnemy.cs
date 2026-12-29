@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 namespace ArenaSurvivor.Enemies
@@ -19,7 +18,6 @@ namespace ArenaSurvivor.Enemies
         private DasherState state = DasherState.Chasing;
         private float stateTimer;
         private Vector2 lockedDashDirection = Vector2.right;
-        private Coroutine telegraphBlinkCoroutine;
 
         private float EffectiveDashSpeed => (enemyData != null ? enemyData.dashSpeed : 13.5f) * variantSpeedMultiplier;
 
@@ -39,18 +37,10 @@ namespace ArenaSurvivor.Enemies
             }
         }
 
-        protected override void OnDisable()
-        {
-            StopTelegraphBlink();
-            base.OnDisable();
-        }
-
         protected override void OnEnemyInitialized()
         {
             state = DasherState.Chasing;
             stateTimer = 0f;
-            isTemporarilyImmuneToHitSlow = false;
-            StopTelegraphBlink();
             if (telegraphLine != null) telegraphLine.enabled = false;
         }
 
@@ -121,21 +111,15 @@ namespace ArenaSurvivor.Enemies
             state = DasherState.Telegraphing;
             stateTimer = enemyData.dashTelegraphDuration;
             lockedDashDirection = DirectionToPlayer();
-            isTemporarilyImmuneToHitSlow = false;
 
             if (telegraphLine != null) telegraphLine.enabled = true;
             UpdateTelegraphLine();
-            StopTelegraphBlink();
-            telegraphBlinkCoroutine = StartCoroutine(DashTelegraphBlinkRoutine());
         }
 
         private void BeginDash()
         {
             state = DasherState.Dashing;
             stateTimer = enemyData.dashDuration;
-            isTemporarilyImmuneToHitSlow = enemyData.immuneToHitSlowWhileDashing;
-            StopTelegraphBlink();
-            SetTelegraphColorOverride(true, enemyData.dashTelegraphColor);
             if (telegraphLine != null) telegraphLine.enabled = false;
         }
 
@@ -143,31 +127,7 @@ namespace ArenaSurvivor.Enemies
         {
             state = DasherState.Cooldown;
             stateTimer = enemyData.dashCooldown;
-            isTemporarilyImmuneToHitSlow = false;
-            StopTelegraphBlink();
-            SetTelegraphColorOverride(false, baseTintColor);
             if (telegraphLine != null) telegraphLine.enabled = false;
-        }
-
-        private IEnumerator DashTelegraphBlinkRoutine()
-        {
-            bool useTelegraphColor = true;
-            while (state == DasherState.Telegraphing && IsAlive)
-            {
-                SetTelegraphColorOverride(useTelegraphColor, enemyData.dashTelegraphColor);
-                useTelegraphColor = !useTelegraphColor;
-                yield return new WaitForSeconds(0.06f);
-            }
-            telegraphBlinkCoroutine = null;
-        }
-
-        private void StopTelegraphBlink()
-        {
-            if (telegraphBlinkCoroutine != null)
-            {
-                StopCoroutine(telegraphBlinkCoroutine);
-                telegraphBlinkCoroutine = null;
-            }
         }
 
         private void UpdateTelegraphLine()

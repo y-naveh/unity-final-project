@@ -18,7 +18,6 @@ namespace ArenaSurvivor.Enemies
         [SerializeField] private LineRenderer warningLineRenderer;
         [SerializeField] private LineRenderer beamLineRenderer;
         [SerializeField] private LineRenderer coreLineRenderer;
-        [SerializeField] private SpriteRenderer chargeGlowRenderer;
 
         [Space]
         [Header("Physics Filtering")]
@@ -41,12 +40,6 @@ namespace ArenaSurvivor.Enemies
             ConfigureLine(beamLineRenderer, 14);
             ConfigureLine(coreLineRenderer, 15);
             ConfigureLaserContactFilter();
-
-            if (chargeGlowRenderer != null)
-            {
-                chargeGlowRenderer.sortingOrder = 16;
-                chargeGlowRenderer.enabled = false;
-            }
         }
 
         protected override void OnValidate()
@@ -169,7 +162,6 @@ namespace ArenaSurvivor.Enemies
             if (beamLineRenderer != null) beamLineRenderer.enabled = false;
             if (coreLineRenderer != null) coreLineRenderer.enabled = false;
             if (warningLineRenderer != null) warningLineRenderer.enabled = true;
-            if (chargeGlowRenderer != null) chargeGlowRenderer.enabled = true;
 
             UpdateWarningVisuals(0f, isLocked: false);
         }
@@ -186,20 +178,15 @@ namespace ArenaSurvivor.Enemies
             if (warningLineRenderer != null) warningLineRenderer.enabled = false;
             if (beamLineRenderer != null) beamLineRenderer.enabled = true;
             if (coreLineRenderer != null) coreLineRenderer.enabled = true;
-            if (chargeGlowRenderer != null) chargeGlowRenderer.enabled = true;
 
-            SetTelegraphColorOverride(true, enemyData.laserBeamColor);
             UpdateActiveBeamVisuals();
             CheckLaserDamage();
-
-            VFXHelper.SpawnBurst(enemyData.hitVfxPrefab, beamEndPoint, enemyData.laserBeamColor);
         }
 
         private void BeginCooldown()
         {
             state = SniperState.Cooldown;
             stateTimer = enemyData.laserCooldown;
-            SetTelegraphColorOverride(false, baseTintColor);
             HideAllLaserVisuals();
         }
 
@@ -223,8 +210,6 @@ namespace ArenaSurvivor.Enemies
                 warningLineRenderer.SetPosition(0, new Vector3(origin.x, origin.y, 0f));
                 warningLineRenderer.SetPosition(1, new Vector3(beamEndPoint.x, beamEndPoint.y, 0f));
             }
-
-            UpdateChargeGlow(origin, progress, isLocked, blinkWave);
         }
 
         private Color ComputeWarningLineColor(float progress, bool isLocked, float blinkWave, ref float width)
@@ -232,26 +217,13 @@ namespace ArenaSurvivor.Enemies
             if (isLocked)
             {
                 width *= Mathf.Lerp(1.05f, 1.4f, blinkWave);
-                SetTelegraphColorOverride(blinkWave > 0.5f, enemyData.laserWarningLockColor);
                 return Color.Lerp(enemyData.laserWarningColor, enemyData.laserWarningLockColor, blinkWave);
             }
 
             float pulse = 0.5f + 0.5f * Mathf.Sin(warningElapsed * (enemyData.laserWarningBlinkSpeed * 0.35f) * Mathf.PI * 2f);
             Color c = Color.Lerp(enemyData.laserWarningColor, enemyData.laserWarningLockColor, progress * 0.45f * pulse);
             c.a = Mathf.Lerp(enemyData.laserWarningColor.a * 0.7f, 0.98f, progress);
-            SetTelegraphColorOverride(false, baseTintColor);
             return c;
-        }
-
-        private void UpdateChargeGlow(Vector2 origin, float progress, bool isLocked, float blinkWave)
-        {
-            if (chargeGlowRenderer == null) return;
-
-            chargeGlowRenderer.transform.position = new Vector3(origin.x, origin.y, 0f);
-            float maxScale = enemyData.laserChargeGlowScale;
-            float glowScale = Mathf.Lerp(maxScale * 0.4f, maxScale, progress) * (isLocked ? Mathf.Lerp(0.95f, 1.25f, blinkWave) : 1f);
-            chargeGlowRenderer.transform.localScale = Vector3.one * glowScale;
-            chargeGlowRenderer.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.55f, 1f, progress));
         }
 
         private void UpdateActiveBeamVisuals()
@@ -277,13 +249,6 @@ namespace ArenaSurvivor.Enemies
                 coreLineRenderer.endColor = Color.white;
                 coreLineRenderer.SetPosition(0, new Vector3(lockedOrigin.x, lockedOrigin.y, 0f));
                 coreLineRenderer.SetPosition(1, new Vector3(beamEndPoint.x, beamEndPoint.y, 0f));
-            }
-
-            if (chargeGlowRenderer != null)
-            {
-                chargeGlowRenderer.transform.position = new Vector3(lockedOrigin.x, lockedOrigin.y, 0f);
-                chargeGlowRenderer.transform.localScale = Vector3.one * (enemyData.laserChargeGlowScale * 1.25f * shimmer);
-                chargeGlowRenderer.color = Color.white;
             }
         }
 
@@ -358,7 +323,6 @@ namespace ArenaSurvivor.Enemies
             if (warningLineRenderer != null) warningLineRenderer.enabled = false;
             if (beamLineRenderer != null) beamLineRenderer.enabled = false;
             if (coreLineRenderer != null) coreLineRenderer.enabled = false;
-            if (chargeGlowRenderer != null) chargeGlowRenderer.enabled = false;
         }
 
         protected override void Die()
@@ -367,10 +331,10 @@ namespace ArenaSurvivor.Enemies
             base.Die();
         }
 
-        public override void DespawnCleanly(bool playVfx = true)
+        public override void DespawnCleanly()
         {
             HideAllLaserVisuals();
-            base.DespawnCleanly(playVfx);
+            base.DespawnCleanly();
         }
     }
 }

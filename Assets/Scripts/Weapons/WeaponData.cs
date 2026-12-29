@@ -25,15 +25,5 @@ namespace ArenaSurvivor.Weapons
         [Range(0.1f, 1.5f)] public float projectileScale = 0.62f;
         public Color projectileColor = Color.white;
         [Range(0.1f, 1.5f)] public float muzzleOffset = 0.48f;
-
-        [Header("Hit-Slow")]
-        public bool overrideEnemyHitSlow = true;
-        [Range(0f, 1f)] public float hitSlowMultiplier = 0.15f;
-        [Range(0.02f, 0.5f)] public float hitSlowDuration = 0.1f;
-
-        [Header("Recoil & VFX")]
-        [Range(0f, 0.5f)] public float recoilDistance = 0.18f;
-        [Range(4f, 35f)] public float recoilRecoverySpeed = 14f;
-        public GameObject muzzleFlashVfxPrefab;
     }
 }

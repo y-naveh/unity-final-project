@@ -19,7 +19,6 @@ namespace ArenaSurvivor.Pickups
         [Header("References")]
         [SerializeField] private PickupData defaultData;
         [SerializeField] private SpriteRenderer spriteRenderer;
-        [SerializeField] private ParticleSpawner particleSpawner;
         [SerializeField] private Collider2D triggerCollider;
 
         [Space]
@@ -103,7 +102,6 @@ namespace ArenaSurvivor.Pickups
         private void CacheComponents()
         {
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-            if (particleSpawner == null) particleSpawner = GetComponent<ParticleSpawner>();
             if (triggerCollider == null) triggerCollider = GetComponent<Collider2D>();
         }
 
@@ -308,11 +306,6 @@ namespace ArenaSurvivor.Pickups
         {
             if (collected) return;
             collected = true;
-
-            if (data != null && data.spawnCollectSparkle && particleSpawner != null)
-            {
-                particleSpawner.SpawnParticles(transform.position, data.pickupSparkleColor);
-            }
 
             switch (Type)
             {

@@ -281,7 +281,7 @@ namespace ArenaSurvivor.Waves
             phase = WavePhase.InterWaveTransition;
             CancelPendingSpawns();
 
-            if (despawnRemainingEnemies) EnemyBase.DespawnAllEnemies(playVfx: true);
+            if (despawnRemainingEnemies) EnemyBase.DespawnAllEnemies();
             Projectile.ClearEnemyProjectiles();
             ExplodingEgg.ClearAllEggs();
             Pickup.ClearPickups(PickupType.Health);

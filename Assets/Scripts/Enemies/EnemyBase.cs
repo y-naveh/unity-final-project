@@ -14,6 +14,8 @@ namespace ArenaSurvivor.Enemies
     {
         public static readonly List<EnemyBase> ActiveEnemies = new List<EnemyBase>(64);
 
+        private static readonly Color DefaultHitFlashColor = new Color(1f, 0.12f, 0.12f, 1f);
+
         [Header("Configuration")]
         [SerializeField] protected EnemyData enemyData;
 
@@ -22,10 +24,6 @@ namespace ArenaSurvivor.Enemies
         [SerializeField] protected Health health;
         [SerializeField] protected SpriteRenderer spriteRenderer;
         [SerializeField] protected Transform visualTransform;
-        [SerializeField] protected SpriteRenderer variantAuraRenderer;
-        [SerializeField] protected ParticleSpawner particleSpawner;
-        [Tooltip("Base local X/Y scale of the ground aura ring shown under hue variants.")]
-        [SerializeField] private Vector2 variantAuraScale = new Vector2(1.35f, 1.05f);
 
         protected Rigidbody2D rb;
         protected Transform playerTarget;
@@ -36,34 +34,16 @@ namespace ArenaSurvivor.Enemies
         protected float damageMultiplier = 1f;
         protected float variantSpeedMultiplier = 1f;
         protected EnemyVariantType variantType = EnemyVariantType.Normal;
-        protected Vector3 baseVisualScale = Vector3.one;
         protected Color baseTintColor = Color.white;
-        protected bool isTemporarilyImmuneToHitSlow;
 
-        private float hitSlowTimer;
-        private float activeHitSlowMultiplier = 1f;
-        private float hitPunchTimer;
-        private float hitPunchTotalDuration = 0.09f;
-        private bool isColorOverridden;
-        private Color overrideColor;
         private Coroutine hitFlashCoroutine;
         private Action<EnemyBase> onDeathCallback;
 
         public bool IsAlive { get; private set; }
         public EnemyData Data => enemyData;
         public EnemyVariantType VariantType => variantType;
-        public bool IsImmuneToHitSlow => isTemporarilyImmuneToHitSlow || (enemyData != null && enemyData.immuneToHitSlow);
         public float ScaledContactDamage => (enemyData != null ? enemyData.contactDamage : 10f) * damageMultiplier;
-
-        protected float EffectiveMoveSpeed
-        {
-            get
-            {
-                float baseSpeed = (enemyData != null ? enemyData.moveSpeed : 3f) * variantSpeedMultiplier;
-                return hitSlowTimer > 0f && !IsImmuneToHitSlow ? baseSpeed * activeHitSlowMultiplier : baseSpeed;
-            }
-        }
-
+        protected float EffectiveMoveSpeed => (enemyData != null ? enemyData.moveSpeed : 3f) * variantSpeedMultiplier;
         protected float ColliderRadius => enemyData != null ? enemyData.colliderRadius : 0.45f;
 
         protected virtual void Awake()
@@ -90,7 +70,6 @@ namespace ArenaSurvivor.Enemies
             if (health == null) health = GetComponent<Health>();
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             if (visualTransform == null) visualTransform = spriteRenderer != null ? spriteRenderer.transform : transform;
-            if (particleSpawner == null) particleSpawner = GetComponent<ParticleSpawner>();
         }
 
         protected virtual void OnEnable()
@@ -149,10 +128,6 @@ namespace ArenaSurvivor.Enemies
         private void ResetCombatState()
         {
             IsAlive = true;
-            isTemporarilyImmuneToHitSlow = false;
-            hitSlowTimer = 0f;
-            hitPunchTimer = 0f;
-            isColorOverridden = false;
             StopHitFlashCoroutine();
         }
 
@@ -169,34 +144,17 @@ namespace ArenaSurvivor.Enemies
                 spriteRenderer.color = baseTintColor;
             }
 
-            float scaleMult = Mathf.Max(0.5f, mod.ScaleMultiplier);
             float baseScale = enemyData != null ? enemyData.visualScale : 1f;
             if (visualTransform != null)
             {
-                baseVisualScale = Vector3.one * (baseScale * scaleMult);
-                visualTransform.localScale = baseVisualScale;
+                visualTransform.localScale = Vector3.one * baseScale;
                 visualTransform.localPosition = Vector3.zero;
             }
 
             if (enemyData != null && TryGetComponent(out CircleCollider2D circle))
             {
-                circle.radius = enemyData.colliderRadius * scaleMult;
+                circle.radius = enemyData.colliderRadius;
             }
-
-            ConfigureVariantAura(mod, scaleMult);
-        }
-
-        private void ConfigureVariantAura(EnemyVariantModifiers mod, float scaleMult)
-        {
-            if (variantAuraRenderer == null) return;
-
-            bool showAura = mod.Type != EnemyVariantType.Normal;
-            variantAuraRenderer.gameObject.SetActive(showAura);
-            if (!showAura) return;
-
-            variantAuraRenderer.color = mod.AuraColor;
-            variantAuraRenderer.sortingOrder = 9;
-            variantAuraRenderer.transform.localScale = new Vector3(variantAuraScale.x * scaleMult, variantAuraScale.y * scaleMult, 1f);
         }
 
         protected virtual void OnEnemyInitialized() { }
@@ -206,9 +164,7 @@ namespace ArenaSurvivor.Enemies
             if (!IsAlive) return;
             if (GameManager.Instance != null && !GameManager.Instance.IsPlaying) return;
 
-            float dt = Time.deltaTime;
-            TickHitFeedback(dt);
-            UpdateBehavior(dt);
+            UpdateBehavior(Time.deltaTime);
         }
 
         protected virtual void FixedUpdate()
@@ -259,19 +215,6 @@ namespace ArenaSurvivor.Enemies
             }
         }
 
-        protected void SetTelegraphColorOverride(bool active, Color color)
-        {
-            isColorOverridden = active;
-            overrideColor = color;
-            if (hitFlashCoroutine == null) RestoreActiveSpriteColor();
-        }
-
-        protected void RestoreActiveSpriteColor()
-        {
-            if (spriteRenderer == null) return;
-            spriteRenderer.color = isColorOverridden ? overrideColor : baseTintColor;
-        }
-
         private Vector2 ComputeSoftSeparationVector()
         {
             float sepRadius = enemyData != null ? enemyData.separationRadius : 0.95f;
@@ -299,39 +242,21 @@ namespace ArenaSurvivor.Enemies
             return Vector2.ClampMagnitude(push * sepForce, sepForce);
         }
 
-        public virtual void TakeDamage(float damage, float? hitSlowMultOverride = null, float? hitSlowDurOverride = null)
+        public virtual void TakeDamage(float damage)
         {
             if (!IsAlive || damage <= 0f || health == null) return;
-
-            ApplyHitSlow(hitSlowMultOverride, hitSlowDurOverride);
             health.TakeDamage(damage);
-        }
-
-        protected virtual void ApplyHitSlow(float? multiplierOverride = null, float? durationOverride = null)
-        {
-            if (IsImmuneToHitSlow) return;
-
-            float mult = multiplierOverride ?? (enemyData != null ? enemyData.hitSlowMultiplier : 0.15f);
-            float dur = durationOverride ?? (enemyData != null ? enemyData.hitSlowDuration : 0.1f);
-            activeHitSlowMultiplier = Mathf.Clamp01(mult);
-            hitSlowTimer = Mathf.Max(hitSlowTimer, dur);
         }
 
         private void HandleHealthDamaged(float damage)
         {
             if (!IsAlive) return;
 
-            hitPunchTotalDuration = enemyData != null ? Mathf.Max(0.02f, enemyData.hitPunchDuration) : 0.09f;
-            hitPunchTimer = hitPunchTotalDuration;
-
             if (gameObject.activeInHierarchy && spriteRenderer != null)
             {
                 StopHitFlashCoroutine();
                 hitFlashCoroutine = StartCoroutine(HitFlashRoutine());
             }
-
-            Color sparkColor = enemyData != null ? enemyData.secondaryColor : Color.white;
-            SpawnEnemyParticles(isDeath: false, sparkColor);
         }
 
         private void HandleHealthDied()
@@ -341,16 +266,14 @@ namespace ArenaSurvivor.Enemies
 
         private IEnumerator HitFlashRoutine()
         {
-            float duration = enemyData != null ? Mathf.Max(0.03f, enemyData.hitFlashDuration) : 0.08f;
-            Color flashColor = variantType == EnemyVariantType.Normal
-                ? (enemyData != null ? enemyData.hitFlashColor : new Color(1f, 0.55f, 0.55f, 0.52f))
-                : (enemyData != null ? enemyData.variantHitFlashColor : new Color(1f, 1f, 1f, 0.55f));
+            float duration = enemyData != null ? Mathf.Max(0.02f, enemyData.hitFlashDuration) : 0.1f;
+            Color flashColor = enemyData != null ? enemyData.hitFlashColor : DefaultHitFlashColor;
 
             if (spriteRenderer != null) spriteRenderer.color = flashColor;
             yield return new WaitForSeconds(duration);
 
             hitFlashCoroutine = null;
-            RestoreActiveSpriteColor();
+            if (spriteRenderer != null) spriteRenderer.color = baseTintColor;
         }
 
         private void StopHitFlashCoroutine()
@@ -359,27 +282,7 @@ namespace ArenaSurvivor.Enemies
             {
                 StopCoroutine(hitFlashCoroutine);
                 hitFlashCoroutine = null;
-            }
-        }
-
-        private void TickHitFeedback(float dt)
-        {
-            if (hitSlowTimer > 0f) hitSlowTimer -= dt;
-            if (hitPunchTimer <= 0f || visualTransform == null) return;
-
-            hitPunchTimer -= dt;
-            float t = Mathf.Clamp01(hitPunchTimer / hitPunchTotalDuration);
-            float punchScale = enemyData != null ? enemyData.hitPunchScale : 1.22f;
-            visualTransform.localScale = baseVisualScale * Mathf.Lerp(1f, punchScale, t);
-
-            float shakeMag = (enemyData != null ? enemyData.hitShakeOffset : 0.07f) * t;
-            Vector2 jitter = UnityEngine.Random.insideUnitCircle * shakeMag;
-            visualTransform.localPosition = new Vector3(jitter.x, jitter.y, 0f);
-
-            if (hitPunchTimer <= 0f)
-            {
-                visualTransform.localScale = baseVisualScale;
-                visualTransform.localPosition = Vector3.zero;
+                if (spriteRenderer != null) spriteRenderer.color = baseTintColor;
             }
         }
 
@@ -407,9 +310,6 @@ namespace ArenaSurvivor.Enemies
             ActiveEnemies.Remove(this);
             StopHitFlashCoroutine();
 
-            Color popColor = enemyData != null ? enemyData.secondaryColor : new Color(0.35f, 1f, 0.45f, 1f);
-            SpawnEnemyParticles(isDeath: true, popColor);
-
             if (AudioManager.Instance != null) AudioManager.Instance.PlayEnemyDeath();
             AlienSplatPool.TrySpawnSplat(transform.position);
 
@@ -418,20 +318,6 @@ namespace ArenaSurvivor.Enemies
             if (GameManager.Instance != null) GameManager.Instance.RegisterEnemyDefeated();
             onDeathCallback?.Invoke(this);
             Destroy(gameObject);
-        }
-
-        private void SpawnEnemyParticles(bool isDeath, Color tint)
-        {
-            if (particleSpawner != null)
-            {
-                if (isDeath) particleSpawner.SpawnSecondaryParticles(transform.position, tint);
-                else particleSpawner.SpawnParticles(transform.position, tint);
-                return;
-            }
-
-            if (enemyData == null) return;
-            GameObject fallback = isDeath ? enemyData.deathVfxPrefab : enemyData.hitVfxPrefab;
-            VFXHelper.SpawnBurst(fallback, transform.position, tint);
         }
 
         // Mutually exclusive roll: each kill drops EITHER a Red Health crystal (X%) OR Blue XP crystal(s)
@@ -491,29 +377,23 @@ namespace ArenaSurvivor.Enemies
             return new Vector3(clamped.x, clamped.y, 0f);
         }
 
-        public virtual void DespawnCleanly(bool playVfx = true)
+        public virtual void DespawnCleanly()
         {
             if (!IsAlive) return;
             IsAlive = false;
             ActiveEnemies.Remove(this);
             StopHitFlashCoroutine();
 
-            if (playVfx)
-            {
-                Color tint = enemyData != null ? enemyData.secondaryColor : Color.white;
-                SpawnEnemyParticles(isDeath: false, tint);
-            }
-
             // Deactivate immediately so despawned enemies cannot deal contact damage on a same-frame Restart
             gameObject.SetActive(false);
             Destroy(gameObject);
         }
 
-        public static void DespawnAllEnemies(bool playVfx)
+        public static void DespawnAllEnemies()
         {
             for (int i = ActiveEnemies.Count - 1; i >= 0; i--)
             {
-                if (ActiveEnemies[i] != null) ActiveEnemies[i].DespawnCleanly(playVfx);
+                if (ActiveEnemies[i] != null) ActiveEnemies[i].DespawnCleanly();
             }
             ActiveEnemies.Clear();
         }

@@ -18,7 +18,6 @@ namespace ArenaSurvivor.Weapons
         public static readonly List<Projectile> ActiveProjectiles = new List<Projectile>(64);
 
         [SerializeField] private SpriteRenderer spriteRenderer;
-        [SerializeField] private GameObject hitVfxPrefab;
 
         private Rigidbody2D rb;
         private ProjectileOwner owner;
@@ -27,8 +26,6 @@ namespace ArenaSurvivor.Weapons
         private float damage;
         private float lifeTimer;
         private Color tintColor = Color.white;
-        private float? hitSlowMultiplierOverride;
-        private float? hitSlowDurationOverride;
         private bool hasHit;
 
         public ProjectileOwner Owner => owner;
@@ -72,9 +69,7 @@ namespace ArenaSurvivor.Weapons
             float hitDamage,
             float maxLifetime,
             Color color,
-            float scale = 0.5f,
-            float? hitSlowMult = null,
-            float? hitSlowDur = null)
+            float scale = 0.5f)
         {
             owner = projectileOwner;
             direction = moveDirection.sqrMagnitude > 0.0001f ? moveDirection.normalized : Vector2.right;
@@ -82,8 +77,6 @@ namespace ArenaSurvivor.Weapons
             damage = Mathf.Max(0f, hitDamage);
             lifeTimer = Mathf.Max(0.05f, maxLifetime);
             tintColor = color;
-            hitSlowMultiplierOverride = hitSlowMult;
-            hitSlowDurationOverride = hitSlowDur;
             hasHit = false;
 
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -122,7 +115,8 @@ namespace ArenaSurvivor.Weapons
 
             if (other.GetComponent<ArenaWall>() != null)
             {
-                ConsumeWithSpark();
+                hasHit = true;
+                Destroy(gameObject);
                 return;
             }
 
@@ -131,7 +125,7 @@ namespace ArenaSurvivor.Weapons
                 if (other.TryGetComponent(out EnemyBase enemy) && enemy.IsAlive)
                 {
                     hasHit = true;
-                    enemy.TakeDamage(damage, hitSlowMultiplierOverride, hitSlowDurationOverride);
+                    enemy.TakeDamage(damage);
                     Destroy(gameObject);
                 }
             }
@@ -139,15 +133,8 @@ namespace ArenaSurvivor.Weapons
             {
                 hasHit = true;
                 playerHealth.TakeDamage(damage);
-                ConsumeWithSpark();
+                Destroy(gameObject);
             }
-        }
-
-        private void ConsumeWithSpark()
-        {
-            hasHit = true;
-            VFXHelper.SpawnBurst(hitVfxPrefab, transform.position, tintColor);
-            Destroy(gameObject);
         }
 
         public static void ClearEnemyProjectiles()

@@ -94,8 +94,3 @@ MonoBehaviour:
   cameraOrthographicSize: 8.2
   cameraFollowSmoothness: 8
   cameraMarginBeyondWalls: 1.5
-  enableCameraShake: 1
-  playerHurtShakeIntensity: 0.22
-  playerHurtShakeDuration: 0.16
-  eggExplosionShakeIntensity: 0.28
-  eggExplosionShakeDuration: 0.2

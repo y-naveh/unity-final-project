@@ -27,9 +27,6 @@ namespace ArenaSurvivor.UI
         [Space]
         [Header("Run Stats (Victory = Kills Only, Defeat = Wave Only)")]
         [SerializeField] private Text waveReachedText;
-        [SerializeField] private Text bestWaveText;
-        [SerializeField] private GameObject newBestBadge;
-        [SerializeField] private Text levelReachedText;
         [SerializeField] private Text enemiesDefeatedText;
         [SerializeField] private string victoryKillsFormat = "ALIENS ELIMINATED: {0}";
         [SerializeField] private string defeatWaveFormat = "REACHED WAVE {0}";
@@ -155,11 +152,7 @@ namespace ArenaSurvivor.UI
 
         private void ApplySingleStatDisplay(RunStats stats, bool isVictory)
         {
-            // Keep End screens ultra-clean: Victory shows Kills only, Defeat shows Wave Reached only
-            if (bestWaveText != null) bestWaveText.gameObject.SetActive(false);
-            if (newBestBadge != null) newBestBadge.SetActive(false);
-            if (levelReachedText != null) levelReachedText.gameObject.SetActive(false);
-
+            // Victory shows Kills only; Defeat shows Wave Reached only
             if (enemiesDefeatedText != null)
             {
                 enemiesDefeatedText.gameObject.SetActive(isVictory);

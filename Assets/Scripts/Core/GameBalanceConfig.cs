@@ -74,15 +74,10 @@ namespace ArenaSurvivor.Core
         [Range(8f, 45f)] public float waveEndMagnetSpeed = 24f;
         [Range(4f, 30f)] public float normalOrbPullSpeed = 12f;
 
-        [Header("Camera & Screen Shake")]
+        [Header("Camera")]
         [Range(5f, 16f)] public float cameraOrthographicSize = 8.2f;
         [Range(1f, 25f)] public float cameraFollowSmoothness = 8f;
         [Range(0f, 6f)] public float cameraMarginBeyondWalls = 1.5f;
-        public bool enableCameraShake = true;
-        [Range(0f, 1f)] public float playerHurtShakeIntensity = 0.22f;
-        [Range(0.02f, 0.5f)] public float playerHurtShakeDuration = 0.16f;
-        [Range(0f, 1f)] public float eggExplosionShakeIntensity = 0.28f;
-        [Range(0.02f, 0.5f)] public float eggExplosionShakeDuration = 0.2f;
 
         private void OnValidate()
         {

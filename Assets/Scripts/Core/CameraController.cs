@@ -11,9 +11,6 @@ namespace ArenaSurvivor.Core
         [SerializeField] private GameBalanceConfig balanceConfig;
 
         private Camera cam;
-        private float shakeTimer;
-        private float shakeDuration;
-        private float shakeIntensity;
         private Vector3 basePosition;
 
         private void Awake()
@@ -28,27 +25,6 @@ namespace ArenaSurvivor.Core
             if (cam == null) cam = GetComponent<Camera>();
         }
 
-        private void OnEnable()
-        {
-            GameEvents.OnCameraShakeRequested += HandleCameraShake;
-            GameEvents.OnGameStateChanged += HandleGameStateChanged;
-        }
-
-        private void OnDisable()
-        {
-            GameEvents.OnCameraShakeRequested -= HandleCameraShake;
-            GameEvents.OnGameStateChanged -= HandleGameStateChanged;
-        }
-
-        private void HandleGameStateChanged(GameState state)
-        {
-            if (state == GameState.MainMenu)
-            {
-                shakeTimer = 0f;
-                shakeIntensity = 0f;
-            }
-        }
-
         private void ApplyCameraSize()
         {
             if (cam != null && balanceConfig != null)
@@ -56,16 +32,6 @@ namespace ArenaSurvivor.Core
                 cam.orthographic = true;
                 cam.orthographicSize = balanceConfig.cameraOrthographicSize;
             }
-        }
-
-        private void HandleCameraShake(float intensity, float duration)
-        {
-            if (balanceConfig != null && !balanceConfig.enableCameraShake) return;
-            if (intensity <= 0f || duration <= 0f) return;
-
-            shakeIntensity = Mathf.Max(shakeIntensity, intensity);
-            shakeDuration = Mathf.Max(duration, 0.01f);
-            shakeTimer = Mathf.Max(shakeTimer, duration);
         }
 
         private void LateUpdate()
@@ -81,7 +47,7 @@ namespace ArenaSurvivor.Core
             basePosition = Vector3.Lerp(basePosition, desired, 1f - Mathf.Exp(-smoothness * Time.unscaledDeltaTime));
             basePosition.z = transform.position.z;
 
-            transform.position = basePosition + ComputeShakeOffset();
+            transform.position = basePosition;
         }
 
         private Vector3 ClampToArenaBounds(Vector3 desired)
@@ -114,17 +80,6 @@ namespace ArenaSurvivor.Core
             desired.x = Mathf.Clamp(desired.x, center.x - clampX, center.x + clampX);
             desired.y = Mathf.Clamp(desired.y, center.y - clampY, center.y + clampY);
             return desired;
-        }
-
-        private Vector3 ComputeShakeOffset()
-        {
-            if (shakeTimer <= 0f) return Vector3.zero;
-
-            shakeTimer -= Time.unscaledDeltaTime;
-            float falloff = Mathf.Clamp01(shakeTimer / Mathf.Max(0.01f, shakeDuration));
-            Vector2 rand = Random.insideUnitCircle * (shakeIntensity * falloff);
-            if (shakeTimer <= 0f) shakeIntensity = 0f;
-            return new Vector3(rand.x, rand.y, 0f);
         }
     }
 }

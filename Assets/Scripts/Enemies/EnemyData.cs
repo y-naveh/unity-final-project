@@ -12,7 +12,6 @@ namespace ArenaSurvivor.Enemies
         public EnemyBase enemyPrefab;
         public Sprite enemySprite;
         public Color primaryColor = Color.white;
-        public Color secondaryColor = new Color(1f, 0.7f, 0.3f, 1f);
         [Range(0.3f, 2.5f)] public float visualScale = 1f;
         [Range(0.2f, 1.5f)] public float colliderRadius = 0.45f;
 
@@ -25,21 +24,10 @@ namespace ArenaSurvivor.Enemies
         [Range(1f, 200f)] public float xpValue = 8f;
         [Range(1, 6)] public int xpOrbCount = 1;
 
-        [Header("Hit-Slow")]
-        [Tooltip("When enabled, weapon hits never slow or pause this enemy.")]
-        public bool immuneToHitSlow = false;
-        [Range(0f, 1f)] public float hitSlowMultiplier = 0.15f;
-        [Range(0.02f, 0.5f)] public float hitSlowDuration = 0.1f;
-
         [Header("Hit Feedback")]
-        [Tooltip("Flash tint applied briefly to normal enemies when damaged.")]
-        public Color hitFlashColor = new Color(1f, 0.55f, 0.55f, 0.52f);
-        [Tooltip("Flash tint applied briefly to colored hue-variant enemies when damaged.")]
-        public Color variantHitFlashColor = new Color(1f, 1f, 1f, 0.55f);
-        [Range(0.02f, 0.25f)] public float hitFlashDuration = 0.08f;
-        [Range(1f, 1.5f)] public float hitPunchScale = 1.22f;
-        [Range(0.02f, 0.25f)] public float hitPunchDuration = 0.09f;
-        [Range(0f, 0.25f)] public float hitShakeOffset = 0.07f;
+        [Tooltip("Vivid brief flash tint applied to enemies (normal and variants) when damaged.")]
+        public Color hitFlashColor = new Color(1f, 0.12f, 0.12f, 1f);
+        [Range(0.02f, 0.25f)] public float hitFlashDuration = 0.1f;
 
         [Header("Soft Separation")]
         [Range(0.2f, 2.5f)] public float separationRadius = 0.95f;
@@ -58,7 +46,6 @@ namespace ArenaSurvivor.Enemies
         [Range(0.1f, 1.5f)] public float dashDuration = 0.42f;
         [Range(0.2f, 4f)] public float dashCooldown = 1.35f;
         public Color dashTelegraphColor = new Color(1f, 0.92f, 0.35f, 1f);
-        public bool immuneToHitSlowWhileDashing = true;
 
         [Header("Shooter Settings")]
         [Range(2f, 14f)] public float shooterPreferredDistance = 6.5f;
@@ -91,7 +78,6 @@ namespace ArenaSurvivor.Enemies
         public Color laserWarningColor = new Color(1f, 0.28f, 0.24f, 0.78f);
         public Color laserWarningLockColor = new Color(1f, 0.94f, 0.36f, 0.98f);
         [Range(2f, 40f)] public float laserWarningBlinkSpeed = 16f;
-        [Range(0.15f, 1.5f)] public float laserChargeGlowScale = 0.68f;
         public Color laserBeamColor = new Color(1f, 0.16f, 0.32f, 1f);
 
         [Header("Egg Bomber Settings")]
@@ -104,22 +90,14 @@ namespace ArenaSurvivor.Enemies
         [Range(0.5f, 4f)] public float eggDamageMultiplier = 1.35f;
         public Color eggWarningColor = new Color(1f, 0.45f, 0.12f, 0.38f);
         public Color eggNormalColor = Color.white;
-        public Color eggBlinkColor = Color.white;
-        [Range(0.5f, 10f)] public float eggBlinkStartFrequency = 2.5f;
-        [Range(2f, 30f)] public float eggBlinkEndFrequency = 14f;
-        [Range(0f, 0.45f)] public float eggBlinkScalePulse = 0.18f;
         public ExplodingEgg eggPrefab;
-
-        [Header("VFX")]
-        public GameObject hitVfxPrefab;
-        public GameObject deathVfxPrefab;
 
         private void OnValidate()
         {
             maxHealth = Mathf.Max(1f, maxHealth);
             contactDamage = Mathf.Max(1f, contactDamage);
+            hitFlashDuration = Mathf.Clamp(hitFlashDuration, 0.02f, 0.25f);
             laserPreferredRange = Mathf.Max(laserMinRange, laserPreferredRange);
-            eggBlinkEndFrequency = Mathf.Max(eggBlinkStartFrequency, eggBlinkEndFrequency);
         }
     }
 }

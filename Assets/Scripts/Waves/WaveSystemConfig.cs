@@ -110,16 +110,11 @@ namespace ArenaSurvivor.Waves
         [Range(1f, 3f)] public float blueSpeedMultiplier = 1.4f;
         [Tooltip("Green variant multiplier applied to max health.")]
         [Range(1f, 4f)] public float greenHealthMultiplier = 1.8f;
-        [Tooltip("Subtle visual size boost for tanky Green variants.")]
-        [Range(1f, 1.5f)] public float greenScaleMultiplier = 1.1f;
 
-        [Header("Variant Visual Tints & Aura")]
+        [Header("Variant Visual Tints")]
         public Color redSpriteTint = new Color(1f, 0.52f, 0.52f, 1f);
         public Color blueSpriteTint = new Color(0.55f, 0.78f, 1f, 1f);
         public Color greenSpriteTint = new Color(0.55f, 1f, 0.58f, 1f);
-        public Color redAuraColor = new Color(1f, 0.2f, 0.2f, 0.42f);
-        public Color blueAuraColor = new Color(0.25f, 0.65f, 1f, 0.42f);
-        public Color greenAuraColor = new Color(0.25f, 1f, 0.35f, 0.42f);
 
         [Header("Pickups")]
         public Pickup pickupPrefab;
@@ -244,9 +239,9 @@ namespace ArenaSurvivor.Waves
             }
 
             int pick = Random.Range(0, VariantChoiceCount);
-            if (pick == 0) return CreateVariant(EnemyVariantType.Red, redDamageMultiplier, 1f, 1f, 1f, redSpriteTint, redAuraColor);
-            if (pick == 1) return CreateVariant(EnemyVariantType.Blue, 1f, blueSpeedMultiplier, 1f, 1f, blueSpriteTint, blueAuraColor);
-            return CreateVariant(EnemyVariantType.Green, 1f, 1f, greenHealthMultiplier, greenScaleMultiplier, greenSpriteTint, greenAuraColor);
+            if (pick == 0) return CreateVariant(EnemyVariantType.Red, redDamageMultiplier, 1f, 1f, redSpriteTint);
+            if (pick == 1) return CreateVariant(EnemyVariantType.Blue, 1f, blueSpeedMultiplier, 1f, blueSpriteTint);
+            return CreateVariant(EnemyVariantType.Green, 1f, 1f, greenHealthMultiplier, greenSpriteTint);
         }
 
         private static EnemyVariantModifiers CreateVariant(
@@ -254,9 +249,7 @@ namespace ArenaSurvivor.Waves
             float dmgMult,
             float spdMult,
             float hpMult,
-            float scaleMult,
-            Color spriteTint,
-            Color auraColor)
+            Color spriteTint)
         {
             return new EnemyVariantModifiers
             {
@@ -264,9 +257,7 @@ namespace ArenaSurvivor.Waves
                 DamageMultiplier = dmgMult,
                 SpeedMultiplier = spdMult,
                 HealthMultiplier = hpMult,
-                ScaleMultiplier = scaleMult,
-                SpriteTint = spriteTint,
-                AuraColor = auraColor
+                SpriteTint = spriteTint
             };
         }
     }

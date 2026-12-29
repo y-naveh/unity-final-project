@@ -10,7 +10,6 @@ namespace ArenaSurvivor.Player
     {
         [Header("Configuration")]
         [SerializeField] private PlayerConfig playerConfig;
-        [SerializeField] private GameBalanceConfig balanceConfig;
 
         [Space]
         [Header("Components")]
@@ -20,7 +19,6 @@ namespace ArenaSurvivor.Player
         [SerializeField] private Collider2D playerCollider;
         [SerializeField] private WeaponOrbitController weaponOrbitController;
         [SerializeField] private PlayerController playerController;
-        [SerializeField] private ParticleSpawner particleSpawner;
 
         public float CurrentHealth => health != null ? health.CurrentHealth : 0f;
         public float MaxHealth => health != null ? health.MaxHealth : 100f;
@@ -76,7 +74,6 @@ namespace ArenaSurvivor.Player
             if (playerCollider == null) playerCollider = GetComponent<Collider2D>();
             if (weaponOrbitController == null) weaponOrbitController = GetComponent<WeaponOrbitController>();
             if (playerController == null) playerController = GetComponent<PlayerController>();
-            if (particleSpawner == null) particleSpawner = GetComponent<ParticleSpawner>();
         }
 
         public void ResetHealth()
@@ -196,15 +193,8 @@ namespace ArenaSurvivor.Player
         private void HandleDamaged(float damage)
         {
             Color flashCol = playerConfig != null ? playerConfig.hurtFlashColor : new Color(1f, 0.3f, 0.3f, 1f);
-            SpawnPlayerParticles(isDeath: false, flashCol);
 
             if (!IsDead && AudioManager.Instance != null) AudioManager.Instance.PlayPlayerHurt();
-            if (balanceConfig != null)
-            {
-                GameEvents.RaiseCameraShakeRequested(balanceConfig.playerHurtShakeIntensity, balanceConfig.playerHurtShakeDuration);
-            }
-
-            GameEvents.RaisePlayerDamaged(damage);
 
             if (!IsDead)
             {
@@ -228,22 +218,7 @@ namespace ArenaSurvivor.Player
             if (deathVisual != null) deathVisual.PlayDeathAnimation();
             else if (spriteRenderer != null) spriteRenderer.color = baseColor;
 
-            SpawnPlayerParticles(isDeath: true, new Color(1f, 0.45f, 0.22f, 1f));
             if (GameManager.Instance != null) GameManager.Instance.BeginPlayerDeathSequence();
-        }
-
-        private void SpawnPlayerParticles(bool isDeath, Color tint)
-        {
-            if (particleSpawner != null)
-            {
-                if (isDeath) particleSpawner.SpawnSecondaryParticles(transform.position, tint);
-                else particleSpawner.SpawnParticles(transform.position, tint);
-                return;
-            }
-
-            if (playerConfig == null) return;
-            GameObject fallback = isDeath ? playerConfig.deathVfxPrefab : playerConfig.hurtVfxPrefab;
-            VFXHelper.SpawnBurst(fallback, transform.position, tint);
         }
 
         private IEnumerator HurtAndInvulnerabilityRoutine(Color flashColor)

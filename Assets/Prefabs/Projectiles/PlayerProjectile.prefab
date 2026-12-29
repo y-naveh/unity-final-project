@@ -170,4 +170,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Weapons.Projectile
   spriteRenderer: {fileID: 8950150627173848767}
-  hitVfxPrefab: {fileID: 1851522320784076262, guid: 069806a7cea8d7f4dbf8265b6855f61a, type: 3}
