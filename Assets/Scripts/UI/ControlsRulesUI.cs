@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using ArenaSurvivor.Audio;
@@ -21,12 +22,12 @@ namespace ArenaSurvivor.UI
         [SerializeField] private Image warningPopupImage;
         [SerializeField] private RectTransform voicePopupRect;
         [SerializeField] private IntroWaveformVisualizer waveformVisualizer;
-        [SerializeField] private Text voiceSubtitleText;
+        [SerializeField] private TextMeshProUGUI voiceSubtitleText;
 
         [Header("Stage 4: Control Manual")]
         [SerializeField] private GameObject manualBackdropRoot;
         [SerializeField] private GameObject manualCardRoot;
-        [SerializeField] private Text objectiveBannerText;
+        [SerializeField] private TextMeshProUGUI objectiveBannerText;
         [SerializeField] private WaveSystemConfig waveConfig;
         [SerializeField] private Button continueButton;
         [SerializeField] private Button backButton;

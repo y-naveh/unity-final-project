@@ -24,6 +24,7 @@ namespace ArenaSurvivor.Core
         [SerializeField] private PlayerHealth playerHealth;
         [SerializeField] private PlayerXP playerXP;
         [SerializeField] private WeaponOrbitController weaponOrbitController;
+        [SerializeField] private PlayerAbilityController playerAbilityController;
         [SerializeField] private WaveManager waveManager;
         [SerializeField] private UpgradeManager upgradeManager;
         [SerializeField] private ControlsRulesUI controlsRulesUI;
@@ -162,6 +163,7 @@ namespace ArenaSurvivor.Core
             if (playerHealth != null) playerHealth.ResetHealth();
             if (playerXP != null) playerXP.ResetXP();
             if (weaponOrbitController != null) weaponOrbitController.ResetWeapons();
+            if (playerAbilityController != null) playerAbilityController.ResetAbility();
 
             SetState(GameState.Playing);
 
@@ -187,6 +189,7 @@ namespace ArenaSurvivor.Core
             if (playerHealth != null) playerHealth.ResetHealth();
             if (playerXP != null) playerXP.ResetXP();
             if (weaponOrbitController != null) weaponOrbitController.ResetWeapons();
+            if (playerAbilityController != null) playerAbilityController.ResetAbility();
 
             if (AudioManager.Instance != null) AudioManager.Instance.PlayMenuMusic();
 
@@ -303,14 +306,33 @@ namespace ArenaSurvivor.Core
             ProcessUpgradeQueue();
         }
 
-        public void GrantWaveUpgrades(int completedWave, int upgradeCount, string headerTitle)
+        public bool GrantWaveRewards(int completedWave, int upgradeCount, string headerTitle)
         {
-            if (upgradeCount <= 0) return;
-            if (CurrentState != GameState.Playing && CurrentState != GameState.LevelUp) return;
-            if (upgradeManager == null) return;
+            if (CurrentState != GameState.Playing && CurrentState != GameState.LevelUp) return false;
+            if (upgradeManager == null) return false;
 
-            upgradeManager.EnqueueWaveUpgrades(completedWave, upgradeCount, headerTitle);
-            ProcessUpgradeQueue();
+            bool queuedAny = false;
+            if (ShouldOfferSpecialAbility(completedWave))
+            {
+                upgradeManager.EnqueueSpecialAbilitySelection();
+                queuedAny = true;
+            }
+
+            if (upgradeCount > 0)
+            {
+                upgradeManager.EnqueueWaveUpgrades(completedWave, upgradeCount, headerTitle);
+                queuedAny = true;
+            }
+
+            if (queuedAny) ProcessUpgradeQueue();
+            return queuedAny;
+        }
+
+        private bool ShouldOfferSpecialAbility(int completedWave)
+        {
+            if (playerAbilityController == null || playerAbilityController.UnlockedAbility != SpecialAbilityType.None) return false;
+            int unlockWave = playerAbilityController.Config != null ? playerAbilityController.Config.unlockAfterWave : 5;
+            return completedWave >= unlockWave;
         }
 
         private void ProcessUpgradeQueue()
@@ -364,6 +386,7 @@ namespace ArenaSurvivor.Core
             AlienSplatPool.ClearAllActiveSplats();
             Projectile.ClearAllProjectiles();
             ExplodingEgg.ClearAllEggs();
+            PlayerEggBomb.ClearAllBombs();
             Pickup.ClearAllPickups();
         }
     }

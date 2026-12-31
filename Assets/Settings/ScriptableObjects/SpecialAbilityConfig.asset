@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42d9ef953d40dbe44a0d647a239533a6, type: 3}
+  m_Name: SpecialAbilityConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvivor.Player.SpecialAbilityConfig
+  unlockAfterWave: 5
+  selectionHeader: COPY ALIEN ABILITY
+  selectionSubtitle: SAMPLING COMPLETE - CHOOSE 1 PASSIVE ABILITY (AUTO-CASTS)
+  eggBombTitle: EGG BOMB
+  eggBombDescriptionFormat: Copied Bomber tech. Auto-drops an allied explosive egg
+    ({0:0} AoE dmg) every {1:0.0}s.
+  eggBombAccentColor: {r: 0.28, g: 0.94, b: 0.98, a: 1}
+  eggBombIcon: {fileID: 21300000, guid: 1358a0e166584bf4f980892a37feaeed, type: 3}
+  eggBombPrefab: {fileID: 8271121720339434324, guid: 5fc8d944a3186d24b8e4d51f0aa555c5, type: 3}
+  eggBombCooldown: 4.2
+  eggBombFuseDuration: 1.4
+  eggBombRadius: 3
+  eggBombDamage: 60
+  eggBombAoeColor: {r: 0.18, g: 0.88, b: 1, a: 0.34}
+  eggBombSpriteTint: {r: 0.84, g: 0.98, b: 1, a: 1}
+  laserBeamTitle: LASER BEAM
+  laserBeamDescriptionFormat: Copied Sniper tech. Auto-fires a piercing cyan laser
+    ({0:0} dmg) every {1:0.0}s.
+  laserBeamAccentColor: {r: 0.34, g: 0.82, b: 1, a: 1}
+  laserBeamIcon: {fileID: 21300000, guid: 0902b1d7457aa1f42b927d1395ebe96a, type: 3}
+  laserBeamCooldown: 5
+  laserBeamDamage: 50
+  laserBeamWidth: 0.46
+  laserBeamCoreWidthFraction: 0.42
+  laserBeamActiveDuration: 0.28
+  laserBeamMaxLength: 55
+  laserBeamOriginOffset: 0.55
+  laserBeamOuterColor: {r: 0.18, g: 0.86, b: 1, a: 0.95}
+  laserBeamCoreColor: {r: 1, g: 1, b: 1, a: 1}
+  laserBeamTargetLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  shooterOrbTitle: SHOOTER ORB
+  shooterOrbDescriptionFormat: Copied Shooter tech. Auto-fires a slow unlimited-range
+    orb ({0:0} dmg) every {1:0.0}s.
+  shooterOrbAccentColor: {r: 0.24, g: 0.9, b: 1, a: 1}
+  shooterOrbIcon: {fileID: 21300000, guid: d0acd103317fdf048872d131e77316a7, type: 3}
+  shooterOrbPrefab: {fileID: 8952023324279862529, guid: 1560b99b01f256e40a0385a400628c5c, type: 3}
+  shooterOrbCooldown: 2.8
+  shooterOrbDamage: 24
+  shooterOrbSpeed: 7
+  shooterOrbLifetime: 12
+  shooterOrbScale: 0.6
+  shooterOrbOriginOffset: 0.55
+  shooterOrbColor: {r: 0.36, g: 0.96, b: 1, a: 1}

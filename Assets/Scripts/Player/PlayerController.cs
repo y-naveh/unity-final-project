@@ -21,6 +21,7 @@ namespace ArenaSurvivor.Player
         [SerializeField] private PlayerHealth playerHealth;
 
         private const float MinDashRecoverySeconds = 0.05f;
+        private const float WallContactEpsilon = 0.02f;
 
         private Rigidbody2D rb;
         private Vector2 moveInput;
@@ -36,6 +37,9 @@ namespace ArenaSurvivor.Player
         public float BonusMoveSpeed { get; private set; }
         public float CurrentMoveSpeed => (playerConfig != null ? playerConfig.moveSpeed : 7.2f) + BonusMoveSpeed;
         public bool IsDashing => isDashing;
+        public Vector2 FacingDirection => lastMoveDirection.sqrMagnitude > 0.01f
+            ? lastMoveDirection.normalized
+            : (spriteRenderer != null && spriteRenderer.flipX ? Vector2.left : Vector2.right);
 
         private void Awake()
         {
@@ -169,9 +173,7 @@ namespace ArenaSurvivor.Player
 
             float duration = playerConfig != null ? Mathf.Clamp(playerConfig.dashDuration, 0.08f, 0.5f) : 0.18f;
             float cooldown = playerConfig != null ? Mathf.Max(duration, playerConfig.dashCooldown) : 1.2f;
-            float invulnDuration = playerConfig != null ? Mathf.Max(duration, playerConfig.dashInvulnerabilityDuration) : 0.22f;
 
-            if (playerHealth != null) playerHealth.GrantDashInvulnerability(invulnDuration);
             ConfigureDashTrail();
             if (dashTrailRenderer != null) dashTrailRenderer.emitting = true;
 
@@ -179,6 +181,10 @@ namespace ArenaSurvivor.Player
 
             isDashing = false;
             if (dashTrailRenderer != null) dashTrailRenderer.emitting = false;
+
+            // End dash cleanly at normal move speed (or zero) so no lingering dash slide carries over
+            currentVelocity = moveInput.sqrMagnitude > 0.01f ? moveInput * CurrentMoveSpeed : Vector2.zero;
+            if (rb != null) rb.linearVelocity = BlockOutwardWallVelocity(rb.position, currentVelocity);
 
             float remainingCooldown = Mathf.Max(MinDashRecoverySeconds, cooldown - duration);
             yield return new WaitForSeconds(remainingCooldown);
@@ -263,28 +269,57 @@ namespace ArenaSurvivor.Player
                 return;
             }
 
+            float maxAllowedSpeed;
             if (isDashing)
             {
                 float speedAdvantage = playerConfig != null ? playerConfig.minDashSpeedAdvantage : 2f;
-                float dashSpd = playerConfig != null ? Mathf.Max(CurrentMoveSpeed + speedAdvantage, playerConfig.dashSpeed) : 20f;
-                currentVelocity = dashDirection * dashSpd;
+                maxAllowedSpeed = playerConfig != null ? Mathf.Max(CurrentMoveSpeed + speedAdvantage, playerConfig.dashSpeed) : 20f;
+                currentVelocity = dashDirection * maxAllowedSpeed;
             }
             else
             {
+                maxAllowedSpeed = CurrentMoveSpeed;
                 float accel = playerConfig != null ? playerConfig.acceleration : 30f;
                 float decel = playerConfig != null ? playerConfig.deceleration : 28f;
                 float rate = moveInput.sqrMagnitude > 0.01f ? accel : decel;
-                currentVelocity = Vector2.MoveTowards(currentVelocity, moveInput * CurrentMoveSpeed, rate * fdt);
+                currentVelocity = Vector2.MoveTowards(currentVelocity, moveInput * maxAllowedSpeed, rate * fdt);
+                if (currentVelocity.sqrMagnitude > maxAllowedSpeed * maxAllowedSpeed)
+                {
+                    currentVelocity = currentVelocity.normalized * maxAllowedSpeed;
+                }
             }
 
+            currentVelocity = BlockOutwardWallVelocity(rb.position, currentVelocity);
             rb.linearVelocity = currentVelocity;
 
-            if (arenaBounds != null)
+            // Clamp only current position if outside bounds (never advance ahead of Box2D integration)
+            if (arenaBounds != null && !arenaBounds.IsInside(rb.position, ColliderRadius))
             {
-                Vector2 nextPos = rb.position + currentVelocity * fdt;
-                Vector2 clamped = arenaBounds.ClampPosition(nextPos, ColliderRadius);
-                if ((clamped - nextPos).sqrMagnitude > 0.0001f) rb.position = clamped;
+                rb.position = arenaBounds.ClampPosition(rb.position, ColliderRadius);
             }
+        }
+
+        private Vector2 BlockOutwardWallVelocity(Vector2 pos, Vector2 vel)
+        {
+            if (arenaBounds == null) return vel;
+
+            Vector2 center = arenaBounds.Center;
+            float limitX = Mathf.Max(0.1f, arenaBounds.HalfWidth - ColliderRadius);
+            float limitY = Mathf.Max(0.1f, arenaBounds.HalfHeight - ColliderRadius);
+
+            if ((pos.x <= center.x - limitX + WallContactEpsilon && vel.x < 0f) ||
+                (pos.x >= center.x + limitX - WallContactEpsilon && vel.x > 0f))
+            {
+                vel.x = 0f;
+            }
+
+            if ((pos.y <= center.y - limitY + WallContactEpsilon && vel.y < 0f) ||
+                (pos.y >= center.y + limitY - WallContactEpsilon && vel.y > 0f))
+            {
+                vel.y = 0f;
+            }
+
+            return vel;
         }
 
         private static bool IsPointerOverUI()

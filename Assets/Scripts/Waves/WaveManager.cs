@@ -31,7 +31,7 @@ namespace ArenaSurvivor.Waves
         private float currentWaveDuration;
         private float waveTimeRemaining;
         private float spawnCooldownTimer;
-        private float transitionTimer;
+        private bool waitingForMagnetizedOrbs;
         private float currentDamageMultiplier = 1f;
 
         private int remainingTimedBudget;
@@ -59,6 +59,7 @@ namespace ArenaSurvivor.Waves
             CurrentWave = 0;
             isCurrentWaveChallenge = false;
             waveTimeRemaining = 0f;
+            waitingForMagnetizedOrbs = false;
             pendingWaveUpgradeCount = 0;
             pendingWaveUpgradeNumber = 0;
             challengeSpawnQueue.Clear();
@@ -69,6 +70,7 @@ namespace ArenaSurvivor.Waves
         public void StopWavesPreserveStats()
         {
             phase = WavePhase.Idle;
+            waitingForMagnetizedOrbs = false;
             pendingWaveUpgradeCount = 0;
             pendingWaveUpgradeNumber = 0;
             challengeSpawnQueue.Clear();
@@ -97,39 +99,42 @@ namespace ArenaSurvivor.Waves
             }
             else if (phase == WavePhase.InterWaveTransition)
             {
-                TickInterWaveTransition(dt);
+                TickInterWaveTransition();
             }
         }
 
-        private void TickInterWaveTransition(float dt)
+        private void TickInterWaveTransition()
         {
-            transitionTimer -= dt;
+            if (waitingForMagnetizedOrbs)
+            {
+                if (Pickup.ActiveXPCount > 0) return;
+                waitingForMagnetizedOrbs = false;
+            }
 
-            // Wait for magnetized orbs to arrive (or a brief wave-clear beat when magnet is off) before presenting wave rewards
-            bool magnetEnabled = balanceConfig != null && balanceConfig.magnetizeOrbsOnWaveEnd;
-            float totalDelay = balanceConfig != null ? balanceConfig.waveClearTransitionDelay : 1.75f;
-            float minTimer = waveConfig.minTransitionTimerForUpgrade;
-            float promptDelay = waveConfig.waveUpgradePromptDelay;
-            bool readyForBonus = magnetEnabled
-                ? (Pickup.ActiveXPCount == 0 || transitionTimer <= minTimer)
-                : (transitionTimer <= Mathf.Max(minTimer, totalDelay - promptDelay));
+            GrantPendingWaveUpgradesOrAdvance();
+        }
 
-            if (pendingWaveUpgradeCount > 0 && readyForBonus)
+        private void GrantPendingWaveUpgradesOrAdvance()
+        {
+            if (pendingWaveUpgradeNumber > 0)
             {
                 int count = pendingWaveUpgradeCount;
                 int waveNum = pendingWaveUpgradeNumber;
                 pendingWaveUpgradeCount = 0;
+                pendingWaveUpgradeNumber = 0;
 
                 if (GameManager.Instance != null)
                 {
                     string header = waveConfig.FormatWaveUpgradeHeader(waveNum, count);
-                    GameManager.Instance.GrantWaveUpgrades(waveNum, count, header);
+                    if (GameManager.Instance.GrantWaveRewards(waveNum, count, header))
+                    {
+                        return;
+                    }
                 }
-                return;
             }
 
             bool upgradesDone = GameManager.Instance == null || !GameManager.Instance.HasPendingUpgrades;
-            if (transitionTimer <= 0f && pendingWaveUpgradeCount <= 0 && upgradesDone)
+            if (upgradesDone)
             {
                 StartWave(CurrentWave + 1);
             }
@@ -267,18 +272,24 @@ namespace ArenaSurvivor.Waves
                 spawnCooldownTimer = waveConfig.GetSpawnInterval(CurrentWave, isChallenge: true, isEndRush: false);
             }
 
-            if (challengeSpawnQueue.Count == 0 &&
-                challengeEnemiesRemaining <= 0 &&
-                EnemyBase.ActiveEnemies.Count == 0 &&
-                pendingIndicators.Count == 0)
+            if (IsChallengeWaveCleared())
             {
                 CompleteCurrentWave(despawnRemainingEnemies: false);
             }
         }
 
+        private bool IsChallengeWaveCleared()
+        {
+            return challengeSpawnQueue.Count == 0 &&
+                   challengeEnemiesRemaining <= 0 &&
+                   EnemyBase.ActiveEnemies.Count == 0 &&
+                   pendingIndicators.Count == 0;
+        }
+
         private void CompleteCurrentWave(bool despawnRemainingEnemies)
         {
             phase = WavePhase.InterWaveTransition;
+            waitingForMagnetizedOrbs = false;
             CancelPendingSpawns();
 
             if (despawnRemainingEnemies) EnemyBase.DespawnAllEnemies();
@@ -288,27 +299,35 @@ namespace ArenaSurvivor.Waves
 
             bool magnetizeOrbs = balanceConfig != null && balanceConfig.magnetizeOrbsOnWaveEnd;
             bool clearOrbs = balanceConfig == null || balanceConfig.clearOrbsOnWaveEnd;
-            if (magnetizeOrbs) Pickup.MagnetizeAllXPToPlayer();
-            else if (clearOrbs) Pickup.ClearPickups(PickupType.XP);
+            if (magnetizeOrbs && Pickup.ActiveXPCount > 0)
+            {
+                Pickup.MagnetizeAllXPToPlayer();
+                waitingForMagnetizedOrbs = true;
+            }
+            else if (clearOrbs)
+            {
+                Pickup.ClearPickups(PickupType.XP);
+            }
 
             GameEvents.RaiseWaveEnded(CurrentWave);
 
             if (waveConfig != null && waveConfig.wavesToWin > 0 && CurrentWave >= waveConfig.wavesToWin)
             {
                 phase = WavePhase.Idle;
+                waitingForMagnetizedOrbs = false;
                 pendingWaveUpgradeCount = 0;
                 if (GameManager.Instance != null) GameManager.Instance.TriggerVictory();
                 return;
             }
 
             int waveUpgradeCount = waveConfig != null ? waveConfig.GetWaveCompletionUpgradeCount(CurrentWave) : 0;
-            if (waveUpgradeCount > 0)
-            {
-                pendingWaveUpgradeCount = waveUpgradeCount;
-                pendingWaveUpgradeNumber = CurrentWave;
-            }
+            pendingWaveUpgradeCount = waveUpgradeCount;
+            pendingWaveUpgradeNumber = CurrentWave;
 
-            transitionTimer = balanceConfig != null ? balanceConfig.waveClearTransitionDelay : 1.75f;
+            if (!waitingForMagnetizedOrbs)
+            {
+                GrantPendingWaveUpgradesOrAdvance();
+            }
         }
 
         private void RebuildEligibleEnemies()
@@ -452,9 +471,12 @@ namespace ArenaSurvivor.Waves
 
         private void HandleSpawnedEnemyDied(EnemyBase enemy)
         {
-            if (phase == WavePhase.ActiveWave && isCurrentWaveChallenge)
+            if (phase != WavePhase.ActiveWave || !isCurrentWaveChallenge) return;
+
+            DecrementChallengeCounter();
+            if (IsChallengeWaveCleared())
             {
-                DecrementChallengeCounter();
+                CompleteCurrentWave(despawnRemainingEnemies: false);
             }
         }
 

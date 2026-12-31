@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using ArenaSurvivor.Audio;
@@ -10,8 +11,8 @@ namespace ArenaSurvivor.UI
     {
         [Header("Panel & Header")]
         [SerializeField] private GameObject panelRoot;
-        [SerializeField] private Text titleText;
-        [SerializeField] private Text subtitleText;
+        [SerializeField] private TextMeshProUGUI titleText;
+        [SerializeField] private TextMeshProUGUI subtitleText;
 
         [Space]
         [Header("Victory & Defeat Copy / Colors")]
@@ -26,15 +27,15 @@ namespace ArenaSurvivor.UI
 
         [Space]
         [Header("Run Stats (Victory = Kills Only, Defeat = Wave Only)")]
-        [SerializeField] private Text waveReachedText;
-        [SerializeField] private Text enemiesDefeatedText;
+        [SerializeField] private TextMeshProUGUI waveReachedText;
+        [SerializeField] private TextMeshProUGUI enemiesDefeatedText;
         [SerializeField] private string victoryKillsFormat = "ALIENS ELIMINATED: {0}";
         [SerializeField] private string defeatWaveFormat = "REACHED WAVE {0}";
 
         [Space]
         [Header("Buttons")]
         [SerializeField] private Button restartButton;
-        [SerializeField] private Text restartButtonLabel;
+        [SerializeField] private TextMeshProUGUI restartButtonLabel;
         [SerializeField] private Button mainMenuButton;
 
         [Space]

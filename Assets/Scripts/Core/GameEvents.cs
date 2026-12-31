@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using ArenaSurvivor.Player;
 using ArenaSurvivor.Upgrades;
 
 namespace ArenaSurvivor.Core
@@ -26,6 +27,8 @@ namespace ArenaSurvivor.Core
         public static event Action<int> OnEnemyDefeated;
         public static event Action<RunStats> OnGameOver;
         public static event Action<List<UpgradeOption>, string, string, bool> OnUpgradeOptionsPresented;
+        public static event Action<SpecialAbilityType, Sprite> OnSpecialAbilityChanged;
+        public static event Action<float, float> OnSpecialAbilityCooldownUpdated;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ClearStaticEvents()
@@ -42,6 +45,8 @@ namespace ArenaSurvivor.Core
             OnEnemyDefeated = null;
             OnGameOver = null;
             OnUpgradeOptionsPresented = null;
+            OnSpecialAbilityChanged = null;
+            OnSpecialAbilityCooldownUpdated = null;
         }
 
         public static void RaiseGameStateChanged(GameState state) => OnGameStateChanged?.Invoke(state);
@@ -58,5 +63,9 @@ namespace ArenaSurvivor.Core
         public static void RaiseGameOver(RunStats stats) => OnGameOver?.Invoke(stats);
         public static void RaiseUpgradeOptionsPresented(List<UpgradeOption> options, string header, string subtitle, bool isWaveBonus) =>
             OnUpgradeOptionsPresented?.Invoke(options, header, subtitle, isWaveBonus);
+        public static void RaiseSpecialAbilityChanged(SpecialAbilityType ability, Sprite icon) =>
+            OnSpecialAbilityChanged?.Invoke(ability, icon);
+        public static void RaiseSpecialAbilityCooldownUpdated(float remaining, float duration) =>
+            OnSpecialAbilityCooldownUpdated?.Invoke(remaining, duration);
     }
 }

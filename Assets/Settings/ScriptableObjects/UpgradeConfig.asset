@@ -39,3 +39,9 @@ MonoBehaviour:
   weaponUnlockDescription: Adds 1 Gun (Resets Fire Rate)
   fireRateAccentColor: {r: 0.68, g: 0.56, b: 1, a: 1}
   weaponUnlockAccentColor: {r: 1, g: 0.78, b: 0.22, a: 1}
+  moveSpeedIcon: {fileID: 21300000, guid: 04e0a95dbc8574e4f916746ba8d04eb3, type: 3}
+  maxHpIcon: {fileID: 21300000, guid: 31f19287345d05243a3bb3f12529b1ae, type: 3}
+  hpRegenIcon: {fileID: 21300000, guid: 00074b4c139fd294da540baa63b1299a, type: 3}
+  damageIcon: {fileID: 21300000, guid: 85e04182650491c42878fa3ebccc4489, type: 3}
+  fireRateIcon: {fileID: 21300000, guid: 043604c2fe373b4419e771d2e24dfa70, type: 3}
+  extraWeaponIcon: {fileID: 21300000, guid: 9bf08057dcb39d741b3efc887ce53981, type: 3}

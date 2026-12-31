@@ -86,10 +86,6 @@ namespace ArenaSurvivor.Waves
         [Range(1, 20)] public int milestoneWaveInterval = 5;
         [Tooltip("Total upgrades granted on a milestone wave (replaces upgradesPerWave, not added on top).")]
         [Range(0, 5)] public int upgradesOnMilestoneWave = 2;
-        [Tooltip("Delay after wave clear before opening wave reward upgrades when wave-end magnet is off.")]
-        [Range(0f, 2f)] public float waveUpgradePromptDelay = 0.45f;
-        [Tooltip("Minimum transition time floor before opening wave reward upgrades.")]
-        [Range(0.05f, 1f)] public float minTransitionTimerForUpgrade = 0.15f;
         public string waveClearUpgradeHeaderFormat = "WAVE {0} CLEARED! (+{1} UPGRADE)";
         public string milestoneUpgradeHeaderFormat = "WAVE {0} BONUS! ({1} UPGRADES)";
 

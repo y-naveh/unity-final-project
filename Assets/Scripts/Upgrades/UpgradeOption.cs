@@ -1,4 +1,5 @@
 using UnityEngine;
+using ArenaSurvivor.Player;
 
 namespace ArenaSurvivor.Upgrades
 {
@@ -8,7 +9,8 @@ namespace ArenaSurvivor.Upgrades
         MaxHP,
         HPRegen,
         Damage,
-        FireRate
+        FireRate,
+        SpecialAbility
     }
 
     public class UpgradeOption
@@ -18,14 +20,25 @@ namespace ArenaSurvivor.Upgrades
         public string Description { get; }
         public string BadgeText { get; }
         public Color AccentColor { get; }
+        public Sprite Icon { get; }
+        public SpecialAbilityType AbilityType { get; }
 
-        public UpgradeOption(UpgradeType type, string title, string description, string badgeText, Color accentColor)
+        public UpgradeOption(
+            UpgradeType type,
+            string title,
+            string description,
+            string badgeText,
+            Color accentColor,
+            Sprite icon = null,
+            SpecialAbilityType abilityType = SpecialAbilityType.None)
         {
             Type = type;
             Title = title;
             Description = description;
             BadgeText = badgeText;
             AccentColor = accentColor;
+            Icon = icon;
+            AbilityType = abilityType;
         }
     }
 }

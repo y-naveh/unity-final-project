@@ -24,8 +24,6 @@ namespace ArenaSurvivor.Player
         [Range(0.08f, 0.5f)] public float dashDuration = 0.18f;
         [Tooltip("Cooldown in seconds before the player can dash again.")]
         [Range(0.25f, 5f)] public float dashCooldown = 1.2f;
-        [Tooltip("Temporary invulnerability window (seconds) granted at dash start to dodge shots and lasers.")]
-        [Range(0.08f, 0.75f)] public float dashInvulnerabilityDuration = 0.22f;
         [Tooltip("Lifetime in seconds of the faded cyan-blue thruster trail.")]
         [Range(0.05f, 0.6f)] public float dashTrailTime = 0.24f;
         [Tooltip("Primary cyan-blue tint of the thruster trail emitted during a dash.")]
@@ -66,7 +64,6 @@ namespace ArenaSurvivor.Player
             dashSpeed = Mathf.Max(moveSpeed + minDashSpeedAdvantage, dashSpeed);
             dashDuration = Mathf.Clamp(dashDuration, 0.08f, 0.5f);
             dashCooldown = Mathf.Max(dashDuration, dashCooldown);
-            dashInvulnerabilityDuration = Mathf.Max(dashDuration, dashInvulnerabilityDuration);
             dashTrailTime = Mathf.Clamp(dashTrailTime, 0.05f, 0.6f);
         }
     }

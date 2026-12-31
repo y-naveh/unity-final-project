@@ -69,8 +69,7 @@ namespace ArenaSurvivor.Core
         [Tooltip("Wall margin used to clamp dropped pickups cleanly inside the playable deck.")]
         [Range(0.1f, 2f)] public float pickupDropWallPadding = 0.4f;
 
-        [Header("End-of-Wave Flow & Magnet")]
-        [Range(0.5f, 5f)] public float waveClearTransitionDelay = 1.75f;
+        [Header("Pickup Magnet Speeds")]
         [Range(8f, 45f)] public float waveEndMagnetSpeed = 24f;
         [Range(4f, 30f)] public float normalOrbPullSpeed = 12f;
 

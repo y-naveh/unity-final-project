@@ -45,5 +45,13 @@ namespace ArenaSurvivor.Upgrades
         public string weaponUnlockDescription = "Adds 1 Gun (Resets Fire Rate)";
         public Color fireRateAccentColor = new Color(0.68f, 0.56f, 1f, 1f);
         public Color weaponUnlockAccentColor = new Color(1f, 0.78f, 0.22f, 1f);
+
+        [Header("Upgrade Card Icons")]
+        public Sprite moveSpeedIcon;
+        public Sprite maxHpIcon;
+        public Sprite hpRegenIcon;
+        public Sprite damageIcon;
+        public Sprite fireRateIcon;
+        public Sprite extraWeaponIcon;
     }
 }

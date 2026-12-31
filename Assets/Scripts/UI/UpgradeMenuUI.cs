@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using ArenaSurvivor.Core;
@@ -14,22 +15,26 @@ namespace ArenaSurvivor.UI
         {
             public Button cardButton;
             public Image accentBarImage;
-            public Text titleText;
-            public Text badgeText;
-            public Text descriptionText;
-            public Text hotkeyText;
+            public Image iconImage;
+            public TextMeshProUGUI titleText;
+            public TextMeshProUGUI badgeText;
+            public TextMeshProUGUI descriptionText;
         }
 
         [Header("Panel & References")]
         [SerializeField] private GameObject panelRoot;
-        [SerializeField] private Text headerText;
-        [SerializeField] private Text subtitleText;
+        [SerializeField] private TextMeshProUGUI headerText;
+        [SerializeField] private TextMeshProUGUI subtitleText;
         [SerializeField] private UpgradeManager upgradeManager;
         [SerializeField] private UpgradeCardRefs[] cards = new UpgradeCardRefs[5];
 
         [Header("Header Colors")]
         [SerializeField] private Color levelUpHeaderColor = new Color(1f, 0.86f, 0.34f, 1f);
         [SerializeField] private Color waveBonusHeaderColor = new Color(0.32f, 0.96f, 0.72f, 1f);
+
+        [Header("Card X Layout Positions")]
+        [SerializeField] private float[] fiveCardPositionsX = { -652f, -326f, 0f, 326f, 652f };
+        [SerializeField] private float[] threeCardPositionsX = { -344f, 0f, 344f };
 
         private bool isShowing;
 
@@ -66,14 +71,6 @@ namespace ArenaSurvivor.UI
             GameEvents.OnUpgradeOptionsPresented -= HandleOptionsPresented;
         }
 
-        private void Update()
-        {
-            if (!isShowing) return;
-
-            int hotkey = InputHelper.GetUpgradeHotkeyIndex();
-            if (hotkey >= 0 && hotkey < cards.Length) OnCardSelected(hotkey);
-        }
-
         private void HandleGameStateChanged(GameState state)
         {
             isShowing = state == GameState.LevelUp;
@@ -90,18 +87,36 @@ namespace ArenaSurvivor.UI
 
             if (subtitleText != null)
             {
-                subtitleText.text = !string.IsNullOrEmpty(subtitle) ? subtitle : "Choose an upgrade ([1] [2] [3] [4] [5])";
+                subtitleText.text = !string.IsNullOrEmpty(subtitle) ? subtitle : "Click an upgrade to continue";
             }
 
             if (options == null) return;
 
+            float[] xLayout = options.Count <= 3 ? threeCardPositionsX : fiveCardPositionsX;
+
             for (int i = 0; i < cards.Length; i++)
             {
                 bool hasOption = i < options.Count;
-                if (cards[i].cardButton != null) cards[i].cardButton.gameObject.SetActive(hasOption);
+                if (cards[i].cardButton != null)
+                {
+                    cards[i].cardButton.gameObject.SetActive(hasOption);
+                    if (hasOption && xLayout != null && i < xLayout.Length &&
+                        cards[i].cardButton.TryGetComponent(out RectTransform cardRt))
+                    {
+                        Vector2 pos = cardRt.anchoredPosition;
+                        pos.x = xLayout[i];
+                        cardRt.anchoredPosition = pos;
+                    }
+                }
                 if (!hasOption) continue;
 
                 UpgradeOption opt = options[i];
+                if (cards[i].iconImage != null)
+                {
+                    cards[i].iconImage.sprite = opt.Icon;
+                    cards[i].iconImage.preserveAspect = true;
+                    cards[i].iconImage.enabled = opt.Icon != null;
+                }
                 if (cards[i].titleText != null) cards[i].titleText.text = opt.Title;
                 if (cards[i].badgeText != null)
                 {
@@ -110,7 +125,6 @@ namespace ArenaSurvivor.UI
                 }
                 if (cards[i].descriptionText != null) cards[i].descriptionText.text = opt.Description;
                 if (cards[i].accentBarImage != null) cards[i].accentBarImage.color = opt.AccentColor;
-                if (cards[i].hotkeyText != null) cards[i].hotkeyText.text = $"[ {i + 1} ]";
             }
         }
 

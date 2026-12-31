@@ -1,6 +1,8 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using ArenaSurvivor.Core;
+using ArenaSurvivor.Player;
 using ArenaSurvivor.Waves;
 
 namespace ArenaSurvivor.UI
@@ -12,25 +14,35 @@ namespace ArenaSurvivor.UI
 
         [Header("Health Bar")]
         [SerializeField] private Image hpFillImage;
-        [SerializeField] private Text hpValueText;
-        [SerializeField] private Color hpBarColor = new Color(0.92f, 0.19f, 0.22f, 1f);
+        [SerializeField] private TextMeshProUGUI hpValueText;
+        [SerializeField] private Color hpBarColor = new Color(0.90f, 0.18f, 0.22f, 1f);
 
         [Header("XP Progress")]
         [SerializeField] private Image xpFillImage;
-        [SerializeField] private Text xpValueText;
-        [SerializeField] private Text levelText;
-        [SerializeField] private Color xpBarColor = new Color(0.22f, 0.86f, 0.36f, 1f);
+        [SerializeField] private TextMeshProUGUI xpValueText;
+        [SerializeField] private TextMeshProUGUI levelText;
+        [SerializeField] private Color xpBarColor = new Color(0.16f, 0.72f, 0.32f, 1f);
 
         [Header("Wave & Weapons")]
-        [SerializeField] private Text waveNumberText;
-        [SerializeField] private Text waveStatusText;
-        [SerializeField] private Text weaponCountText;
+        [SerializeField] private TextMeshProUGUI waveNumberText;
+        [SerializeField] private TextMeshProUGUI waveStatusText;
+        [SerializeField] private TextMeshProUGUI weaponCountText;
 
         [Header("Wave Banner")]
         [SerializeField] private CanvasGroup bannerCanvasGroup;
         [SerializeField] private Image bannerBackgroundImage;
-        [SerializeField] private Text bannerText;
+        [SerializeField] private TextMeshProUGUI bannerText;
         [SerializeField] private WaveSystemConfig waveConfig;
+
+        [Header("Special Ability Slot (Unlocked After Wave 5)")]
+        [SerializeField] private GameObject abilitySlotRoot;
+        [SerializeField] private Image abilityIconImage;
+        [SerializeField] private Image abilityCooldownOverlay;
+        [SerializeField] private TextMeshProUGUI abilityCooldownText;
+        [SerializeField] private TextMeshProUGUI abilityNameText;
+        [SerializeField] private SpecialAbilityConfig abilityConfig;
+        [SerializeField] private Color abilityReadyColor = new Color(0.36f, 0.96f, 1f, 1f);
+        [SerializeField] private Color abilityCooldownColor = new Color(0.72f, 0.80f, 0.90f, 1f);
 
         [Header("Colors & Timings")]
         [SerializeField] private Color normalTimerColor = Color.white;
@@ -47,6 +59,7 @@ namespace ArenaSurvivor.UI
             if (hpFillImage != null) hpFillImage.color = hpBarColor;
             if (xpFillImage != null) xpFillImage.color = xpBarColor;
             if (bannerCanvasGroup != null) bannerCanvasGroup.alpha = 0f;
+            if (abilitySlotRoot != null) abilitySlotRoot.SetActive(false);
         }
 
         private void OnEnable()
@@ -58,6 +71,8 @@ namespace ArenaSurvivor.UI
             GameEvents.OnWaveStarted += HandleWaveStarted;
             GameEvents.OnWaveTimerUpdated += HandleWaveTimerUpdated;
             GameEvents.OnChallengeEnemiesUpdated += HandleChallengeEnemiesUpdated;
+            GameEvents.OnSpecialAbilityChanged += HandleSpecialAbilityChanged;
+            GameEvents.OnSpecialAbilityCooldownUpdated += HandleSpecialAbilityCooldownUpdated;
         }
 
         private void OnDisable()
@@ -69,6 +84,8 @@ namespace ArenaSurvivor.UI
             GameEvents.OnWaveStarted -= HandleWaveStarted;
             GameEvents.OnWaveTimerUpdated -= HandleWaveTimerUpdated;
             GameEvents.OnChallengeEnemiesUpdated -= HandleChallengeEnemiesUpdated;
+            GameEvents.OnSpecialAbilityChanged -= HandleSpecialAbilityChanged;
+            GameEvents.OnSpecialAbilityCooldownUpdated -= HandleSpecialAbilityCooldownUpdated;
         }
 
         private void Update()
@@ -172,6 +189,49 @@ namespace ArenaSurvivor.UI
             {
                 bannerCanvasGroup.alpha = 1f;
                 bannerTimer = isChallenge ? bannerHoldDuration * 1.45f : bannerHoldDuration;
+            }
+        }
+
+        private void HandleSpecialAbilityChanged(SpecialAbilityType ability, Sprite icon)
+        {
+            bool unlocked = ability != SpecialAbilityType.None;
+            if (abilitySlotRoot != null) abilitySlotRoot.SetActive(unlocked);
+            if (!unlocked) return;
+
+            if (abilityIconImage != null)
+            {
+                abilityIconImage.sprite = icon;
+                abilityIconImage.preserveAspect = true;
+                abilityIconImage.enabled = icon != null;
+            }
+
+            if (abilityNameText != null)
+            {
+                string label = abilityConfig != null ? abilityConfig.GetTitle(ability) : ability.ToString();
+                abilityNameText.text = label;
+                abilityNameText.color = abilityReadyColor;
+            }
+
+            HandleSpecialAbilityCooldownUpdated(0f, abilityConfig != null ? abilityConfig.GetCooldown(ability) : 0f);
+        }
+
+        private void HandleSpecialAbilityCooldownUpdated(float remaining, float duration)
+        {
+            bool onCooldown = remaining > 0.01f && duration > 0.01f;
+            if (abilityCooldownOverlay != null)
+            {
+                abilityCooldownOverlay.fillAmount = onCooldown ? Mathf.Clamp01(remaining / duration) : 0f;
+            }
+
+            if (abilityCooldownText != null)
+            {
+                abilityCooldownText.gameObject.SetActive(onCooldown);
+                if (onCooldown) abilityCooldownText.text = $"{remaining:0.0}S";
+            }
+
+            if (abilityNameText != null)
+            {
+                abilityNameText.color = onCooldown ? abilityCooldownColor : abilityReadyColor;
             }
         }
     }

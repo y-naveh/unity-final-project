@@ -20,7 +20,6 @@ MonoBehaviour:
   dashSpeed: 20
   dashDuration: 0.18
   dashCooldown: 1.2
-  dashInvulnerabilityDuration: 0.22
   dashTrailTime: 0.24
   dashTrailColor: {r: 0.28, g: 0.86, b: 1, a: 0.9}
   baseMaxHealth: 100

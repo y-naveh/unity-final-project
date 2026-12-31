@@ -30,18 +30,5 @@ namespace ArenaSurvivor.Core
             bool mousePressed = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
             return keyPressed || mousePressed;
         }
-
-        public static int GetUpgradeHotkeyIndex()
-        {
-            Keyboard kb = Keyboard.current;
-            if (kb == null) return -1;
-
-            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) return 0;
-            if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) return 1;
-            if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) return 2;
-            if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) return 3;
-            if (kb.digit5Key.wasPressedThisFrame || kb.numpad5Key.wasPressedThisFrame) return 4;
-            return -1;
-        }
     }
 }

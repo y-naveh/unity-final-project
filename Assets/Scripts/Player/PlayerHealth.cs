@@ -24,15 +24,13 @@ namespace ArenaSurvivor.Player
         public float MaxHealth => health != null ? health.MaxHealth : 100f;
         public float CurrentHPRegenPerSecond { get; private set; }
         public bool IsDead => health == null || health.IsDead;
-        public bool IsInvulnerable => isHurtInvulnerable || isDashInvulnerable;
+        public bool IsInvulnerable => isHurtInvulnerable;
 
         private float regenAccumulator;
         private float lastReportedHealth;
         private Color baseColor = Color.white;
         private bool isHurtInvulnerable;
-        private bool isDashInvulnerable;
         private Coroutine hurtCoroutine;
-        private Coroutine dashInvulnCoroutine;
 
         private void Awake()
         {
@@ -58,7 +56,6 @@ namespace ArenaSurvivor.Player
         private void OnDisable()
         {
             StopHurtCoroutine();
-            StopDashInvulnCoroutine();
             if (health == null) return;
 
             health.OnHealthChanged -= HandleHealthChanged;
@@ -79,9 +76,7 @@ namespace ArenaSurvivor.Player
         public void ResetHealth()
         {
             StopHurtCoroutine();
-            StopDashInvulnCoroutine();
             isHurtInvulnerable = false;
-            isDashInvulnerable = false;
 
             float startMaxHp = playerConfig != null ? playerConfig.baseMaxHealth : 100f;
             CurrentHPRegenPerSecond = playerConfig != null ? Mathf.Max(0f, playerConfig.baseHPRegenPerSecond) : 0f;
@@ -124,31 +119,6 @@ namespace ArenaSurvivor.Player
 
             health.Heal(regenAccumulator);
             regenAccumulator = 0f;
-        }
-
-        public void GrantDashInvulnerability(float duration)
-        {
-            if (IsDead || duration <= 0f || !gameObject.activeInHierarchy) return;
-            StopDashInvulnCoroutine();
-            dashInvulnCoroutine = StartCoroutine(DashInvulnerabilityRoutine(duration));
-        }
-
-        private IEnumerator DashInvulnerabilityRoutine(float duration)
-        {
-            isDashInvulnerable = true;
-            yield return new WaitForSeconds(duration);
-            isDashInvulnerable = false;
-            dashInvulnCoroutine = null;
-        }
-
-        private void StopDashInvulnCoroutine()
-        {
-            if (dashInvulnCoroutine != null)
-            {
-                StopCoroutine(dashInvulnCoroutine);
-                dashInvulnCoroutine = null;
-            }
-            isDashInvulnerable = false;
         }
 
         public void TakeDamage(float damage)
@@ -206,9 +176,7 @@ namespace ArenaSurvivor.Player
         private void HandleDied()
         {
             StopHurtCoroutine();
-            StopDashInvulnCoroutine();
             isHurtInvulnerable = false;
-            isDashInvulnerable = false;
 
             if (playerCollider != null) playerCollider.enabled = false;
             if (playerController != null) playerController.StopMovementImmediate();

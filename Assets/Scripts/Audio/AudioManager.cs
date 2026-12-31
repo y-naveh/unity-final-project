@@ -34,6 +34,13 @@ namespace ArenaSurvivor.Audio
         [Tooltip("Duration in unscaled seconds to fade out and fade in when switching music tracks.")]
         [Range(0.05f, 1.5f)] [SerializeField] private float bgmCrossfadeDuration = 0.35f;
 
+        [Header("Special Ability SFX Tuning (Reuses Existing Clips)")]
+        [Range(0.5f, 2f)] [SerializeField] private float abilityEggDropPitch = 0.72f;
+        [Range(0.5f, 2f)] [SerializeField] private float abilityExplosionPitch = 1.12f;
+        [Range(0.5f, 2f)] [SerializeField] private float abilityLaserPitch = 1.42f;
+        [Range(0.5f, 2f)] [SerializeField] private float abilityShooterOrbPitch = 0.64f;
+        [Range(0.2f, 1f)] [SerializeField] private float abilitySfxVolume = 0.78f;
+
         private readonly Dictionary<string, float> lastPlayTimes = new Dictionary<string, float>();
         private readonly float[] voiceSampleBuffer = new float[512];
 
@@ -68,6 +75,11 @@ namespace ArenaSurvivor.Audio
             playerDyingBgmMultiplier = Mathf.Clamp01(playerDyingBgmMultiplier);
             bgmFadeDuration = Mathf.Clamp(bgmFadeDuration, 0.05f, 1.5f);
             bgmCrossfadeDuration = Mathf.Clamp(bgmCrossfadeDuration, 0.05f, 1.5f);
+            abilityEggDropPitch = Mathf.Clamp(abilityEggDropPitch, 0.5f, 2f);
+            abilityExplosionPitch = Mathf.Clamp(abilityExplosionPitch, 0.5f, 2f);
+            abilityLaserPitch = Mathf.Clamp(abilityLaserPitch, 0.5f, 2f);
+            abilityShooterOrbPitch = Mathf.Clamp(abilityShooterOrbPitch, 0.5f, 2f);
+            abilitySfxVolume = Mathf.Clamp(abilitySfxVolume, 0.2f, 1f);
         }
 
         private void OnEnable()
@@ -321,6 +333,25 @@ namespace ArenaSurvivor.Audio
         {
             if (audioLibrary == null) return;
             PlaySlotOnSource(uiSfxSource, "uiClick", audioLibrary.uiClick);
+        }
+
+        public void PlayAbilityEggDrop() => PlayAbilityClip("abilityEggDrop", audioLibrary != null ? audioLibrary.xpPickup.clip : null, abilityEggDropPitch);
+        public void PlayAbilityExplosion() => PlayAbilityClip("abilityExplosion", audioLibrary != null ? audioLibrary.playerDeath.clip : null, abilityExplosionPitch);
+        public void PlayAbilityLaser() => PlayAbilityClip("abilityLaser", audioLibrary != null ? audioLibrary.weaponShoot.clip : null, abilityLaserPitch);
+        public void PlayAbilityShooterOrb() => PlayAbilityClip("abilityShooterOrb", audioLibrary != null ? audioLibrary.weaponShoot.clip : null, abilityShooterOrbPitch);
+
+        private void PlayAbilityClip(string key, AudioClip clip, float pitch)
+        {
+            if (audioLibrary == null || clip == null) return;
+            SoundSlot slot = new SoundSlot
+            {
+                clip = clip,
+                volume = abilitySfxVolume,
+                pitchMin = pitch,
+                pitchMax = pitch,
+                minInterval = 0.04f
+            };
+            PlaySlot(key, slot);
         }
 
         public void PlayUpgradeSelect()
