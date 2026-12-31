@@ -112,9 +112,9 @@ namespace ArenaSurvivor.Waves
         public Color blueSpriteTint = new Color(0.55f, 0.78f, 1f, 1f);
         public Color greenSpriteTint = new Color(0.55f, 1f, 0.58f, 1f);
 
-        [Header("Pickups")]
-        public Pickup pickupPrefab;
-        public PickupData xpPickupData;
+        [Header("Pickup Drop Table (Prefab Variants)")]
+        [Tooltip("Evaluated in order per enemy kill. Each Prefab Variant defines its own type, sprite, tint, scale, and default value.")]
+        public List<PickupDropEntry> pickupDrops = new List<PickupDropEntry>();
 
         private const int VariantBonusWaveStep = 5;
         private const int VariantExtraBonusWaveStep = 10;
@@ -128,6 +128,17 @@ namespace ArenaSurvivor.Waves
             minSpawnInterval = Mathf.Min(minSpawnInterval, baseSpawnInterval);
             minChallengeSpawnInterval = Mathf.Min(minChallengeSpawnInterval, challengeWaveSpawnInterval);
             maxChallengeWaveEnemies = Mathf.Max(10, maxChallengeWaveEnemies);
+
+            if (pickupDrops != null)
+            {
+                for (int i = 0; i < pickupDrops.Count; i++)
+                {
+                    PickupDropEntry entry = pickupDrops[i];
+                    entry.dropChance = Mathf.Clamp01(entry.dropChance);
+                    entry.scatterRadius = Mathf.Clamp(entry.scatterRadius, 0f, 2f);
+                    pickupDrops[i] = entry;
+                }
+            }
         }
 
         public bool IsChallengeWave(int waveNumber)

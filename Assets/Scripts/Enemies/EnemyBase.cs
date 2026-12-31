@@ -28,8 +28,7 @@ namespace ArenaSurvivor.Enemies
         protected Rigidbody2D rb;
         protected Transform playerTarget;
         protected ArenaBounds arenaBounds;
-        protected Pickup pickupPrefab;
-        protected PickupData xpPickupData;
+        protected IReadOnlyList<PickupDropEntry> pickupDrops;
 
         protected float damageMultiplier = 1f;
         protected float variantSpeedMultiplier = 1f;
@@ -99,8 +98,7 @@ namespace ArenaSurvivor.Enemies
             Transform target,
             ArenaBounds bounds,
             float waveDamageMultiplier,
-            Pickup dropPrefab,
-            PickupData xpData,
+            IReadOnlyList<PickupDropEntry> dropTable,
             Action<EnemyBase> deathCallback = null,
             EnemyVariantModifiers? variant = null)
         {
@@ -108,8 +106,7 @@ namespace ArenaSurvivor.Enemies
             enemyData = data != null ? data : enemyData;
             playerTarget = target;
             arenaBounds = bounds;
-            pickupPrefab = dropPrefab;
-            xpPickupData = xpData;
+            pickupDrops = dropTable;
             onDeathCallback = deathCallback;
 
             variantType = mod.Type;
@@ -320,52 +317,25 @@ namespace ArenaSurvivor.Enemies
             Destroy(gameObject);
         }
 
-        // Mutually exclusive roll: each kill drops EITHER a Red Health crystal (X%) OR Blue XP crystal(s)
+        // Roll one Prefab Variant from the data-driven drop table (variant owns its own type, sprite, tint, and value)
         private void SpawnDeathDrop()
         {
-            GameBalanceConfig balance = GameManager.Instance != null ? GameManager.Instance.BalanceConfig : null;
-            float healthDropChance = balance != null ? Mathf.Clamp01(balance.healthCrystalDropChance) : 0f;
+            if (!PickupDropUtility.TryRollDrop(pickupDrops, out PickupDropEntry drop)) return;
 
-            if (healthDropChance > 0f && UnityEngine.Random.value < healthDropChance && TrySpawnHealthCrystal(balance))
-            {
-                return;
-            }
-
-            SpawnXPDrops(balance);
-        }
-
-        private void SpawnXPDrops(GameBalanceConfig balance)
-        {
-            if (pickupPrefab == null || xpPickupData == null) return;
-
-            float scatterRadius = balance != null ? balance.xpDropScatterRadius : 0.45f;
-            float totalXp = enemyData != null ? enemyData.xpValue : xpPickupData.defaultAmount;
-            int orbCount = enemyData != null ? Mathf.Max(1, enemyData.xpOrbCount) : 1;
-            int xpPerOrb = Mathf.Max(1, Mathf.RoundToInt(totalXp / orbCount));
+            int orbCount = drop.scaleAmountFromEnemyXP && enemyData != null ? Mathf.Max(1, enemyData.xpOrbCount) : 1;
+            int overrideAmount = drop.scaleAmountFromEnemyXP && enemyData != null
+                ? Mathf.Max(1, Mathf.RoundToInt(enemyData.xpValue / orbCount))
+                : -1;
 
             for (int i = 0; i < orbCount; i++)
             {
-                Vector2 offset = orbCount > 1 ? UnityEngine.Random.insideUnitCircle * scatterRadius : Vector2.zero;
+                Vector2 offset = orbCount > 1 || drop.scatterRadius > 0f
+                    ? UnityEngine.Random.insideUnitCircle * drop.scatterRadius
+                    : Vector2.zero;
                 Vector3 spawnPos = ClampDropPosition(transform.position + (Vector3)offset);
-                Pickup pickup = Instantiate(pickupPrefab, spawnPos, Quaternion.identity);
-                pickup.Initialize(xpPickupData, xpPerOrb, playerTarget);
+                Pickup pickup = Instantiate(drop.prefabVariant, spawnPos, Quaternion.identity);
+                pickup.Initialize(playerTarget, overrideAmount);
             }
-        }
-
-        private bool TrySpawnHealthCrystal(GameBalanceConfig balance)
-        {
-            if (balance == null || balance.healthPickupData == null) return false;
-
-            Pickup prefab = pickupPrefab != null ? pickupPrefab : balance.pickupPrefab;
-            if (prefab == null) return false;
-
-            Vector3 spawnPos = ClampDropPosition(
-                transform.position + (Vector3)(UnityEngine.Random.insideUnitCircle * balance.healthCrystalScatterRadius)
-            );
-            int healAmount = Mathf.Max(1, Mathf.RoundToInt(balance.healthCrystalHealAmount));
-            Pickup pickup = Instantiate(prefab, spawnPos, Quaternion.identity);
-            pickup.Initialize(balance.healthPickupData, healAmount, playerTarget);
-            return true;
         }
 
         private Vector3 ClampDropPosition(Vector3 pos)

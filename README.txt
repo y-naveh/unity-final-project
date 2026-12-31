@@ -114,27 +114,32 @@ B. Wave System, 4 Enemy Types and Special Hue Variants
        - Defeated enemies spawn a pooled 4-frame slime splat (AlienSplatPool
          FIFO Queue, max 80 puddles, settled on frame 3, cleared between waves).
 
-C. Unified Data-Driven Pickup System (Mutually Exclusive Drops)
-   - Scripts: Pickup, PickupData | Prefab: Assets/Prefabs/Pickups/Pickup.prefab
-   - Configs: Pickup_XP.asset, Pickup_Health.asset, GameBalanceConfig.asset
-   - Each defeated enemy performs one mutually exclusive drop roll controlled by
-     GameBalanceConfig.healthCrystalDropChance (default 0.06 = 6%):
-       - RED Health Crystal (6%)  : Restores +15 HP (stays on deck at full HP)
-       - BLUE XP Crystal(s) (94%) : Grants XP toward robot upgrades
+C. Decoupled Pickup Prefab Variants (Mutually Exclusive Drops)
+   - Scripts: Pickup, PickupData, PickupDropEntry
+   - Base Prefab + Variants: Assets/Prefabs/Pickups/Pickup.prefab,
+     Pickup_XP.prefab, Pickup_Health.prefab
+   - Configs: Pickup_XP.asset, Pickup_Health.asset, WaveSystemConfig.asset
+   - Each Prefab Variant owns its own type, sprite, tint, scale, and default
+     value. On enemy death, EnemyBase rolls WaveSystemConfig.pickupDrops once:
+       - Pickup_Health.prefab (6%)  : Restores +15 HP (stays on deck at full HP)
+       - Pickup_XP.prefab (94%)     : Grants XP toward robot upgrades
    - Crystals sit completely static on the arena floor (no idle animation), pull
      smoothly when the player enters magnet radius, and tick a 12s scaled-time
      lifetime (pausing while paused or magnetized) with a 3s alpha warning blink
      before despawning.
 
 D. Menus and Session Flow
-   - Start Screen (MainMenuUI): Cover art, ALIEN INTRUDER title, Start, Quit.
-   - First-Run Computer Cutscene and Tactical Briefing (ControlsRulesUI):
-     Persistent CRT monitor bezel activates -> PC Desktop -> Flashing Warning
-     Alert (Warning.ogg) -> Offset Voice Transmission over dimmed Warning with
-     Help.wav, subtitles, and live 16-bar waveform (plays cleanly from start to
-     finish without skip) -> Live Arena reveal behind 2-column Tactical Briefing
-     (Continue / Back). Subsequent runs in the same launch start directly on
-     Wave 1.
+   - Diegetic SHIP OS Start Screen (MainMenuUI): Persistent CRT monitor bezel
+     visible from frame 1 over the SHIP OS desktop, animated ALIEN INTRUDER
+     title, taskbar START button, and compact crimson square Power-icon button
+     next to the clock.
+   - Seamless First-Run Computer Cutscene and Tactical Briefing (ControlsRulesUI):
+     Clicking START triggers the incoming Warning Alert (0.25s beat on the same
+     desktop with the Power button still docked on the taskbar) -> Offset Voice
+     Transmission over dimmed Warning with Help.wav, subtitles, and live 16-bar
+     waveform (plays cleanly from start to finish without skip) -> Live Arena
+     reveal behind 2-column Tactical Briefing (Back / Deploy). Subsequent runs
+     in the same launch start directly on Wave 1.
    - Pause Menu (PauseMenuUI via ESC): Freezes gameplay (Time.timeScale = 0),
      smoothly ducks BGM in unscaled time, and provides Resume, Restart, and Main
      Menu with full state/entity/audio/camera cleanup.
@@ -172,7 +177,9 @@ D. Menus and Session Flow
                                    UpgradeConfig, SpecialAbilityConfig) and
                                   Assets/Audio/AudioLibrary
   Prefabs and Object Pooling      Assets/Prefabs/ (Player, Weapons, Enemies,
-                                   Projectiles, Pickups/Pickup.prefab, VFX, UI)
+                                   Projectiles, Pickups/Pickup.prefab +
+                                   Pickup_XP / Pickup_Health Prefab Variants,
+                                   VFX, UI)
                                   Assets/Scripts/Enemies/AlienSplatPool.cs
   UI, RectTransform and Layouts   Assets/Scripts/UI/ (HUDController, MainMenuUI,
                                    ControlsRulesUI, PauseMenuUI, UpgradeMenuUI,

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using ArenaSurvivor.Audio;
 using ArenaSurvivor.Core;
 using ArenaSurvivor.Player;
@@ -17,7 +18,8 @@ namespace ArenaSurvivor.Pickups
         private const float DefaultVisualScale = 0.52f;
 
         [Header("References")]
-        [SerializeField] private PickupData defaultData;
+        [FormerlySerializedAs("defaultData")]
+        [SerializeField] private PickupData pickupData;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Collider2D triggerCollider;
 
@@ -55,7 +57,14 @@ namespace ArenaSurvivor.Pickups
         private bool collected;
         private float pullAcceleration;
 
-        public PickupType Type => data != null ? data.pickupType : PickupType.XP;
+        public PickupType Type
+        {
+            get
+            {
+                PickupData activeData = data != null ? data : pickupData;
+                return activeData != null ? activeData.pickupType : PickupType.XP;
+            }
+        }
 
         public static int ActiveXPCount
         {
@@ -74,13 +83,19 @@ namespace ArenaSurvivor.Pickups
         {
             CacheComponents();
             if (triggerCollider != null) triggerCollider.isTrigger = true;
+            if (pickupData != null)
+            {
+                data = pickupData;
+                amount = Mathf.Max(1, pickupData.defaultAmount);
+                ApplyVisuals();
+            }
         }
 
         private void Start()
         {
-            if (!isInitialized && defaultData != null)
+            if (!isInitialized && pickupData != null)
             {
-                Initialize(defaultData);
+                Initialize(targetPlayer: null);
             }
         }
 
@@ -115,14 +130,14 @@ namespace ArenaSurvivor.Pickups
             ActivePickups.Remove(this);
         }
 
-        public void Initialize(PickupData pickupData, int overrideAmount = -1)
+        public void Initialize(Transform targetPlayer, int overrideAmount = -1)
         {
-            Initialize(pickupData, overrideAmount, null);
+            Initialize(pickupData, overrideAmount, targetPlayer);
         }
 
-        public void Initialize(PickupData pickupData, int overrideAmount, Transform targetPlayer)
+        public void Initialize(PickupData overrideData, int overrideAmount, Transform targetPlayer)
         {
-            data = pickupData != null ? pickupData : defaultData;
+            data = overrideData != null ? overrideData : pickupData;
             int baseAmount = data != null ? data.defaultAmount : 1;
             amount = Mathf.Max(1, overrideAmount > 0 ? overrideAmount : baseAmount);
 

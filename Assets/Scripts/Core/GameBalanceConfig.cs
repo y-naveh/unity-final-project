@@ -53,19 +53,9 @@ namespace ArenaSurvivor.Core
         [Tooltip("If enabled (and wave-end magnet is off), uncollected XP crystals are cleared when a wave ends.")]
         public bool clearOrbsOnWaveEnd = true;
 
-        [Header("Health Crystal Drops")]
-        public Pickup pickupPrefab;
-        public PickupData healthPickupData;
-        [Tooltip("Chance (0 to 1) for a defeated enemy to drop a red healing crystal instead of blue XP crystal(s).")]
-        [Range(0f, 1f)] public float healthCrystalDropChance = 0.06f;
-        [Tooltip("Amount of HP restored when collecting a red healing crystal.")]
-        [Range(1f, 100f)] public float healthCrystalHealAmount = 15f;
+        [Header("Pickup Collection & Placement")]
         [Tooltip("If false, red healing crystals stay on the ground while the player is at full HP.")]
         public bool collectHealthCrystalAtFullHP = false;
-        [Tooltip("Random scatter radius when an enemy drops multiple XP crystals.")]
-        [Range(0f, 2f)] public float xpDropScatterRadius = 0.45f;
-        [Tooltip("Random scatter radius when an enemy drops a red healing crystal.")]
-        [Range(0f, 2f)] public float healthCrystalScatterRadius = 0.35f;
         [Tooltip("Wall margin used to clamp dropped pickups cleanly inside the playable deck.")]
         [Range(0.1f, 2f)] public float pickupDropWallPadding = 0.4f;
 
@@ -89,9 +79,6 @@ namespace ArenaSurvivor.Core
             pickupLifetime = Mathf.Clamp(pickupLifetime, 0f, 60f);
             pickupBlinkDuration = pickupLifetime > 0f ? Mathf.Clamp(pickupBlinkDuration, 0.25f, pickupLifetime) : Mathf.Clamp(pickupBlinkDuration, 0.5f, 10f);
             pickupBlinkInterval = Mathf.Clamp(pickupBlinkInterval, 0.04f, 0.5f);
-            healthCrystalDropChance = Mathf.Clamp01(healthCrystalDropChance);
-            xpDropScatterRadius = Mathf.Clamp(xpDropScatterRadius, 0f, 2f);
-            healthCrystalScatterRadius = Mathf.Clamp(healthCrystalScatterRadius, 0f, 2f);
             pickupDropWallPadding = Mathf.Clamp(pickupDropWallPadding, 0.1f, 2f);
         }
 

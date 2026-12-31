@@ -462,8 +462,7 @@ namespace ArenaSurvivor.Waves
                 playerTransform,
                 arenaBounds,
                 currentDamageMultiplier,
-                waveConfig.pickupPrefab,
-                waveConfig.xpPickupData,
+                waveConfig.pickupDrops,
                 HandleSpawnedEnemyDied,
                 variant
             );

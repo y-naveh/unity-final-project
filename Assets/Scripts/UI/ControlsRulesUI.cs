@@ -33,7 +33,7 @@ namespace ArenaSurvivor.UI
         [SerializeField] private Button backButton;
 
         [Header("Intro Timings")]
-        [Range(0.2f, 5f)] [SerializeField] private float computerScreenDuration = 1.2f;
+        [Range(0.1f, 5f)] [SerializeField] private float computerScreenDuration = 0.25f;
         [Range(0.2f, 5f)] [SerializeField] private float warningAlertDuration = 1.4f;
         [Range(0.08f, 0.8f)] [SerializeField] private float warningPopDuration = 0.25f;
         [Range(0.08f, 0.8f)] [SerializeField] private float voicePopDuration = 0.22f;
@@ -63,7 +63,7 @@ namespace ArenaSurvivor.UI
             if (continueButton != null) continueButton.onClick.AddListener(OnContinueClicked);
             if (backButton != null) backButton.onClick.AddListener(OnBackClicked);
             if (panelRoot != null) panelRoot.SetActive(false);
-            if (crtFrameOverlay != null) crtFrameOverlay.SetActive(false);
+            if (crtFrameOverlay != null) crtFrameOverlay.SetActive(true);
         }
 
         private void OnDestroy()
@@ -98,7 +98,7 @@ namespace ArenaSurvivor.UI
         {
             if (crtFrameOverlay == null) return;
 
-            bool showCrt = state == GameState.HowToPlay || (keepCrtOverlayDuringGameplay && state != GameState.MainMenu);
+            bool showCrt = state == GameState.MainMenu || state == GameState.HowToPlay || keepCrtOverlayDuringGameplay;
             crtFrameOverlay.SetActive(showCrt);
         }
 

@@ -18,6 +18,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d24555b895d84944bb9f6fccdcd156e1, type: 2}
   - {fileID: 11400000, guid: f7c9f3f77a3f2e240b99e81920a0fa70, type: 2}
   spawnWarningDuration: 1
+  initialSpawnDelay: 0.25
+  waveEndSpawnCutoffBuffer: 0.15
+  emptyArenaSpawnCap: 0.35
   spawnIndicatorPrefab: {fileID: 6376095114735946363, guid: c652076e88bb78a4ab79fd5137237463, type: 3}
   spawnWallMargin: 1.4
   defaultMinSpawnDistanceFromPlayer: 4
@@ -139,9 +142,15 @@ MonoBehaviour:
   endRushBudgetReserveFraction: 0.42
   endRushSpawnRateMultiplier: 1.85
   endRushBatchBonus: 1
+  endRushMinActiveEnemies: 5
+  endRushRefillCostMultiplier: 2
   challengeWaveInterval: 5
   challengeWaveBudgetMultiplier: 1.2
   challengeWaveSpawnInterval: 1.45
+  challengeSpawnIntervalReductionPerWave: 0.03
+  minChallengeSpawnInterval: 0.4
+  challengeBatchBonus: 1
+  maxChallengeWaveEnemies: 200
   standardBannerFormat: WAVE {0}
   challengeBannerFormat: WAVE {0} - CLEAR ALL ENEMIES!
   wavesToWin: 10
@@ -160,5 +169,12 @@ MonoBehaviour:
   redSpriteTint: {r: 1, g: 0.52, b: 0.52, a: 1}
   blueSpriteTint: {r: 0.55, g: 0.78, b: 1, a: 1}
   greenSpriteTint: {r: 0.55, g: 1, b: 0.58, a: 1}
-  pickupPrefab: {fileID: 7100000000000000102, guid: f1e2d3c4b5a64891a2b3c4d5e6f70105, type: 3}
-  xpPickupData: {fileID: 11400000, guid: f1e2d3c4b5a64891a2b3c4d5e6f70103, type: 2}
+  pickupDrops:
+  - prefabVariant: {fileID: 4772480813250965211, guid: 14bd9c4ec549aa049bf98585f08b7ab8, type: 3}
+    dropChance: 0.06
+    scaleAmountFromEnemyXP: 0
+    scatterRadius: 0.35
+  - prefabVariant: {fileID: 8210170303338408504, guid: c3a4741c08ae4f64388ad0eed328bf95, type: 3}
+    dropChance: 1
+    scaleAmountFromEnemyXP: 1
+    scatterRadius: 0.45
