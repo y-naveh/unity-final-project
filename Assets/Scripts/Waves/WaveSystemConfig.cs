@@ -80,14 +80,9 @@ namespace ArenaSurvivor.Waves
         [Range(0, 50)] public int wavesToWin = 10;
 
         [Header("Wave Upgrade Rewards")]
-        [Tooltip("Upgrades granted upon clearing any regular wave (Wave 1, 2, 3, 4, 6...).")]
+        [Tooltip("Stat upgrades granted upon clearing every wave (Wave 5 also unlocks the Alien Copy choice).")]
         [Range(0, 5)] public int upgradesPerWave = 1;
-        [Tooltip("Every Nth wave is a milestone wave granting upgradesOnMilestoneWave total upgrades.")]
-        [Range(1, 20)] public int milestoneWaveInterval = 5;
-        [Tooltip("Total upgrades granted on a milestone wave (replaces upgradesPerWave, not added on top).")]
-        [Range(0, 5)] public int upgradesOnMilestoneWave = 2;
         public string waveClearUpgradeHeaderFormat = "WAVE {0} CLEARED! (+{1} UPGRADE)";
-        public string milestoneUpgradeHeaderFormat = "WAVE {0} BONUS! ({1} UPGRADES)";
 
         [Header("Enemy Hue Variants")]
         [Tooltip("Base chance (0 to 1) for a spawned enemy to become a Red, Blue, or Green variant.")]
@@ -147,29 +142,16 @@ namespace ArenaSurvivor.Waves
             return waveNumber > 0 && waveNumber % interval == 0;
         }
 
-        public bool IsMilestoneUpgradeWave(int completedWave)
-        {
-            return completedWave > 0 && completedWave % Mathf.Max(1, milestoneWaveInterval) == 0;
-        }
-
         public int GetWaveCompletionUpgradeCount(int completedWave)
         {
-            if (completedWave <= 0) return 0;
-            return IsMilestoneUpgradeWave(completedWave)
-                ? Mathf.Max(0, upgradesOnMilestoneWave)
-                : Mathf.Max(0, upgradesPerWave);
+            return completedWave > 0 ? Mathf.Max(0, upgradesPerWave) : 0;
         }
 
         public string FormatWaveUpgradeHeader(int completedWave, int upgradeCount)
         {
-            bool isMilestone = IsMilestoneUpgradeWave(completedWave);
-            string format = isMilestone ? milestoneUpgradeHeaderFormat : waveClearUpgradeHeaderFormat;
-            string fallback = isMilestone
-                ? $"WAVE {completedWave} BONUS! ({upgradeCount} UPGRADES)"
-                : $"WAVE {completedWave} CLEARED! (+{upgradeCount} UPGRADE)";
-
-            if (string.IsNullOrEmpty(format)) return fallback;
-            try { return string.Format(format, completedWave, upgradeCount); }
+            string fallback = $"WAVE {completedWave} CLEARED! (+{upgradeCount} UPGRADE)";
+            if (string.IsNullOrEmpty(waveClearUpgradeHeaderFormat)) return fallback;
+            try { return string.Format(waveClearUpgradeHeaderFormat, completedWave, upgradeCount); }
             catch { return fallback; }
         }
 

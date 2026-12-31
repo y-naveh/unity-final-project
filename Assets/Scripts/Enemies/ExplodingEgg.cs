@@ -1,10 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
+using ArenaSurvivor.Audio;
 using ArenaSurvivor.Core;
 using ArenaSurvivor.Player;
 
 namespace ArenaSurvivor.Enemies
 {
+    public enum EggOwner
+    {
+        Enemy,
+        Player
+    }
+
     public class ExplodingEgg : MonoBehaviour
     {
         public static readonly List<ExplodingEgg> ActiveEggs = new List<ExplodingEgg>(32);
@@ -17,10 +24,14 @@ namespace ArenaSurvivor.Enemies
 
         [Header("Ring Quality")]
         [Range(24, 96)] [SerializeField] private int ringSegments = 48;
+        [Range(0.02f, 0.2f)] [SerializeField] private float ringLineWidth = 0.06f;
 
         [Header("Appearance")]
         [SerializeField] private Color eggNormalColor = Color.white;
 
+        private readonly List<EnemyBase> enemyDamageBuffer = new List<EnemyBase>(32);
+
+        private EggOwner owner = EggOwner.Enemy;
         private float fuseDuration = 1.85f;
         private float elapsed;
         private float explosionRadius = 2.4f;
@@ -40,14 +51,15 @@ namespace ArenaSurvivor.Enemies
                 boundaryRingRenderer.useWorldSpace = false;
                 boundaryRingRenderer.loop = true;
                 boundaryRingRenderer.sortingOrder = 3;
-                boundaryRingRenderer.startWidth = 0.06f;
-                boundaryRingRenderer.endWidth = 0.06f;
+                boundaryRingRenderer.startWidth = ringLineWidth;
+                boundaryRingRenderer.endWidth = ringLineWidth;
             }
         }
 
         private void OnValidate()
         {
             ringSegments = Mathf.Clamp(ringSegments, 24, 96);
+            ringLineWidth = Mathf.Clamp(ringLineWidth, 0.02f, 0.2f);
         }
 
         private void OnEnable()
@@ -66,9 +78,11 @@ namespace ArenaSurvivor.Enemies
             float damage,
             Color aoeColor,
             Color normalEggColor,
-            Transform targetPlayer)
+            Transform targetPlayer,
+            EggOwner eggOwner = EggOwner.Enemy)
         {
-            fuseDuration = Mathf.Max(0.25f, fuseSeconds);
+            owner = eggOwner;
+            fuseDuration = Mathf.Max(0.2f, fuseSeconds);
             explosionRadius = Mathf.Max(0.5f, radius);
             explosionDamage = Mathf.Max(1f, damage);
             warningColor = aoeColor;
@@ -77,9 +91,10 @@ namespace ArenaSurvivor.Enemies
             elapsed = 0f;
             detonated = false;
 
+            bool isAllied = owner == EggOwner.Player;
             if (eggRenderer != null)
             {
-                eggRenderer.sortingOrder = 8;
+                eggRenderer.sortingOrder = isAllied ? 9 : 8;
                 eggRenderer.color = eggNormalColor;
                 eggRenderer.transform.localScale = baseEggScale;
             }
@@ -87,21 +102,24 @@ namespace ArenaSurvivor.Enemies
             if (fillCircleRenderer != null)
             {
                 fillCircleRenderer.color = warningColor;
-                fillCircleRenderer.sortingOrder = 2;
+                fillCircleRenderer.sortingOrder = isAllied ? 3 : 2;
                 fillCircleRenderer.transform.localScale = Vector3.zero;
             }
 
-            BuildBoundaryRing();
+            BuildBoundaryRing(isAllied);
         }
 
-        private void BuildBoundaryRing()
+        private void BuildBoundaryRing(bool isAllied)
         {
             if (boundaryRingRenderer == null) return;
 
             int count = Mathf.Clamp(ringSegments, 24, 96);
+            boundaryRingRenderer.sortingOrder = isAllied ? 4 : 3;
             boundaryRingRenderer.positionCount = count;
+            boundaryRingRenderer.startWidth = ringLineWidth;
+            boundaryRingRenderer.endWidth = ringLineWidth;
 
-            Color ringCol = new Color(warningColor.r, warningColor.g, warningColor.b, 0.85f);
+            Color ringCol = new Color(warningColor.r, warningColor.g, warningColor.b, isAllied ? 0.92f : 0.85f);
             boundaryRingRenderer.startColor = ringCol;
             boundaryRingRenderer.endColor = ringCol;
 
@@ -139,13 +157,21 @@ namespace ArenaSurvivor.Enemies
             if (detonated) return;
             detonated = true;
 
-            ApplyAreaDamage();
-            SpawnExplosionVisual();
+            if (owner == EggOwner.Player)
+            {
+                ApplyEnemyAreaDamage();
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayAbilityExplosion();
+            }
+            else
+            {
+                ApplyPlayerAreaDamage();
+            }
 
+            SpawnExplosionVisual();
             Destroy(gameObject);
         }
 
-        private void ApplyAreaDamage()
+        private void ApplyPlayerAreaDamage()
         {
             if (playerTarget == null) return;
 
@@ -154,6 +180,32 @@ namespace ArenaSurvivor.Enemies
                 playerTarget.TryGetComponent(out PlayerHealth health))
             {
                 health.TakeDamage(explosionDamage);
+            }
+        }
+
+        private void ApplyEnemyAreaDamage()
+        {
+            // Snapshot live enemies first because lethal AoE hits remove enemies from ActiveEnemies mid-loop
+            enemyDamageBuffer.Clear();
+            Vector2 center = transform.position;
+            for (int i = 0; i < EnemyBase.ActiveEnemies.Count; i++)
+            {
+                EnemyBase enemy = EnemyBase.ActiveEnemies[i];
+                if (enemy == null || !enemy.IsAlive) continue;
+
+                float hitRange = explosionRadius + (enemy.Data != null ? enemy.Data.colliderRadius : 0.45f);
+                if (Vector2.Distance(center, enemy.transform.position) <= hitRange)
+                {
+                    enemyDamageBuffer.Add(enemy);
+                }
+            }
+
+            for (int i = 0; i < enemyDamageBuffer.Count; i++)
+            {
+                if (enemyDamageBuffer[i] != null && enemyDamageBuffer[i].IsAlive)
+                {
+                    enemyDamageBuffer[i].TakeDamage(explosionDamage);
+                }
             }
         }
 

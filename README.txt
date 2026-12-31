@@ -65,23 +65,22 @@ A. X-Formation Auto-Targeting Weapons and Tiered Upgrade Progression
        +Move Speed | +Max HP | +HP Regen | +Damage | +Fire Rate (+1 Weapon)
    - Tiered Weapon Unlock: Every 3 Fire Rate picks mounts +1 new weapon (up to 4)
      and resets bonus Fire Rate back to 1.0x.
-   - Wave and Level-Up Rewards: +1 upgrade after each regular wave, +2 upgrades on
-     the Wave 5 milestone (without resetting XP bar progress), plus mid-wave
-     level-ups earned by collecting Blue XP crystals.
+   - Wave and Level-Up Rewards: Strictly +1 stat upgrade after every wave and
+     +1 stat upgrade per XP level-up (without resetting XP bar progress).
    - Post-Wave-5 Alien Mimicry (100% Passive / Auto-Casting):
        The combat robot samples alien tech during the first 5 waves. Clearing
        Wave 5 unlocks a one-time choice of 1 of 3 copied alien abilities
-       configured in SpecialAbilityConfig.asset (tracked in the HUD [AUTO] slot;
-       automatically triggers whenever off cooldown and an enemy is present):
-       1. Shooter Orb (2.8s CD) : Copied Shooter tech. Auto-fires a slow,
-                                  unlimited-range cyan energy orb (24 dmg,
-                                  speed 7.0) at the nearest enemy anywhere.
-       2. Egg Bomb (4.2s CD)    : Copied Bomber tech. Auto-drops an allied
-                                  explosive egg (1.4s fuse, 3.0m radius,
-                                  60 AoE dmg, enemies only).
-       3. Laser Beam (5.0s CD)  : Copied Sniper tech. Auto-fires a piercing
-                                  cyan laser beam (50 dmg) at the nearest enemy,
-                                  clipped to the arena walls.
+       configured in SpecialAbilityConfig.asset (in addition to the standard 1
+       wave stat upgrade), shown in the clean HUD [AUTO] slot:
+       1. Shooter Orb : Copied Shooter tech. Automatically fires slow,
+                        unlimited-range cyan energy orbs (24 dmg, speed 7.0)
+                        at the nearest enemy anywhere in the arena.
+       2. Egg Bomb    : Copied Bomber tech. Automatically drops allied
+                        explosive eggs (60 AoE dmg, enemies only, unified
+                        ExplodingEgg with EggOwner.Player).
+       3. Laser Beam  : Copied Sniper tech. Automatically fires piercing cyan
+                        laser beams (50 dmg) at the nearest enemy, clipped to
+                        the arena walls via ArenaBounds.ComputeRayEndPoint.
 
 B. Wave System, 4 Enemy Types and Special Hue Variants
    - Scripts: WaveManager, EnemyBase, DasherEnemy, ShooterEnemy, EggBomberEnemy,

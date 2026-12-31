@@ -155,10 +155,7 @@ MonoBehaviour:
   challengeBannerFormat: WAVE {0} - CLEAR ALL ENEMIES!
   wavesToWin: 10
   upgradesPerWave: 1
-  milestoneWaveInterval: 5
-  upgradesOnMilestoneWave: 2
   waveClearUpgradeHeaderFormat: WAVE {0} CLEARED! (+{1} UPGRADE)
-  milestoneUpgradeHeaderFormat: WAVE {0} BONUS! ({1} UPGRADES)
   baseVariantChance: 0.05
   variantBonusEvery5Waves: 0.12
   variantExtraBonusEvery10Waves: 0.08

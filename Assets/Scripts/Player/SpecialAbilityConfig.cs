@@ -1,4 +1,5 @@
 using UnityEngine;
+using ArenaSurvivor.Enemies;
 using ArenaSurvivor.Weapons;
 
 namespace ArenaSurvivor.Player
@@ -11,13 +12,14 @@ namespace ArenaSurvivor.Player
         [Range(1, 20)] public int unlockAfterWave = 5;
         public string selectionHeader = "COPY ALIEN ABILITY";
         public string selectionSubtitle = "SAMPLING COMPLETE - CHOOSE 1 PASSIVE ABILITY (AUTO-CASTS)";
+        public string passiveBadgeText = "AUTO PASSIVE";
 
         [Header("Ability 1: Egg Bomb (Copied Bomber)")]
         public string eggBombTitle = "EGG BOMB";
-        public string eggBombDescriptionFormat = "Copied Bomber tech. Auto-drops an allied explosive egg ({0:0} AoE dmg) every {1:0.0}s.";
+        public string eggBombDescriptionFormat = "Copied Bomber tech. Automatically drops allied explosive eggs ({0:0} AoE dmg).";
         public Color eggBombAccentColor = new Color(0.28f, 0.94f, 0.98f, 1f);
         public Sprite eggBombIcon;
-        public PlayerEggBomb eggBombPrefab;
+        public ExplodingEgg eggBombPrefab;
         [Range(1f, 20f)] public float eggBombCooldown = 4.2f;
         [Range(0.3f, 3f)] public float eggBombFuseDuration = 1.4f;
         [Range(1f, 10f)] public float eggBombRadius = 3.0f;
@@ -27,7 +29,7 @@ namespace ArenaSurvivor.Player
 
         [Header("Ability 2: Laser Beam (Copied Sniper)")]
         public string laserBeamTitle = "LASER BEAM";
-        public string laserBeamDescriptionFormat = "Copied Sniper tech. Auto-fires a piercing cyan laser ({0:0} dmg) every {1:0.0}s.";
+        public string laserBeamDescriptionFormat = "Copied Sniper tech. Automatically fires piercing cyan laser beams ({0:0} dmg).";
         public Color laserBeamAccentColor = new Color(0.34f, 0.82f, 1f, 1f);
         public Sprite laserBeamIcon;
         [Range(1f, 20f)] public float laserBeamCooldown = 5.0f;
@@ -43,7 +45,7 @@ namespace ArenaSurvivor.Player
 
         [Header("Ability 3: Shooter Orb (Copied Shooter)")]
         public string shooterOrbTitle = "SHOOTER ORB";
-        public string shooterOrbDescriptionFormat = "Copied Shooter tech. Auto-fires a slow unlimited-range orb ({0:0} dmg) every {1:0.0}s.";
+        public string shooterOrbDescriptionFormat = "Copied Shooter tech. Automatically fires slow unlimited-range cyan orbs ({0:0} dmg).";
         public Color shooterOrbAccentColor = new Color(0.24f, 0.90f, 1f, 1f);
         public Sprite shooterOrbIcon;
         public Projectile shooterOrbPrefab;
@@ -105,7 +107,7 @@ namespace ArenaSurvivor.Player
 
         public string GetBadgeText(SpecialAbilityType ability)
         {
-            return $"AUTO - CD {GetCooldown(ability):0.0}S";
+            return string.IsNullOrEmpty(passiveBadgeText) ? "AUTO PASSIVE" : passiveBadgeText;
         }
 
         public Color GetAccentColor(SpecialAbilityType ability)
@@ -118,18 +120,9 @@ namespace ArenaSurvivor.Player
 
         public string GetDescription(SpecialAbilityType ability)
         {
-            if (ability == SpecialAbilityType.EggBomb)
-            {
-                return SafeFormat(eggBombDescriptionFormat, eggBombDamage, eggBombCooldown);
-            }
-            if (ability == SpecialAbilityType.LaserBeam)
-            {
-                return SafeFormat(laserBeamDescriptionFormat, laserBeamDamage, laserBeamCooldown);
-            }
-            if (ability == SpecialAbilityType.ShooterOrb)
-            {
-                return SafeFormat(shooterOrbDescriptionFormat, shooterOrbDamage, shooterOrbCooldown);
-            }
+            if (ability == SpecialAbilityType.EggBomb) return SafeFormat(eggBombDescriptionFormat, eggBombDamage);
+            if (ability == SpecialAbilityType.LaserBeam) return SafeFormat(laserBeamDescriptionFormat, laserBeamDamage);
+            if (ability == SpecialAbilityType.ShooterOrb) return SafeFormat(shooterOrbDescriptionFormat, shooterOrbDamage);
             return string.Empty;
         }
 

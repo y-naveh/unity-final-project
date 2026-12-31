@@ -386,7 +386,6 @@ namespace ArenaSurvivor.Core
             AlienSplatPool.ClearAllActiveSplats();
             Projectile.ClearAllProjectiles();
             ExplodingEgg.ClearAllEggs();
-            PlayerEggBomb.ClearAllBombs();
             Pickup.ClearAllPickups();
         }
     }

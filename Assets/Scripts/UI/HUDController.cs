@@ -37,12 +37,9 @@ namespace ArenaSurvivor.UI
         [Header("Special Ability Slot (Unlocked After Wave 5)")]
         [SerializeField] private GameObject abilitySlotRoot;
         [SerializeField] private Image abilityIconImage;
-        [SerializeField] private Image abilityCooldownOverlay;
-        [SerializeField] private TextMeshProUGUI abilityCooldownText;
         [SerializeField] private TextMeshProUGUI abilityNameText;
         [SerializeField] private SpecialAbilityConfig abilityConfig;
         [SerializeField] private Color abilityReadyColor = new Color(0.36f, 0.96f, 1f, 1f);
-        [SerializeField] private Color abilityCooldownColor = new Color(0.72f, 0.80f, 0.90f, 1f);
 
         [Header("Colors & Timings")]
         [SerializeField] private Color normalTimerColor = Color.white;
@@ -72,7 +69,6 @@ namespace ArenaSurvivor.UI
             GameEvents.OnWaveTimerUpdated += HandleWaveTimerUpdated;
             GameEvents.OnChallengeEnemiesUpdated += HandleChallengeEnemiesUpdated;
             GameEvents.OnSpecialAbilityChanged += HandleSpecialAbilityChanged;
-            GameEvents.OnSpecialAbilityCooldownUpdated += HandleSpecialAbilityCooldownUpdated;
         }
 
         private void OnDisable()
@@ -85,7 +81,6 @@ namespace ArenaSurvivor.UI
             GameEvents.OnWaveTimerUpdated -= HandleWaveTimerUpdated;
             GameEvents.OnChallengeEnemiesUpdated -= HandleChallengeEnemiesUpdated;
             GameEvents.OnSpecialAbilityChanged -= HandleSpecialAbilityChanged;
-            GameEvents.OnSpecialAbilityCooldownUpdated -= HandleSpecialAbilityCooldownUpdated;
         }
 
         private void Update()
@@ -210,28 +205,6 @@ namespace ArenaSurvivor.UI
                 string label = abilityConfig != null ? abilityConfig.GetTitle(ability) : ability.ToString();
                 abilityNameText.text = label;
                 abilityNameText.color = abilityReadyColor;
-            }
-
-            HandleSpecialAbilityCooldownUpdated(0f, abilityConfig != null ? abilityConfig.GetCooldown(ability) : 0f);
-        }
-
-        private void HandleSpecialAbilityCooldownUpdated(float remaining, float duration)
-        {
-            bool onCooldown = remaining > 0.01f && duration > 0.01f;
-            if (abilityCooldownOverlay != null)
-            {
-                abilityCooldownOverlay.fillAmount = onCooldown ? Mathf.Clamp01(remaining / duration) : 0f;
-            }
-
-            if (abilityCooldownText != null)
-            {
-                abilityCooldownText.gameObject.SetActive(onCooldown);
-                if (onCooldown) abilityCooldownText.text = $"{remaining:0.0}S";
-            }
-
-            if (abilityNameText != null)
-            {
-                abilityNameText.color = onCooldown ? abilityCooldownColor : abilityReadyColor;
             }
         }
     }

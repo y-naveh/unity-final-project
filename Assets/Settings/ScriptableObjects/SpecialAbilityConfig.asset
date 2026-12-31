@@ -15,12 +15,13 @@ MonoBehaviour:
   unlockAfterWave: 5
   selectionHeader: COPY ALIEN ABILITY
   selectionSubtitle: SAMPLING COMPLETE - CHOOSE 1 PASSIVE ABILITY (AUTO-CASTS)
+  passiveBadgeText: AUTO PASSIVE
   eggBombTitle: EGG BOMB
-  eggBombDescriptionFormat: Copied Bomber tech. Auto-drops an allied explosive egg
-    ({0:0} AoE dmg) every {1:0.0}s.
+  eggBombDescriptionFormat: Copied Bomber tech. Automatically drops allied explosive
+    eggs ({0:0} AoE dmg).
   eggBombAccentColor: {r: 0.28, g: 0.94, b: 0.98, a: 1}
   eggBombIcon: {fileID: 21300000, guid: 1358a0e166584bf4f980892a37feaeed, type: 3}
-  eggBombPrefab: {fileID: 8271121720339434324, guid: 5fc8d944a3186d24b8e4d51f0aa555c5, type: 3}
+  eggBombPrefab: {fileID: 9127084467389947874, guid: 5fc8d944a3186d24b8e4d51f0aa555c5, type: 3}
   eggBombCooldown: 4.2
   eggBombFuseDuration: 1.4
   eggBombRadius: 3
@@ -28,8 +29,8 @@ MonoBehaviour:
   eggBombAoeColor: {r: 0.18, g: 0.88, b: 1, a: 0.34}
   eggBombSpriteTint: {r: 0.84, g: 0.98, b: 1, a: 1}
   laserBeamTitle: LASER BEAM
-  laserBeamDescriptionFormat: Copied Sniper tech. Auto-fires a piercing cyan laser
-    ({0:0} dmg) every {1:0.0}s.
+  laserBeamDescriptionFormat: Copied Sniper tech. Automatically fires piercing cyan
+    laser beams ({0:0} dmg).
   laserBeamAccentColor: {r: 0.34, g: 0.82, b: 1, a: 1}
   laserBeamIcon: {fileID: 21300000, guid: 0902b1d7457aa1f42b927d1395ebe96a, type: 3}
   laserBeamCooldown: 5
@@ -45,8 +46,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   shooterOrbTitle: SHOOTER ORB
-  shooterOrbDescriptionFormat: Copied Shooter tech. Auto-fires a slow unlimited-range
-    orb ({0:0} dmg) every {1:0.0}s.
+  shooterOrbDescriptionFormat: Copied Shooter tech. Automatically fires slow unlimited-range
+    cyan orbs ({0:0} dmg).
   shooterOrbAccentColor: {r: 0.24, g: 0.9, b: 1, a: 1}
   shooterOrbIcon: {fileID: 21300000, guid: d0acd103317fdf048872d131e77316a7, type: 3}
   shooterOrbPrefab: {fileID: 8952023324279862529, guid: 1560b99b01f256e40a0385a400628c5c, type: 3}

@@ -85,7 +85,6 @@ namespace ArenaSurvivor.Player
 
             Sprite icon = abilityConfig != null ? abilityConfig.GetIcon(ability) : null;
             GameEvents.RaiseSpecialAbilityChanged(UnlockedAbility, icon);
-            GameEvents.RaiseSpecialAbilityCooldownUpdated(0f, cooldownDuration);
         }
 
         public void ResetAbility()
@@ -96,7 +95,6 @@ namespace ArenaSurvivor.Player
             cooldownDuration = 0f;
 
             GameEvents.RaiseSpecialAbilityChanged(SpecialAbilityType.None, null);
-            GameEvents.RaiseSpecialAbilityCooldownUpdated(0f, 0f);
         }
 
         private void Update()
@@ -105,22 +103,17 @@ namespace ArenaSurvivor.Player
             if (GameManager.Instance != null && !GameManager.Instance.IsPlaying) return;
             if (playerHealth != null && playerHealth.IsDead) return;
 
-            TickCooldown(Time.deltaTime);
+            if (cooldownRemaining > 0f)
+            {
+                cooldownRemaining = Mathf.Max(0f, cooldownRemaining - Time.deltaTime);
+            }
 
-            // Auto-cast passively as soon as cooldown finishes and at least one live enemy is in the arena
+            // Auto-cast passively as soon as silent cooldown finishes and at least one live enemy exists
             if (IsReady)
             {
                 EnemyBase nearest = FindNearestAliveEnemy();
                 if (nearest != null) ActivateUnlockedAbility(nearest);
             }
-        }
-
-        private void TickCooldown(float dt)
-        {
-            if (cooldownRemaining <= 0f) return;
-
-            cooldownRemaining = Mathf.Max(0f, cooldownRemaining - dt);
-            GameEvents.RaiseSpecialAbilityCooldownUpdated(cooldownRemaining, cooldownDuration);
         }
 
         private void ActivateUnlockedAbility(EnemyBase nearestEnemy)
@@ -133,20 +126,21 @@ namespace ArenaSurvivor.Player
 
             cooldownDuration = abilityConfig.GetCooldown(UnlockedAbility);
             cooldownRemaining = cooldownDuration;
-            GameEvents.RaiseSpecialAbilityCooldownUpdated(cooldownRemaining, cooldownDuration);
         }
 
         private void ExecuteEggBomb()
         {
             if (abilityConfig.eggBombPrefab == null) return;
 
-            PlayerEggBomb bomb = Instantiate(abilityConfig.eggBombPrefab, transform.position, Quaternion.identity);
+            ExplodingEgg bomb = Instantiate(abilityConfig.eggBombPrefab, transform.position, Quaternion.identity);
             bomb.Initialize(
                 abilityConfig.eggBombFuseDuration,
                 abilityConfig.eggBombRadius,
                 abilityConfig.eggBombDamage,
                 abilityConfig.eggBombAoeColor,
-                abilityConfig.eggBombSpriteTint
+                abilityConfig.eggBombSpriteTint,
+                targetPlayer: null,
+                eggOwner: EggOwner.Player
             );
 
             if (AudioManager.Instance != null) AudioManager.Instance.PlayAbilityEggDrop();
@@ -156,7 +150,9 @@ namespace ArenaSurvivor.Player
         {
             Vector2 dir = DirectionToward(targetEnemy);
             Vector2 origin = (Vector2)transform.position + dir * abilityConfig.laserBeamOriginOffset;
-            Vector2 endPoint = ComputeClippedBeamEnd(origin, dir, abilityConfig.laserBeamMaxLength);
+            Vector2 endPoint = arenaBounds != null
+                ? arenaBounds.ComputeRayEndPoint(origin, dir, abilityConfig.laserBeamMaxLength)
+                : origin + dir.normalized * abilityConfig.laserBeamMaxLength;
 
             ApplyPiercingLaserDamage(origin, endPoint);
 
@@ -298,41 +294,6 @@ namespace ArenaSurvivor.Player
             }
             if (laserBeamLine != null) laserBeamLine.enabled = false;
             if (laserCoreLine != null) laserCoreLine.enabled = false;
-        }
-
-        // Ray-box slab clip against ArenaBounds so the beam stops cleanly on the spaceship deck walls
-        private Vector2 ComputeClippedBeamEnd(Vector2 origin, Vector2 dir, float maxLength)
-        {
-            if (arenaBounds == null || dir.sqrMagnitude < 0.0001f)
-            {
-                return origin + dir.normalized * maxLength;
-            }
-
-            Vector2 normDir = dir.normalized;
-            Vector2 center = arenaBounds.Center;
-            float minX = center.x - arenaBounds.HalfWidth;
-            float maxX = center.x + arenaBounds.HalfWidth;
-            float minY = center.y - arenaBounds.HalfHeight;
-            float maxY = center.y + arenaBounds.HalfHeight;
-            float bestT = maxLength;
-
-            if (Mathf.Abs(normDir.x) > 0.0001f)
-            {
-                float tx1 = (minX - origin.x) / normDir.x;
-                float tx2 = (maxX - origin.x) / normDir.x;
-                if (tx1 > 0f) bestT = Mathf.Min(bestT, tx1);
-                if (tx2 > 0f) bestT = Mathf.Min(bestT, tx2);
-            }
-
-            if (Mathf.Abs(normDir.y) > 0.0001f)
-            {
-                float ty1 = (minY - origin.y) / normDir.y;
-                float ty2 = (maxY - origin.y) / normDir.y;
-                if (ty1 > 0f) bestT = Mathf.Min(bestT, ty1);
-                if (ty2 > 0f) bestT = Mathf.Min(bestT, ty2);
-            }
-
-            return origin + normDir * Mathf.Max(0.2f, bestT);
         }
     }
 }

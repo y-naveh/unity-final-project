@@ -173,7 +173,7 @@ namespace ArenaSurvivor.Enemies
 
             // Snap full-length beam immediately from sniper origin to arena wall for laserActiveDuration
             lockedOrigin = GetFireOrigin();
-            beamEndPoint = ComputeBeamEndPoint(lockedOrigin, aimDirection, enemyData.laserMaxLength);
+            beamEndPoint = ClipBeamToArena(lockedOrigin);
 
             if (warningLineRenderer != null) warningLineRenderer.enabled = false;
             if (beamLineRenderer != null) beamLineRenderer.enabled = true;
@@ -195,7 +195,7 @@ namespace ArenaSurvivor.Enemies
         private void UpdateWarningVisuals(float progress, bool isLocked)
         {
             Vector2 origin = GetFireOrigin();
-            beamEndPoint = ComputeBeamEndPoint(origin, aimDirection, enemyData.laserMaxLength);
+            beamEndPoint = ClipBeamToArena(origin);
 
             float blinkWave = 0.5f + 0.5f * Mathf.Sin(warningElapsed * enemyData.laserWarningBlinkSpeed * Mathf.PI * 2f);
             float width = enemyData.laserWarningWidth * Mathf.Lerp(0.85f, 1.45f, progress);
@@ -283,39 +283,12 @@ namespace ArenaSurvivor.Enemies
             }
         }
 
-        // Ray-box clip against ArenaBounds so warning and active beams terminate cleanly on the walls
-        private Vector2 ComputeBeamEndPoint(Vector2 origin, Vector2 dir, float maxLength)
+        private Vector2 ClipBeamToArena(Vector2 origin)
         {
-            if (arenaBounds == null || dir.sqrMagnitude < 0.0001f)
-            {
-                return origin + dir.normalized * maxLength;
-            }
-
-            Vector2 normDir = dir.normalized;
-            Vector2 center = arenaBounds.Center;
-            float minX = center.x - arenaBounds.HalfWidth;
-            float maxX = center.x + arenaBounds.HalfWidth;
-            float minY = center.y - arenaBounds.HalfHeight;
-            float maxY = center.y + arenaBounds.HalfHeight;
-            float bestT = maxLength;
-
-            if (Mathf.Abs(normDir.x) > 0.0001f)
-            {
-                float tx1 = (minX - origin.x) / normDir.x;
-                float tx2 = (maxX - origin.x) / normDir.x;
-                if (tx1 > 0f) bestT = Mathf.Min(bestT, tx1);
-                if (tx2 > 0f) bestT = Mathf.Min(bestT, tx2);
-            }
-
-            if (Mathf.Abs(normDir.y) > 0.0001f)
-            {
-                float ty1 = (minY - origin.y) / normDir.y;
-                float ty2 = (maxY - origin.y) / normDir.y;
-                if (ty1 > 0f) bestT = Mathf.Min(bestT, ty1);
-                if (ty2 > 0f) bestT = Mathf.Min(bestT, ty2);
-            }
-
-            return origin + normDir * Mathf.Max(0.2f, bestT);
+            float maxLen = enemyData.laserMaxLength;
+            return arenaBounds != null
+                ? arenaBounds.ComputeRayEndPoint(origin, aimDirection, maxLen)
+                : origin + aimDirection.normalized * maxLen;
         }
 
         private void HideAllLaserVisuals()

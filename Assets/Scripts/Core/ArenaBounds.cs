@@ -163,6 +163,38 @@ namespace ArenaSurvivor.Core
                    Mathf.Abs(position.y - center.y) <= HalfHeight - padding;
         }
 
+        // Ray-box slab intersection clipping a beam cleanly to the arena inner walls
+        public Vector2 ComputeRayEndPoint(Vector2 origin, Vector2 direction, float maxLength = float.MaxValue)
+        {
+            if (direction.sqrMagnitude < 0.0001f) return origin;
+
+            Vector2 normDir = direction.normalized;
+            Vector2 center = Center;
+            float minX = center.x - HalfWidth;
+            float maxX = center.x + HalfWidth;
+            float minY = center.y - HalfHeight;
+            float maxY = center.y + HalfHeight;
+            float bestT = maxLength;
+
+            if (Mathf.Abs(normDir.x) > 0.0001f)
+            {
+                float tx1 = (minX - origin.x) / normDir.x;
+                float tx2 = (maxX - origin.x) / normDir.x;
+                if (tx1 > 0f) bestT = Mathf.Min(bestT, tx1);
+                if (tx2 > 0f) bestT = Mathf.Min(bestT, tx2);
+            }
+
+            if (Mathf.Abs(normDir.y) > 0.0001f)
+            {
+                float ty1 = (minY - origin.y) / normDir.y;
+                float ty2 = (maxY - origin.y) / normDir.y;
+                if (ty1 > 0f) bestT = Mathf.Min(bestT, ty1);
+                if (ty2 > 0f) bestT = Mathf.Min(bestT, ty2);
+            }
+
+            return origin + normDir * Mathf.Max(0.2f, bestT);
+        }
+
         public Vector2 GetRandomPointInside(float wallMargin = 1.2f)
         {
             Vector2 center = Center;
